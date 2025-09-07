@@ -267,6 +267,12 @@ body {
     animation: slideInLeft 1.2s ease-out;
 }
 
+/* Ensure About section paragraphs align to both margins */
+#about p {
+    text-align: justify;
+    text-justify: inter-word;
+}
+
 #about::after {
     content: '';
     position: absolute;
