@@ -911,16 +911,13 @@
                     <p class="text-muted">Explore my latest work and achievements</p>
                 </div>
             </div>
-            <div class="portfolio-wrapper position-relative">
-                <div class="project-nav project-prev" onclick="scrollProjects('prev')">
-                    <i class="fas fa-chevron-left"></i>
-                </div>
-                <div class="portfolio-container">
-                    <div class="portfolio-item wow fadeInUp" data-wow-delay="0.3s">
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.1s">
+                    <div class="portfolio-item">
                         <div class="portfolio-img">
                             <img src="images/logo1.jpg" alt="African Fintech Index">
                             <div class="portfolio-btn">
-                                <a href="images/logo1.jpg" data-lightbox="portfolio" title="EcoRwanda">
+                                <a href="images/logo1.jpg" data-lightbox="portfolio" title="African Fintech Index">
                                     <i class="fa fa-eye"></i>
                                 </a>
                                 <a href="https://africanfintechindex.netlify.app/" target="_blank" title="View Live">
@@ -932,7 +929,9 @@
                             <h4>African Fintech Index</h4>
                         </div>
                     </div>
-                    <div class="portfolio-item wow fadeInUp" data-wow-delay="0.3s">
+                </div>
+                <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.3s">
+                    <div class="portfolio-item">
                         <div class="portfolio-img">
                             <img src="images/EcoRwanda.PNG" alt="EcoRwanda">
                             <div class="portfolio-btn">
@@ -948,7 +947,9 @@
                             <h4>EcoRwanda Conservation Portal</h4>
                         </div>
                     </div>
-                    <div class="portfolio-item wow fadeInUp" data-wow-delay="0.3s">
+                </div>
+                <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.5s">
+                    <div class="portfolio-item">
                         <div class="portfolio-img">
                             <img src="images/TeleTech.jpg" alt="TeleTech">
                             <div class="portfolio-btn">
@@ -964,7 +965,9 @@
                             <h4>TeleTech website</h4>
                         </div>
                     </div>
-                    <div class="portfolio-item wow fadeInUp" data-wow-delay="0.1s">
+                </div>
+                <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.1s">
+                    <div class="portfolio-item">
                         <div class="portfolio-img">
                             <img src="images/HoG.PNG" alt="House of Genious">
                             <div class="portfolio-btn">
@@ -980,7 +983,9 @@
                             <h4>House of Genious</h4>
                         </div>
                     </div>
-                    <div class="portfolio-item wow fadeInUp" data-wow-delay="0.1s">
+                </div>
+                <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.3s">
+                    <div class="portfolio-item">
                         <div class="portfolio-img">
                             <img src="images/mpano.jpg" alt="Mpano Courier">
                             <div class="portfolio-btn">
@@ -996,7 +1001,9 @@
                             <h4>Mpano Courier</h4>
                         </div>
                     </div>
-                    <div class="portfolio-item wow fadeInUp" data-wow-delay="0.3s">
+                </div>
+                <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.5s">
+                    <div class="portfolio-item">
                         <div class="portfolio-img">
                             <img src="images/muhizi.jpg" alt="Muhizi Construction">
                             <div class="portfolio-btn">
@@ -1012,7 +1019,9 @@
                             <h4>Muhizi Construction</h4>
                         </div>
                     </div>
-                    <div class="portfolio-item wow fadeInUp" data-wow-delay="0.1s">
+                </div>
+                <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.1s">
+                    <div class="portfolio-item">
                         <div class="portfolio-img">
                             <img src="images/Weather app.jpg" alt="Weather App">
                             <div class="portfolio-btn">
@@ -1029,41 +1038,14 @@
                         </div>
                     </div>
                 </div>
-                <div class="project-nav project-next" onclick="scrollProjects('next')">
-                    <i class="fas fa-chevron-right"></i>
-                </div>
             </div>
-<div class="row mt-5">
-    <div class="container mt-5">
-        <div class="container mt-5">
-            <div class="row">
+            <div class="row mt-5">
                 <div class="col-12 text-center">
-                    <a href="https://github.com/Telesphore-Uwabera" 
-                       target="_blank"
-                       class="btn btn-primary btn-lg"
-                       style="
-                           padding: 1rem 2rem;
-                           border-radius: 0.5rem;
-                           box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-                           text-decoration: none;
-                           display: inline-block;
-                           transition: all 0.3s ease;
-                           cursor: pointer;
-                           font-weight: 500;
-                           position: relative;
-                           overflow: hidden;
-                       "
-                       onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 6px 12px rgba(0,0,0,0.15)'"
-                       onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 4px 6px rgba(0,0,0,0.1)'"
-                    >
+                    <a href="https://github.com/Telesphore-Uwabera" target="_blank" class="btn btn-primary btn-lg">
                         View All Projects <i class="fas fa-arrow-right ms-2"></i>
                     </a>
                 </div>
             </div>
-        </div>
-    </div>
-</div>
-
         </div>
     </div>
     <div class="container-xxl py-6" id="contact">
@@ -1230,18 +1212,6 @@
     <script src="js/lightbox.min.js"></script>
     <script src="js/typed.min.js"></script>
     <script src="js/main.js"></script>
-    <script>
-    function scrollProjects(direction) {
-        const container = document.querySelector('.portfolio-container');
-        const itemWidth = container.querySelector('.portfolio-item').offsetWidth;
-        
-        if (direction === 'next') {
-            container.scrollBy({ left: itemWidth, behavior: 'smooth' });
-        } else {
-            container.scrollBy({ left: -itemWidth, behavior: 'smooth' });
-        }
-    }
-    </script>
     <script>
     // Intersection Observer for section animations
     const observerOptions = {

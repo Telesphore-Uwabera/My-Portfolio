@@ -593,10 +593,12 @@ body {
 .portfolio-container {
     display: flex;
     gap: 2rem;
-    overflow-x: hidden;
+    overflow-x: auto;
     scroll-behavior: smooth;
     padding: 2rem;
     position: relative;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
 }
 
 .portfolio-item {
@@ -607,6 +609,7 @@ body {
     box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
     transition: all 0.3s ease;
     aspect-ratio: 4/3;
+    scroll-snap-align: start;
 }
 
 .portfolio-img {
@@ -1651,11 +1654,50 @@ html {
 }
 
 @media (max-width: 576px) {
+    .portfolio-container {
+        gap: 0.5rem;
+        padding: 0.5rem;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+    }
+
     .portfolio-item {
         flex: 0 0 220px;
+        scroll-snap-align: center;
     }
 
     .portfolio-img {
         height: 160px;
+    }
+}
+
+/* Mobile Carousel Enhancements */
+@media (max-width: 768px) {
+    .portfolio-container {
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+    }
+    
+    .portfolio-container::-webkit-scrollbar {
+        display: none;
+    }
+    
+    .portfolio-item {
+        scroll-snap-align: center;
+        flex: 0 0 280px;
+    }
+    
+    .project-nav {
+        display: block;
+        z-index: 10;
+    }
+}
+
+@media (max-width: 576px) {
+    .portfolio-item {
+        flex: 0 0 250px;
     }
 }
