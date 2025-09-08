@@ -1233,14 +1233,44 @@
     <script>
     function scrollProjects(direction) {
         const container = document.querySelector('.portfolio-container');
-        const itemWidth = container.querySelector('.portfolio-item').offsetWidth;
+        const items = container.querySelectorAll('.portfolio-item');
+        const itemWidth = items[0].offsetWidth;
+        const gap = 16; // 1rem gap
+        const scrollAmount = itemWidth + gap;
         
         if (direction === 'next') {
-            container.scrollBy({ left: itemWidth, behavior: 'smooth' });
+            container.scrollBy({ left: scrollAmount, behavior: 'smooth' });
         } else {
-            container.scrollBy({ left: -itemWidth, behavior: 'smooth' });
+            container.scrollBy({ left: -scrollAmount, behavior: 'smooth' });
         }
     }
+
+    // Enhanced mobile carousel functionality
+    document.addEventListener('DOMContentLoaded', function() {
+        const container = document.querySelector('.portfolio-container');
+        const prevBtn = document.querySelector('.project-prev');
+        const nextBtn = document.querySelector('.project-next');
+        
+        if (container && prevBtn && nextBtn) {
+            // Update button visibility based on scroll position
+            function updateButtonVisibility() {
+                const scrollLeft = container.scrollLeft;
+                const maxScroll = container.scrollWidth - container.clientWidth;
+                
+                prevBtn.style.opacity = scrollLeft <= 0 ? '0.5' : '1';
+                nextBtn.style.opacity = scrollLeft >= maxScroll - 1 ? '0.5' : '1';
+            }
+            
+            // Initial check
+            updateButtonVisibility();
+            
+            // Update on scroll
+            container.addEventListener('scroll', updateButtonVisibility);
+            
+            // Update on resize
+            window.addEventListener('resize', updateButtonVisibility);
+        }
+    });
     </script>
     <script>
     // Intersection Observer for section animations
