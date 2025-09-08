@@ -34,20 +34,11 @@
             }
         });
         $('.back-to-top').click(function () {
-    var spinner = function () {
-        setTimeout(function () {
-            if ($('#spinner').length > 0) {
-                $('#spinner').removeClass('show');
-            }
-        }, 1);
-    };
-    spinner();
+            $('html, body').animate({scrollTop: 0}, 1500, 'easeInOutExpo');
+            return false;
+        });
+    });
     
-    
-    // Initiate the wow.js
-    new WOW().init();
-
-
     // Navbar on scrolling
     $(window).scroll(function () {
         if ($(this).scrollTop() > 300) {
@@ -56,7 +47,6 @@
             $('.navbar').fadeOut('slow').css('display', 'none');
         }
     });
-
 
     // Smooth scrolling on the navbar links
     $(".navbar-nav a").on('click', function (event) {
@@ -71,9 +61,13 @@
                 $('.navbar-nav .active').removeClass('active');
                 $(this).closest('a').addClass('active');
             }
+            
+            // Close mobile menu when a nav link is clicked
+            if ($(window).width() < 992) {
+                $('#navbarCollapse').collapse('hide');
+            }
         }
     });
-    
     
     // Back to top button
     $(window).scroll(function () {
@@ -153,6 +147,28 @@
         loop: true,
     });
 
-    
-})(jQuery);
+    // Mobile menu close functionality
+    // Close mobile menu when clicking outside
+    $(document).on('click', function(e) {
+        if (!$(e.target).closest('.navbar').length) {
+            $('#navbarCollapse').collapse('hide');
+        }
+    });
 
+    // Close mobile menu on window resize to desktop
+    $(window).resize(function() {
+        if ($(window).width() >= 992) {
+            $('#navbarCollapse').collapse('hide');
+        }
+    });
+
+    // Ensure menu closes when clicking nav links (additional safety)
+    $('.navbar-nav .nav-link').on('click', function() {
+        if ($(window).width() < 992) {
+            setTimeout(function() {
+                $('#navbarCollapse').collapse('hide');
+            }, 100);
+        }
+    });
+
+})(jQuery);
