@@ -77,9 +77,40 @@
         .typed-text-output {
             font-family: 'Poppins', sans-serif;
             font-size: 1.8rem;
-            color: #1a1a1a;
+            color: #e91e63;
             margin-bottom: 1.5rem;
             font-weight: 500;
+            animation: colorPulse 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes colorPulse {
+            0% {
+                color: #e91e63;
+                text-shadow: 0 0 5px rgba(233, 30, 99, 0.3);
+            }
+            100% {
+                color: #c2185b;
+                text-shadow: 0 0 10px rgba(233, 30, 99, 0.6);
+            }
+        }
+
+        /* Responsive Typed Text */
+        @media (max-width: 768px) {
+            .typed-text-output {
+                font-size: 1.4rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .typed-text-output {
+                font-size: 1.2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .typed-text-output {
+                font-size: 1rem;
+            }
         }
 
         .intro-text {
@@ -121,13 +152,19 @@
     justify-content: center;
     align-items: center;
     height: 100%;
-        bordered-radius: 25px;
+    border-radius: 25px;
+    overflow: hidden;
 }
 
 .portfolio-img img {
     max-width: 100%; 
     height: auto;
-    bordered-radius: 25px;
+    border-radius: 25px;
+    transition: transform 0.3s ease;
+}
+
+.portfolio-img img:hover {
+    transform: scale(1.05);
 }
 
 /* Enhanced Section Backgrounds */
@@ -496,7 +533,7 @@
                 <h2 class="hello-text wow fadeInUp" data-wow-delay="0.1s">HELLO, I'M</h2>
                 <h1 class="name-heading wow fadeInUp" data-wow-delay="0.3s">Telesphore Uwabera</h1>
                 <h1 class="typed-text-output wow fadeInUp" data-wow-delay="0.5s"></h1>
-                <h2 class="typed-text d-none">Software Engineer|Full Stack Web Developer|Cybersecurity Expert</h2>
+                <h2 class="typed-text d-none" style="font-size: 1.8rem;">Software Engineer|Full Stack Web Developer|Cybersecurity Expert</h2>
                 <p class="intro-text wow fadeInUp" data-wow-delay="0.7s">Passionate about creating secure and scalable software solutions. Specializing in full-stack web development and cybersecurity implementation.</p>
                 
                 <div class="action-buttons text-center mb-4">
@@ -566,19 +603,19 @@
                     <div class="stats-container">
                         <div class="d-flex align-items-center mb-4">
                             <h5 class="border-end pe-3 me-3 mb-0">Happy Clients</h5>
-                            <h2 class="text-primary fw-bold mb-0" data-toggle="counter-up">20+</h2>
+                            <h2 class="text-primary fw-bold mb-0" data-toggle="counter-up" data-count="40">40+</h2>
                         </div>
                         <p class="mb-4">I take pride in delivering high-quality solutions that exceed client expectations. My focus on user experience and attention to detail has helped me build strong relationships with my clients.</p>
                         
                         <div class="d-flex align-items-center mb-4">
                             <h5 class="border-end pe-3 me-3 mb-0">Projects Completed</h5>
-                            <h2 class="text-primary fw-bold mb-0" data-toggle="counter-up">55+</h2>
+                            <h2 class="text-primary fw-bold mb-0" data-toggle="counter-up" data-count="65">65+</h2>
                         </div>
                         <p class="mb-4">Each project is an opportunity to learn and grow. I approach every challenge with enthusiasm and dedication, ensuring that the final product meets the highest standards of quality and performance.</p>
 
                         <div class="d-flex align-items-center mb-4">
                             <h5 class="border-end pe-3 me-3 mb-0">Technologies Mastered</h5>
-                            <h2 class="text-primary fw-bold mb-0" data-toggle="counter-up">18+</h2>
+                            <h2 class="text-primary fw-bold mb-0" data-toggle="counter-up" data-count="12">12+</h2>
                         </div>
                         <p class="mb-0">I've mastered a wide range of technologies, including React.js, Node.js, Python, Django, and various database systems, allowing me to provide comprehensive solutions for any project. <br I'm always eager to explore new technologies and expand my skill set.</p>
                     </div>
@@ -1045,6 +1082,9 @@
                     <button id="loadMoreBtn" class="btn btn-primary btn-lg" onclick="loadMoreProjects()">
                         View More Projects <i class="fas fa-arrow-down ms-2"></i>
                     </button>
+                    <button id="viewLessBtn" class="btn btn-outline-primary btn-lg ms-3" onclick="viewLessProjects()" style="display: none; cursor: pointer !important; z-index: 9999; position: relative; pointer-events: auto;">
+                        View Less <i class="fas fa-arrow-up ms-2"></i>
+                    </button>
                 </div>
             </div>
         </div>
@@ -1236,6 +1276,7 @@
     function loadMoreProjects() {
         const hiddenProjects = document.querySelectorAll('.hidden-project');
         const loadMoreBtn = document.getElementById('loadMoreBtn');
+        const viewLessBtn = document.getElementById('viewLessBtn');
         
         // Show all remaining hidden projects
         hiddenProjects.forEach(project => {
@@ -1249,12 +1290,103 @@
             project.classList.remove('hidden-project');
         });
         
-        // Hide the button since all projects are now shown
+        // Hide "View More" button and show "View Less" button
         loadMoreBtn.style.display = 'none';
+        viewLessBtn.style.display = 'inline-block';
+        
+        // Attach event listener when button becomes visible
+        attachViewLessListener();
         
         // Reinitialize WOW.js for new elements
         if (typeof WOW !== 'undefined') {
             new WOW().init();
+        }
+    }
+
+    // View Less Projects Functionality
+    function viewLessProjects() {
+        console.log('View Less clicked'); // Debug log
+        
+        const allProjects = document.querySelectorAll('#projects-container .col-lg-4');
+        const loadMoreBtn = document.getElementById('loadMoreBtn');
+        const viewLessBtn = document.getElementById('viewLessBtn');
+        
+        console.log('Found projects:', allProjects.length); // Debug log
+        
+        // Add visual feedback
+        if (viewLessBtn) {
+            viewLessBtn.innerHTML = 'Collapsing... <i class="fas fa-spinner fa-spin ms-2"></i>';
+        }
+        
+        // Hide projects beyond the first 6
+        allProjects.forEach((project, index) => {
+            if (index >= 6) {
+                project.style.display = 'none';
+                project.classList.add('hidden-project');
+                console.log('Hiding project:', index); // Debug log
+            }
+        });
+        
+        // Show "View More" button and hide "View Less" button
+        if (loadMoreBtn) {
+            loadMoreBtn.style.display = 'inline-block';
+            console.log('Showing View More button');
+        }
+        if (viewLessBtn) {
+            viewLessBtn.style.display = 'none';
+            console.log('Hiding View Less button');
+        }
+        
+        // Scroll to projects section smoothly
+        setTimeout(() => {
+            const projectSection = document.getElementById('project');
+            if (projectSection) {
+                projectSection.scrollIntoView({ 
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+                console.log('Scrolling to projects section');
+            }
+        }, 100);
+    }
+
+    // Add event listener as backup
+    document.addEventListener('DOMContentLoaded', function() {
+        const viewLessBtn = document.getElementById('viewLessBtn');
+        if (viewLessBtn) {
+            console.log('View Less button found and event listener added');
+            viewLessBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                console.log('View Less button clicked via event listener');
+                viewLessProjects();
+            });
+            
+            // Add mouse events for debugging
+            viewLessBtn.addEventListener('mouseenter', function() {
+                console.log('Mouse entered View Less button');
+            });
+            
+            viewLessBtn.addEventListener('mouseleave', function() {
+                console.log('Mouse left View Less button');
+            });
+        } else {
+            console.log('View Less button NOT found!');
+        }
+    });
+    
+    // Additional backup - try to attach event listener when button becomes visible
+    function attachViewLessListener() {
+        const viewLessBtn = document.getElementById('viewLessBtn');
+        if (viewLessBtn && !viewLessBtn.hasAttribute('data-listener-attached')) {
+            viewLessBtn.setAttribute('data-listener-attached', 'true');
+            viewLessBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                console.log('View Less button clicked via dynamic event listener');
+                viewLessProjects();
+            });
+            console.log('Dynamic event listener attached to View Less button');
         }
     }
     </script>
