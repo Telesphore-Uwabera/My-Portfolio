@@ -911,7 +911,8 @@
                     <p class="text-muted">Explore my latest work and achievements</p>
                 </div>
             </div>
-            <div class="row g-4">
+            <div class="row g-4" id="projects-container">
+                <!-- First 6 projects (visible by default) -->
                 <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.1s">
                     <div class="portfolio-item">
                         <div class="portfolio-img">
@@ -1020,7 +1021,9 @@
                         </div>
                     </div>
                 </div>
-                <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.1s">
+                
+                <!-- Hidden projects (will be shown when "View More" is clicked) -->
+                <div class="col-lg-4 col-md-6 wow fadeInUp hidden-project" data-wow-delay="0.1s" style="display: none;">
                     <div class="portfolio-item">
                         <div class="portfolio-img">
                             <img src="images/Weather app.jpg" alt="Weather App">
@@ -1038,12 +1041,108 @@
                         </div>
                     </div>
                 </div>
+                
+                <!-- Additional projects can be added here as hidden projects -->
+                <div class="col-lg-4 col-md-6 wow fadeInUp hidden-project" data-wow-delay="0.3s" style="display: none;">
+                    <div class="portfolio-item">
+                        <div class="portfolio-img">
+                            <img src="images/logo1.jpg" alt="Project 8">
+                            <div class="portfolio-btn">
+                                <a href="images/logo1.jpg" data-lightbox="portfolio" title="Project 8">
+                                    <i class="fa fa-eye"></i>
+                                </a>
+                                <a href="#" target="_blank" title="View Live">
+                                    <i class="fa fa-link"></i>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="portfolio-content">
+                            <h4>Project 8</h4>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6 wow fadeInUp hidden-project" data-wow-delay="0.5s" style="display: none;">
+                    <div class="portfolio-item">
+                        <div class="portfolio-img">
+                            <img src="images/EcoRwanda.PNG" alt="Project 9">
+                            <div class="portfolio-btn">
+                                <a href="images/EcoRwanda.PNG" data-lightbox="portfolio" title="Project 9">
+                                    <i class="fa fa-eye"></i>
+                                </a>
+                                <a href="#" target="_blank" title="View Live">
+                                    <i class="fa fa-link"></i>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="portfolio-content">
+                            <h4>Project 9</h4>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6 wow fadeInUp hidden-project" data-wow-delay="0.1s" style="display: none;">
+                    <div class="portfolio-item">
+                        <div class="portfolio-img">
+                            <img src="images/TeleTech.jpg" alt="Project 10">
+                            <div class="portfolio-btn">
+                                <a href="images/TeleTech.jpg" data-lightbox="portfolio" title="Project 10">
+                                    <i class="fa fa-eye"></i>
+                                </a>
+                                <a href="#" target="_blank" title="View Live">
+                                    <i class="fa fa-link"></i>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="portfolio-content">
+                            <h4>Project 10</h4>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6 wow fadeInUp hidden-project" data-wow-delay="0.3s" style="display: none;">
+                    <div class="portfolio-item">
+                        <div class="portfolio-img">
+                            <img src="images/HoG.PNG" alt="Project 11">
+                            <div class="portfolio-btn">
+                                <a href="images/HoG.PNG" data-lightbox="portfolio" title="Project 11">
+                                    <i class="fa fa-eye"></i>
+                                </a>
+                                <a href="#" target="_blank" title="View Live">
+                                    <i class="fa fa-link"></i>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="portfolio-content">
+                            <h4>Project 11</h4>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6 wow fadeInUp hidden-project" data-wow-delay="0.5s" style="display: none;">
+                    <div class="portfolio-item">
+                        <div class="portfolio-img">
+                            <img src="images/mpano.jpg" alt="Project 12">
+                            <div class="portfolio-btn">
+                                <a href="images/mpano.jpg" data-lightbox="portfolio" title="Project 12">
+                                    <i class="fa fa-eye"></i>
+                                </a>
+                                <a href="#" target="_blank" title="View Live">
+                                    <i class="fa fa-link"></i>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="portfolio-content">
+                            <h4>Project 12</h4>
+                        </div>
+                    </div>
+                </div>
             </div>
             <div class="row mt-5">
                 <div class="col-12 text-center">
-                    <a href="https://github.com/Telesphore-Uwabera" target="_blank" class="btn btn-primary btn-lg">
-                        View All Projects <i class="fas fa-arrow-right ms-2"></i>
-                    </a>
+                    <button id="loadMoreBtn" class="btn btn-primary btn-lg" onclick="loadMoreProjects()">
+                        View More Projects <i class="fas fa-arrow-down ms-2"></i>
+                    </button>
                 </div>
             </div>
         </div>
@@ -1230,6 +1329,39 @@
         const sections = document.querySelectorAll('.container-xxl');
         sections.forEach(section => observer.observe(section));
     });
+
+    // Load More Projects Functionality
+    let projectsToShow = 6; // Number of projects to show initially
+    let projectsPerLoad = 6; // Number of projects to show per "Load More" click
+
+    function loadMoreProjects() {
+        const hiddenProjects = document.querySelectorAll('.hidden-project');
+        const loadMoreBtn = document.getElementById('loadMoreBtn');
+        
+        // Show next batch of hidden projects
+        for (let i = 0; i < projectsPerLoad && i < hiddenProjects.length; i++) {
+            hiddenProjects[i].style.display = 'block';
+            // Trigger animation
+            hiddenProjects[i].classList.add('wow', 'fadeInUp');
+        }
+        
+        // Remove shown projects from hidden list
+        const shownProjects = document.querySelectorAll('.hidden-project[style*="block"]');
+        shownProjects.forEach(project => {
+            project.classList.remove('hidden-project');
+        });
+        
+        // Check if there are more projects to show
+        const remainingHidden = document.querySelectorAll('.hidden-project');
+        if (remainingHidden.length === 0) {
+            loadMoreBtn.style.display = 'none';
+        }
+        
+        // Reinitialize WOW.js for new elements
+        if (typeof WOW !== 'undefined') {
+            new WOW().init();
+        }
+    }
     </script>
     <script>
     // Add this to your existing scripts
