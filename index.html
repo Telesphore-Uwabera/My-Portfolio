@@ -13,7 +13,7 @@
     <link rel="icon" type="image/png" href="images/UT&T_text_logo.svg.png">
     <meta charset="utf-8">
     <title>Telesphore Uwabera | Full Stack Developer | Cybersecurity Expert</title>
-    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport">
     <meta content="Telesphore Uwabera, Software Engineer, Full Stack Web Developer, Cybersecurity Engineer, Data Scientist, Graphic Designer" name=" keywords">
     <meta content="Professional portfolio showcasing my expertise in software engineering, web development, and design. Specializing in full-stack development, cybersecurity, and UI/UX design." name=" description">
     <meta content="Telesphore Uwabera | telesphoreuwabera.com" name="author" />
@@ -67,7 +67,9 @@
             font-weight: 700;
             background: linear-gradient(135deg, #1a1a1a 0%, #333333 100%);
             -webkit-background-clip: text;
+            background-clip: text;
             -webkit-text-fill-color: transparent;
+            color: transparent;
             margin-bottom: 1rem;
             animation: fadeInUp 0.8s ease;
             letter-spacing: -1px;
@@ -339,13 +341,13 @@
 }
 
 /* Gradient Text Effect */
-.text-gradient {
-    background: linear-gradient(135deg, #0d6efd 0%, #0dcaf0 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-    text-fill-color: transparent;
-}
+        .text-gradient {
+            background: linear-gradient(135deg, #0d6efd 0%, #0dcaf0 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            color: transparent;
+        }
 
 /* Enhanced Button Hover Effects */
 .btn-primary {
