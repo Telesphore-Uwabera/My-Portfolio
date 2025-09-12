@@ -16,14 +16,20 @@ body {
     color: var(--dark);
     line-height: 1.6;
     overflow-x: hidden;
+    padding-top: 80px; /* Add padding for fixed navbar */
 }
 
 /* Navigation */
 .navbar {
     padding: 1rem 0;
-    background: var(--white) !important;
-    box-shadow: var(--shadow);
+    background: rgba(255, 255, 255, 0.95) !important;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
     transition: var(--transition);
+    z-index: 1000;
+    position: fixed;
+    top: 0;
+    width: 100%;
 }
 
 .navbar-brand img {
@@ -32,11 +38,12 @@ body {
 }
 
 .navbar-nav .nav-link {
-    font-weight: 500;
+    font-weight: 600;
     padding: 0.5rem 1rem;
-    color: var(--dark);
+    color: var(--dark) !important;
     transition: all 0.3s ease;
     position: relative;
+    font-size: 1rem;
 }
 
 .navbar-nav .nav-link::after {
@@ -53,15 +60,17 @@ body {
 .navbar-nav .nav-link:hover,
 .navbar-nav .nav-link.active {
     color: var(--primary) !important;
+    transform: translateY(-2px);
 }
 
 .navbar-nav .nav-link:hover::after,
 .navbar-nav .nav-link.active::after {
     width: 100%;
+    background: var(--primary);
 }
 
 .navbar-nav .nav-link.active {
-    font-weight: 600;
+    font-weight: 700;
     color: var(--primary) !important;
 }
 
@@ -1114,11 +1123,11 @@ p, h1, h2, h3, h4, h5, h6, span, div {
     }
     
     .name-heading {
-        font-size: 3.5rem;
+        font-size: 2.8rem;
     }
     
     .typed-text-output {
-        font-size: 2.2rem;
+        font-size: 1.8rem;
     }
     
     .profile-img {
@@ -1135,17 +1144,17 @@ p, h1, h2, h3, h4, h5, h6, span, div {
     }
     
     .name-heading {
-        font-size: 3rem;
+        font-size: 2.5rem;
         text-align: center;
     }
     
     .hello-text {
-        font-size: 1.3rem;
+        font-size: 1.2rem;
         text-align: center;
     }
     
     .typed-text-output {
-        font-size: 1.8rem;
+        font-size: 1.4rem;
         text-align: center;
     }
     
@@ -1230,17 +1239,17 @@ p, h1, h2, h3, h4, h5, h6, span, div {
     }
     
     .name-heading {
-        font-size: 2.5rem;
+        font-size: 2.2rem;
         line-height: 1.1;
     }
     
     .hello-text {
-        font-size: 1.1rem;
+        font-size: 1rem;
         margin-bottom: 0.8rem;
     }
     
     .typed-text-output {
-        font-size: 1.4rem;
+        font-size: 1.2rem;
     }
     
     .intro-text {
@@ -1379,17 +1388,17 @@ p, h1, h2, h3, h4, h5, h6, span, div {
     }
     
     .name-heading {
-        font-size: 2rem;
+        font-size: 1.8rem;
         line-height: 1.1;
     }
     
     .hello-text {
-        font-size: 1rem;
+        font-size: 0.9rem;
         letter-spacing: 1px;
     }
     
     .typed-text-output {
-        font-size: 1.2rem;
+        font-size: 1.1rem;
     }
     
     .intro-text {
@@ -1566,17 +1575,17 @@ p, h1, h2, h3, h4, h5, h6, span, div {
     }
     
     .name-heading {
-        font-size: 1.8rem;
+        font-size: 1.6rem;
         line-height: 1.1;
     }
     
     .hello-text {
-        font-size: 0.9rem;
+        font-size: 0.8rem;
         letter-spacing: 0.5px;
     }
     
     .typed-text-output {
-        font-size: 1.1rem;
+        font-size: 1rem;
     }
     
     .intro-text {
@@ -1792,15 +1801,15 @@ p, h1, h2, h3, h4, h5, h6, span, div {
 /* Ultra Small Devices */
 @media (max-width: 360px) {
     .name-heading {
-        font-size: 1.6rem;
+        font-size: 1.4rem;
     }
     
     .hello-text {
-        font-size: 0.8rem;
+        font-size: 0.7rem;
     }
     
     .typed-text-output {
-        font-size: 1rem;
+        font-size: 0.9rem;
     }
     
     .intro-text {
