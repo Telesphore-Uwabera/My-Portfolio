@@ -182,7 +182,9 @@ body {
     margin-bottom: 1.5rem;
     background: linear-gradient(45deg, #007bff, #0056b3);
     -webkit-background-clip: text;
+    background-clip: text;
     -webkit-text-fill-color: transparent;
+    color: transparent;
     text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
     animation: slideInLeft 1s ease-out;
 }
@@ -201,7 +203,9 @@ body {
     font-weight: 700;
     background: linear-gradient(45deg, #2c3e50, #3498db);
     -webkit-background-clip: text;
+    background-clip: text;
     -webkit-text-fill-color: transparent;
+    color: transparent;
     margin: 1rem 0;
     min-height: 3.2rem;
 }
@@ -325,7 +329,9 @@ body {
     margin-bottom: 0.5rem;
     background: linear-gradient(to right, #ffffff, #e6f0ff);
     -webkit-background-clip: text;
+    background-clip: text;
     -webkit-text-fill-color: transparent;
+    color: transparent;
     text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.2);
     position: relative;
     z-index: 2;
@@ -620,6 +626,33 @@ body {
     height: 100%;
     object-fit: cover;
     transition: transform 0.3s ease;
+    border-radius: 20px 20px 0 0;
+}
+
+/* Portfolio images responsive fixes */
+.portfolio-img {
+    width: 100%;
+    height: 200px;
+    overflow: hidden;
+    border-radius: 20px 20px 0 0;
+}
+
+@media (max-width: 768px) {
+    .portfolio-img {
+        height: 180px;
+    }
+}
+
+@media (max-width: 576px) {
+    .portfolio-img {
+        height: 160px;
+    }
+}
+
+@media (max-width: 480px) {
+    .portfolio-img {
+        height: 140px;
+    }
 }
 
 .portfolio-content {
@@ -1003,6 +1036,68 @@ body {
     transform: translateY(-2px);
 }
 
+/* Mobile Responsiveness Fixes */
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    overflow-x: hidden;
+    width: 100%;
+    max-width: 100%;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+}
+
+.container, .container-fluid, .container-xxl {
+    max-width: 100%;
+    padding-left: 15px;
+    padding-right: 15px;
+}
+
+/* Ensure all images are responsive */
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* Prevent any element from causing horizontal overflow */
+* {
+    max-width: 100%;
+}
+
+/* Specific fixes for common overflow issues */
+pre, code, .table-responsive {
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+/* Ensure text doesn't cause horizontal scrolling */
+p, h1, h2, h3, h4, h5, h6, span, div {
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+}
+
+/* Fix horizontal scrolling */
+.row {
+    margin-left: 0;
+    margin-right: 0;
+}
+
+.col, .col-1, .col-2, .col-3, .col-4, .col-5, .col-6, .col-7, .col-8, .col-9, .col-10, .col-11, .col-12,
+.col-auto, .col-lg, .col-lg-1, .col-lg-2, .col-lg-3, .col-lg-4, .col-lg-5, .col-lg-6, .col-lg-7, .col-lg-8, .col-lg-9, .col-lg-10, .col-lg-11, .col-lg-12,
+.col-md, .col-md-1, .col-md-2, .col-md-3, .col-md-4, .col-md-5, .col-md-6, .col-md-7, .col-md-8, .col-md-9, .col-md-10, .col-md-11, .col-md-12,
+.col-sm, .col-sm-1, .col-sm-2, .col-sm-3, .col-sm-4, .col-sm-5, .col-sm-6, .col-sm-7, .col-sm-8, .col-sm-9, .col-sm-10, .col-sm-11, .col-sm-12,
+.col-xl, .col-xl-1, .col-xl-2, .col-xl-3, .col-xl-4, .col-xl-5, .col-xl-6, .col-xl-7, .col-xl-8, .col-xl-9, .col-xl-10, .col-xl-11, .col-xl-12,
+.col-xxl, .col-xxl-1, .col-xxl-2, .col-xxl-3, .col-xxl-4, .col-xxl-5, .col-xxl-6, .col-xxl-7, .col-xxl-8, .col-xxl-9, .col-xxl-10, .col-xxl-11, .col-xxl-12 {
+    padding-left: 15px;
+    padding-right: 15px;
+}
+
 /* Responsive Design */
 @media (max-width: 1200px) {
     .portfolio-container {
@@ -1010,38 +1105,147 @@ body {
     }
 }
 
-@media (max-width: 991px) {
-    .portfolio-container {
-        grid-template-columns: repeat(1, 1fr);
+/* Large Tablets and Small Laptops */
+@media (max-width: 1199.98px) {
+    .container, .container-lg, .container-md, .container-sm, .container-xl, .container-xxl {
+        max-width: 100%;
+        padding-left: 20px;
+        padding-right: 20px;
     }
     
-    .portfolio-item {
-        aspect-ratio: 16/9;
+    .name-heading {
+        font-size: 3.5rem;
+    }
+    
+    .typed-text-output {
+        font-size: 2.2rem;
+    }
+    
+    .profile-img {
+        width: 350px;
+        height: 350px;
+    }
+}
+
+/* Tablets */
+@media (max-width: 991.98px) {
+    .container, .container-lg, .container-md, .container-sm, .container-xl, .container-xxl {
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+    
+    .name-heading {
+        font-size: 3rem;
+        text-align: center;
+    }
+    
+    .hello-text {
+        font-size: 1.3rem;
+        text-align: center;
+    }
+    
+    .typed-text-output {
+        font-size: 1.8rem;
+        text-align: center;
+    }
+    
+    .intro-text {
+        font-size: 1.1rem;
+        text-align: center;
+        margin: 0 auto 2rem;
     }
     
     .profile-img {
         width: 300px;
         height: 300px;
+        margin: 0 auto;
     }
     
     .skill-cards {
-        max-width: 250px;
+        max-width: 280px;
+        margin: 0 auto;
+    }
+    
+    .action-buttons {
+        flex-direction: column;
+        align-items: center;
+        gap: 1rem;
+    }
+    
+    .action-buttons .btn {
+        min-width: 250px;
+        width: 100%;
+        max-width: 300px;
+    }
+    
+    .social-icons {
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+    
+    .years {
+        padding: 2.5rem;
+        margin-bottom: 1.5rem;
+    }
+    
+    .years h1 {
+        font-size: 4rem;
+    }
+    
+    .years h5 {
+        font-size: 1.5rem;
+    }
+    
+    .years h3 {
+        font-size: 1.6rem;
+    }
+    
+    .about-features {
+        padding: 2rem;
+    }
+    
+    .stats-container {
+        padding: 2rem;
+    }
+    
+    .contact-form {
+        padding: 2rem;
+    }
+    
+    .portfolio-container {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.5rem;
+    }
+    
+    .portfolio-item {
+        aspect-ratio: 4/3;
     }
 }
 
-@media (max-width: 576px) {
-    .portfolio-item {
-        aspect-ratio: 3/4;
+/* Large Mobile Phones */
+@media (max-width: 767.98px) {
+    .container, .container-lg, .container-md, .container-sm, .container-xl, .container-xxl {
+        padding-left: 10px;
+        padding-right: 10px;
     }
     
-    .portfolio-content h4 {
-        font-size: 18px;
+    .name-heading {
+        font-size: 2.5rem;
+        line-height: 1.1;
     }
     
-    .portfolio-btn a {
-        width: 45px;
-        height: 45px;
-        font-size: 18px;
+    .hello-text {
+        font-size: 1.1rem;
+        margin-bottom: 0.8rem;
+    }
+    
+    .typed-text-output {
+        font-size: 1.4rem;
+    }
+    
+    .intro-text {
+        font-size: 1rem;
+        line-height: 1.6;
     }
     
     .profile-img {
@@ -1049,8 +1253,14 @@ body {
         height: 250px;
     }
     
+    .skill-cards {
+        max-width: 100%;
+        padding: 0 10px;
+    }
+    
     .skill-highlight {
-        padding: 0.8rem !important;
+        padding: 1rem;
+        margin-bottom: 1rem;
     }
     
     .skill-highlight h5 {
@@ -1059,6 +1269,571 @@ body {
     
     .skill-highlight p {
         font-size: 12px;
+    }
+    
+    .action-buttons {
+        padding: 0 10px;
+    }
+    
+    .action-buttons .btn {
+        min-width: 200px;
+        padding: 0.8rem 1.5rem;
+        font-size: 0.9rem;
+    }
+    
+    .social-icons {
+        gap: 10px;
+    }
+    
+    .social-icon {
+        width: 45px;
+        height: 45px;
+        font-size: 1.2rem;
+    }
+    
+    .years {
+        padding: 2rem;
+        margin-bottom: 1rem;
+    }
+    
+    .years h1 {
+        font-size: 3.5rem;
+    }
+    
+    .years h5 {
+        font-size: 1.2rem;
+        letter-spacing: 2px;
+    }
+    
+    .years h3 {
+        font-size: 1.3rem;
+    }
+    
+    .about-features {
+        padding: 1.5rem;
+    }
+    
+    .about-features p {
+        font-size: 1rem;
+        margin-bottom: 1rem;
+    }
+    
+    .stats-container {
+        padding: 1.5rem;
+    }
+    
+    .stats-container h2 {
+        font-size: 2.5rem;
+    }
+    
+    .stats-container h5 {
+        font-size: 1rem;
+    }
+    
+    .contact-form {
+        padding: 1.5rem;
+    }
+    
+    .form-floating input,
+    .form-floating textarea {
+        padding: 0.8rem;
+        font-size: 0.9rem;
+    }
+    
+    .contact-form .btn-primary {
+        padding: 0.8rem 1.5rem;
+        font-size: 0.9rem;
+    }
+    
+    .portfolio-container {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+        padding: 0 10px;
+    }
+    
+    .portfolio-item {
+        aspect-ratio: 4/3;
+        margin: 0;
+    }
+    
+    .portfolio-content h4 {
+        font-size: 16px;
+    }
+    
+    .portfolio-btn a {
+        width: 40px;
+        height: 40px;
+        font-size: 16px;
+    }
+    
+    .map-container iframe {
+        height: 250px;
+    }
+}
+
+/* Small Mobile Phones */
+@media (max-width: 576px) {
+    .container, .container-lg, .container-md, .container-sm, .container-xl, .container-xxl {
+        padding-left: 8px;
+        padding-right: 8px;
+    }
+    
+    .name-heading {
+        font-size: 2rem;
+        line-height: 1.1;
+    }
+    
+    .hello-text {
+        font-size: 1rem;
+        letter-spacing: 1px;
+    }
+    
+    .typed-text-output {
+        font-size: 1.2rem;
+    }
+    
+    .intro-text {
+        font-size: 0.95rem;
+        line-height: 1.5;
+    }
+    
+    .profile-img {
+        width: 200px;
+        height: 200px;
+    }
+    
+    .skill-highlight {
+        padding: 0.8rem;
+        margin-bottom: 0.8rem;
+    }
+    
+    .skill-highlight h5 {
+        font-size: 13px;
+    }
+    
+    .skill-highlight p {
+        font-size: 11px;
+    }
+    
+    .action-buttons .btn {
+        min-width: 180px;
+        padding: 0.7rem 1.2rem;
+        font-size: 0.85rem;
+    }
+    
+    .social-icon {
+        width: 40px;
+        height: 40px;
+        font-size: 1rem;
+    }
+    
+    .years {
+        padding: 1.5rem;
+        margin-bottom: 1rem;
+    }
+    
+    .years h1 {
+        font-size: 3rem;
+    }
+    
+    .years h5 {
+        font-size: 1rem;
+        letter-spacing: 1px;
+    }
+    
+    .years h3 {
+        font-size: 1.1rem;
+    }
+    
+    .about-features {
+        padding: 1rem;
+    }
+    
+    .about-features p {
+        font-size: 0.9rem;
+        margin-bottom: 0.8rem;
+    }
+    
+    .stats-container {
+        padding: 1rem;
+    }
+    
+    .stats-container h2 {
+        font-size: 2rem;
+    }
+    
+    .stats-container h5 {
+        font-size: 0.9rem;
+    }
+    
+    .stats-container p {
+        font-size: 0.9rem;
+    }
+    
+    .contact-form {
+        padding: 1rem;
+    }
+    
+    .form-floating input,
+    .form-floating textarea {
+        padding: 0.7rem;
+        font-size: 0.85rem;
+    }
+    
+    .contact-form .btn-primary {
+        padding: 0.7rem 1.2rem;
+        font-size: 0.85rem;
+    }
+    
+    .portfolio-item {
+        aspect-ratio: 3/4;
+        margin: 0;
+    }
+    
+    .portfolio-content h4 {
+        font-size: 14px;
+    }
+    
+    .portfolio-btn a {
+        width: 35px;
+        height: 35px;
+        font-size: 14px;
+    }
+    
+    .map-container iframe {
+        height: 200px;
+    }
+    
+    /* Service cards mobile optimization */
+    .service-item {
+        padding: 1.5rem;
+        margin-bottom: 1rem;
+    }
+    
+    .service-icon {
+        width: 50px;
+        height: 50px;
+        margin-bottom: 1rem;
+    }
+    
+    .service-content h4 {
+        font-size: 1.1rem;
+        margin-bottom: 0.8rem;
+    }
+    
+    .service-content p {
+        font-size: 0.9rem;
+        margin-bottom: 1rem;
+    }
+    
+    .service-features {
+        font-size: 0.85rem;
+    }
+    
+    /* Skill cards mobile optimization */
+    .skill-card {
+        padding: 1.5rem;
+        margin-bottom: 1.5rem;
+    }
+    
+    .skill-header {
+        margin-bottom: 1rem;
+    }
+    
+    .skill-header i {
+        font-size: 1.5rem;
+        margin-right: 10px;
+    }
+    
+    .skill-header h5 {
+        font-size: 1rem;
+    }
+    
+    .skill-name {
+        font-size: 0.9rem;
+    }
+    
+    .skill-description {
+        font-size: 0.8rem;
+    }
+}
+
+/* Extra Small Mobile Devices */
+@media (max-width: 480px) {
+    .container, .container-lg, .container-md, .container-sm, .container-xl, .container-xxl {
+        padding-left: 5px;
+        padding-right: 5px;
+    }
+    
+    .name-heading {
+        font-size: 1.8rem;
+        line-height: 1.1;
+    }
+    
+    .hello-text {
+        font-size: 0.9rem;
+        letter-spacing: 0.5px;
+    }
+    
+    .typed-text-output {
+        font-size: 1.1rem;
+    }
+    
+    .intro-text {
+        font-size: 0.9rem;
+        line-height: 1.4;
+    }
+    
+    .profile-img {
+        width: 180px;
+        height: 180px;
+    }
+    
+    .skill-highlight {
+        padding: 0.7rem;
+        margin-bottom: 0.7rem;
+    }
+    
+    .skill-highlight h5 {
+        font-size: 12px;
+    }
+    
+    .skill-highlight p {
+        font-size: 10px;
+    }
+    
+    .action-buttons .btn {
+        min-width: 160px;
+        padding: 0.6rem 1rem;
+        font-size: 0.8rem;
+    }
+    
+    .social-icon {
+        width: 35px;
+        height: 35px;
+        font-size: 0.9rem;
+    }
+    
+    .years {
+        padding: 1.2rem;
+        margin-bottom: 0.8rem;
+    }
+    
+    .years h1 {
+        font-size: 2.5rem;
+    }
+    
+    .years h5 {
+        font-size: 0.9rem;
+        letter-spacing: 0.5px;
+    }
+    
+    .years h3 {
+        font-size: 1rem;
+    }
+    
+    .about-features {
+        padding: 0.8rem;
+    }
+    
+    .about-features p {
+        font-size: 0.85rem;
+        margin-bottom: 0.7rem;
+    }
+    
+    .stats-container {
+        padding: 0.8rem;
+    }
+    
+    .stats-container h2 {
+        font-size: 1.8rem;
+    }
+    
+    .stats-container h5 {
+        font-size: 0.85rem;
+    }
+    
+    .stats-container p {
+        font-size: 0.85rem;
+    }
+    
+    .contact-form {
+        padding: 0.8rem;
+    }
+    
+    .form-floating input,
+    .form-floating textarea {
+        padding: 0.6rem;
+        font-size: 0.8rem;
+    }
+    
+    .contact-form .btn-primary {
+        padding: 0.6rem 1rem;
+        font-size: 0.8rem;
+    }
+    
+    .portfolio-item {
+        aspect-ratio: 3/4;
+        margin: 0;
+    }
+    
+    .portfolio-content h4 {
+        font-size: 13px;
+    }
+    
+    .portfolio-btn a {
+        width: 30px;
+        height: 30px;
+        font-size: 12px;
+    }
+    
+    .map-container iframe {
+        height: 180px;
+    }
+    
+    .service-item {
+        padding: 1rem;
+        margin-bottom: 0.8rem;
+    }
+    
+    .service-icon {
+        width: 45px;
+        height: 45px;
+        margin-bottom: 0.8rem;
+    }
+    
+    .service-content h4 {
+        font-size: 1rem;
+        margin-bottom: 0.6rem;
+    }
+    
+    .service-content p {
+        font-size: 0.85rem;
+        margin-bottom: 0.8rem;
+    }
+    
+    .service-features {
+        font-size: 0.8rem;
+    }
+    
+    .skill-card {
+        padding: 1rem;
+        margin-bottom: 1rem;
+    }
+    
+    .skill-header {
+        margin-bottom: 0.8rem;
+    }
+    
+    .skill-header i {
+        font-size: 1.3rem;
+        margin-right: 8px;
+    }
+    
+    .skill-header h5 {
+        font-size: 0.9rem;
+    }
+    
+    .skill-name {
+        font-size: 0.85rem;
+    }
+    
+    .skill-description {
+        font-size: 0.75rem;
+    }
+    
+    /* Navigation mobile optimization */
+    .navbar-brand img {
+        height: 35px;
+    }
+    
+    .nav-link {
+        font-size: 0.9rem;
+        padding: 0.4rem 0.8rem !important;
+    }
+    
+    .btn-primary.nav-btn {
+        padding: 0.5rem 1rem;
+        font-size: 0.8rem;
+    }
+    
+    /* Footer mobile optimization */
+    .footer {
+        padding: 2rem 0 1rem;
+    }
+    
+    .footer h5 {
+        font-size: 1.1rem;
+        margin-bottom: 1rem;
+    }
+    
+    .footer .btn-square {
+        width: 35px;
+        height: 35px;
+        font-size: 14px;
+    }
+    
+    .footer .contact-item {
+        padding: 8px 0;
+    }
+    
+    .footer .contact-item i {
+        width: 25px;
+        height: 25px;
+        font-size: 12px;
+        margin-right: 10px;
+    }
+    
+    .footer .contact-item span {
+        font-size: 0.85rem;
+    }
+}
+
+/* Ultra Small Devices */
+@media (max-width: 360px) {
+    .name-heading {
+        font-size: 1.6rem;
+    }
+    
+    .hello-text {
+        font-size: 0.8rem;
+    }
+    
+    .typed-text-output {
+        font-size: 1rem;
+    }
+    
+    .intro-text {
+        font-size: 0.85rem;
+    }
+    
+    .profile-img {
+        width: 160px;
+        height: 160px;
+    }
+    
+    .action-buttons .btn {
+        min-width: 140px;
+        padding: 0.5rem 0.8rem;
+        font-size: 0.75rem;
+    }
+    
+    .social-icon {
+        width: 32px;
+        height: 32px;
+        font-size: 0.8rem;
+    }
+    
+    .years h1 {
+        font-size: 2.2rem;
+    }
+    
+    .years h5 {
+        font-size: 0.8rem;
+    }
+    
+    .years h3 {
+        font-size: 0.9rem;
     }
 }
 
@@ -1366,7 +2141,9 @@ body {
     font-weight: 800;
     background: linear-gradient(45deg, #007bff, #00c6ff);
     -webkit-background-clip: text;
+    background-clip: text;
     -webkit-text-fill-color: transparent;
+    color: transparent;
     margin-bottom: 1rem;
     text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
 }
