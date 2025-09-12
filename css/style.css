@@ -208,6 +208,14 @@ body {
     letter-spacing: 2px;
 }
 
+.intro-text {
+    font-size: 1.2rem;
+    line-height: 1.6;
+    text-align: center;
+    margin: 0 auto 2rem;
+    max-width: 600px;
+}
+
 
 .typed-text {
     display: none;
@@ -1305,6 +1313,7 @@ p, h1, h2, h3, h4, h5, h6, span, div {
     .intro-text {
         font-size: 1rem;
         line-height: 1.6;
+        text-align: center;
     }
     
     .profile-img {
@@ -1456,6 +1465,7 @@ p, h1, h2, h3, h4, h5, h6, span, div {
     .intro-text {
         font-size: 0.95rem;
         line-height: 1.5;
+        text-align: center;
     }
     
     .profile-img {
@@ -1650,6 +1660,7 @@ p, h1, h2, h3, h4, h5, h6, span, div {
     .intro-text {
         font-size: 0.9rem;
         line-height: 1.4;
+        text-align: center;
     }
     
     .profile-img {
@@ -1880,6 +1891,7 @@ p, h1, h2, h3, h4, h5, h6, span, div {
     
     .intro-text {
         font-size: 0.85rem;
+        text-align: center;
     }
     
     .profile-img {
