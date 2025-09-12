@@ -1049,6 +1049,24 @@ html, body {
 body {
     margin: 0;
     padding: 0;
+    padding-top: 80px; /* Add padding for fixed navbar */
+}
+
+/* Layout adjustments for new structure */
+.action-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin: 2rem auto;
+    flex-wrap: wrap;
+}
+
+.social-icons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin: 2rem auto;
+    padding: 1rem 0;
 }
 
 .container, .container-fluid, .container-xxl {
@@ -1152,6 +1170,23 @@ p, h1, h2, h3, h4, h5, h6, span, div {
         font-size: 1.1rem;
         text-align: center;
         margin: 0 auto 2rem;
+    }
+    
+    .action-buttons {
+        flex-direction: column;
+        align-items: center;
+        gap: 0.8rem;
+    }
+    
+    .action-buttons .btn {
+        width: 100%;
+        max-width: 250px;
+    }
+    
+    .social-icons {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 12px;
     }
     
     .profile-img {
