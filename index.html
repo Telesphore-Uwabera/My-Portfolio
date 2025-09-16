@@ -10,7 +10,7 @@
 
         gtag('config', 'G-QBG1BNZ6X6');
     </script>
-    <link rel="icon" type="image/png" href="images/UT&T_text_logo.svg.png">
+    <link rel="icon" type="image/png" href="images/UTLogo.png">
     <meta charset="utf-8">
     <title>Telesphore Uwabera | Full-stack Developer | Cybersecurity Expert | Graphic Designer</title>
     <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport">
@@ -386,6 +386,139 @@
     transform: translateY(0);
 }
 
+/* Projects Carousel Styles */
+.projects-carousel-container {
+    position: relative;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 60px;
+    overflow: visible;
+}
+
+
+.projects-carousel {
+    overflow: hidden;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.carousel-track {
+    display: flex;
+    transition: transform 0.5s ease;
+    width: 100%;
+}
+
+.carousel-slide {
+    flex-shrink: 0;
+    padding: 15px;
+    box-sizing: border-box;
+    width: 100%; /* Default: 1 project per view on mobile */
+}
+
+/* Responsive slide widths */
+@media (min-width: 480px) {
+    .carousel-slide {
+        width: 50%; /* 2 projects per view on small screens */
+    }
+}
+
+@media (min-width: 768px) {
+    .carousel-slide {
+        width: 33.333%; /* 3 projects per view on medium screens */
+    }
+}
+
+@media (min-width: 992px) {
+    .carousel-slide {
+        width: 25%; /* 4 projects per view on large screens */
+    }
+}
+
+@media (min-width: 1200px) {
+    .carousel-slide {
+        width: 20%; /* 5 projects per view on extra large screens */
+    }
+}
+
+.carousel-slide .portfolio-item {
+    margin: 0;
+    height: 100%;
+}
+
+.carousel-indicators {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 30px;
+}
+
+.indicator {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #ddd;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.indicator.active {
+    background: #0d6efd;
+    transform: scale(1.2);
+}
+
+.indicator:hover {
+    background: #0d6efd;
+    opacity: 0.7;
+}
+
+/* Project Link Styling */
+.carousel-slide .project-link {
+    color: #333;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.carousel-slide .project-link:hover {
+    color: #0d6efd;
+    text-decoration: none;
+}
+
+/* Responsive Carousel */
+@media (max-width: 992px) {
+    .projects-carousel-container {
+        padding: 0 20px;
+        margin: 0 10px;
+    }
+}
+
+@media (max-width: 768px) {
+    .projects-carousel-container {
+        padding: 0 15px;
+        margin: 0 15px;
+    }
+}
+
+@media (max-width: 576px) {
+    .projects-carousel-container {
+        padding: 0 10px;
+        margin: 0 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .projects-carousel-container {
+        padding: 0 5px;
+        margin: 0 25px;
+    }
+}
+
+@media (max-width: 360px) {
+    .projects-carousel-container {
+        padding: 0 5px;
+        margin: 0 30px;
+    }
+}
+
 /* Enhanced Navigation Styles */
 .navbar {
     transition: all 0.3s ease;
@@ -504,7 +637,7 @@
     <nav class="navbar navbar-expand-lg bg-white navbar-light fixed-top shadow py-lg-0 px-4 px-lg-5 wow fadeIn"
         data-wow-delay="0.1s">
         <a href="index.html" class="navbar-brand d-block d-lg-none">
-            <img src="images/UT&T_text_logo.svg.png" alt="Telesphore_Uwabera_logo" height="40" width="40">
+            <img src="images/UTLogo.png" alt="Telesphore_Uwabera_logo" height="40" width="40">
         </a>
         <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
             <span class="navbar-toggler-icon"></span>
@@ -519,7 +652,7 @@
                 <a href="#contact" class="nav-item nav-link">Contact</a>
             </div>
             <a href="index.html" class="navbar-brand py-3 px-4 mx-3 d-none d-lg-block">
-                <img src="images/UT&T_text_logo.svg.png" alt="Telesphore_Uwabera_logo" height="60">
+                <img src="images/UTLogo.png" alt="Telesphore_Uwabera_logo" height="60">
             </a>
             <div class="navbar-nav me-auto py-0">
                 <a class="btn btn-primary nav-btn" href="https://api.whatsapp.com/send?phone=250785043355&text=Hi!&source=&data=" target="_blank">
@@ -531,7 +664,7 @@
    <div class="container-fluid bg-light" id="home">
     <div class="container">
         <div class="row g-5 align-items-center">
-            <div class="col-lg-6 text-center text-lg-start">
+            <div class="col-lg-6 text-center">
                 <h2 class="hello-text wow fadeInUp" data-wow-delay="0.1s">HELLO, I'M</h2>
                 <h1 class="name-heading wow fadeInUp" data-wow-delay="0.3s">Telesphore Uwabera</h1>
                 <h1 class="typed-text-output wow fadeInUp" data-wow-delay="0.5s"></h1>
@@ -540,7 +673,7 @@
             </div>
             <div class="col-lg-6">
                 <div class="profile-image-container text-center">
-                    <img src="images/IMG_1527.jpg" alt="Telesphore Uwabera" class="profile-img mb-4 wow fadeInUp" data-wow-delay="0.9s">
+                    <img src="images/Telesphore.jpg" alt="Telesphore Uwabera" class="profile-img mb-4 wow fadeInUp" data-wow-delay="0.9s">
                     <div class="skill-cards wow fadeInUp" data-wow-delay="1.1s">
                         <div class="skill-highlight p-3 mb-3 rounded bg-white shadow-sm">
                             <h5 class="mb-1">Software Development</h5>
@@ -948,150 +1081,176 @@
         </div>
     </div>
     <div class="container-xxl py-6 pt-5" id="project">
-        <div class="container">
+        <div class="container" style="overflow: visible;">
             <div class="row g-5 mb-5 align-items-center wow fadeInUp" data-wow-delay="0.1s">
                 <div class="col-12 text-center">
                     <h1 class="display-5 mb-0">My Projects</h1>
                     <p class="text-muted">Explore my latest work and achievements</p>
                 </div>
             </div>
-            <div class="row g-4" id="projects-container">
-                <!-- All your actual projects -->
-                <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.1s">
-                    <div class="portfolio-item">
-                        <div class="portfolio-img">
-                            <img src="images/logo1.jpg" alt="African Fintech Index">
-                            <div class="portfolio-btn">
-                                <a href="images/logo1.jpg" data-lightbox="portfolio" title="African Fintech Index">
-                                    <i class="fa fa-eye"></i>
-                                </a>
-                                <a href="https://africanfintechindex.netlify.app/" target="_blank" title="View Live">
-                                    <i class="fa fa-link"></i>
-                                </a>
+            <!-- Projects Carousel -->
+            <div class="projects-carousel-container">
+                
+                <div class="projects-carousel" id="projects-carousel">
+                    <div class="carousel-track" id="carousel-track">
+                        <!-- Project 1: AY Rwanda Union Mission -->
+                        <div class="carousel-slide">
+                            <div class="portfolio-item">
+                                <div class="portfolio-img">
+                                    <img src="images/AYRUM.jpg" alt="AY Rwanda Union Mission">
+                                    <div class="portfolio-btn">
+                                        <a href="images/AYRUM.jpg" data-lightbox="portfolio" title="AY Rwanda Union Mission">
+                                            <i class="fa fa-eye"></i>
+                                        </a>
+                                        <a href="https://ayrum.netlify.app/" target="_blank" title="View Live">
+                                            <i class="fa fa-link"></i>
+                                        </a>
+                                    </div>
+                                </div>
+                                <div class="portfolio-content">
+                                    <h4><a href="https://ayrum.netlify.app/" target="_blank" class="project-link">AY Rwanda Union Mission Website</a></h4>
+                                </div>
                             </div>
                         </div>
-                        <div class="portfolio-content">
-                            <h4>African Fintech Index</h4>
+                        <!-- Project 2: African Fintech Index -->
+                        <div class="carousel-slide">
+                            <div class="portfolio-item">
+                                <div class="portfolio-img">
+                                    <img src="images/AfriFinTech.jpg" alt="African Fintech Index">
+                                    <div class="portfolio-btn">
+                                        <a href="images/AfriFinTech.jpg" data-lightbox="portfolio" title="African Fintech Index">
+                                            <i class="fa fa-eye"></i>
+                                        </a>
+                                        <a href="https://africanfintechindex.netlify.app/" target="_blank" title="View Live">
+                                            <i class="fa fa-link"></i>
+                                        </a>
+                                    </div>
+                                </div>
+                                <div class="portfolio-content">
+                                    <h4><a href="https://african-fintech-index.netlify.app/" target="_blank" class="project-link">African Fintech Index</a></h4>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Project 3: EcoRwanda Conservation Portal -->
+                        <div class="carousel-slide">
+                            <div class="portfolio-item">
+                                <div class="portfolio-img">
+                                    <img src="images/EcoRwanda.PNG" alt="EcoRwanda">
+                                    <div class="portfolio-btn">
+                                        <a href="images/EcoRwanda.PNG" data-lightbox="portfolio" title="EcoRwanda">
+                                            <i class="fa fa-eye"></i>
+                                        </a>
+                                        <a href="https://ecorwandaconservationportal.netlify.app/" target="_blank" title="View Live">
+                                            <i class="fa fa-link"></i>
+                                        </a>
+                                    </div>
+                                </div>
+                                <div class="portfolio-content">
+                                    <h4><a href="https://ecorwanda.netlify.app/" target="_blank" class="project-link">EcoRwanda Conservation Portal</a></h4>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Project 4: TeleTech website -->
+                        <div class="carousel-slide">
+                            <div class="portfolio-item">
+                                <div class="portfolio-img">
+                                    <img src="images/TeleTech.jpg" alt="TeleTech">
+                                    <div class="portfolio-btn">
+                                        <a href="images/TeleTech.jpg" data-lightbox="portfolio" title="TeleTech">
+                                            <i class="fa fa-eye"></i>
+                                        </a>
+                                        <a href="https://teletech.netlify.app/" target="_blank" title="View Live">
+                                            <i class="fa fa-link"></i>
+                                        </a>
+                                    </div>
+                                </div>
+                                <div class="portfolio-content">
+                                    <h4><a href="https://teletechsolutions.netlify.app/" target="_blank" class="project-link">TeleTech website</a></h4>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Project 5: House of Genious -->
+                        <div class="carousel-slide">
+                            <div class="portfolio-item">
+                                <div class="portfolio-img">
+                                    <img src="images/HoG.PNG" alt="House of Genious">
+                                    <div class="portfolio-btn">
+                                        <a href="images/HoG.PNG" data-lightbox="portfolio" title="House of Genious">
+                                            <i class="fa fa-eye"></i>
+                                        </a>
+                                        <a href="https://houseofgenius.rw/" target="_blank" title="View Live">
+                                            <i class="fa fa-link"></i>
+                                        </a>
+                                    </div>
+                                </div>
+                                <div class="portfolio-content">
+                                    <h4><a href="https://houseofgenius.rw/" target="_blank" class="project-link">House of Genious</a></h4>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Project 6: Mpano Courier -->
+                        <div class="carousel-slide">
+                            <div class="portfolio-item">
+                                <div class="portfolio-img">
+                                    <img src="images/mpano.jpg" alt="Mpano Courier">
+                                    <div class="portfolio-btn">
+                                        <a href="images/mpano.jpg" data-lightbox="portfolio" title="Mpano Courier">
+                                            <i class="fa fa-eye"></i>
+                                        </a>
+                                        <a href="https://mpanocourierandrelocation.rw" target="_blank" title="View Live">
+                                            <i class="fa fa-link"></i>
+                                        </a>
+                                    </div>
+                                </div>
+                                <div class="portfolio-content">
+                                    <h4><a href="https://mpano.netlify.app/" target="_blank" class="project-link">Mpano Courier</a></h4>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Project 7: Muhizi Construction -->
+                        <div class="carousel-slide">
+                            <div class="portfolio-item">
+                                <div class="portfolio-img">
+                                    <img src="images/muhizi.jpg" alt="Muhizi Construction">
+                                    <div class="portfolio-btn">
+                                        <a href="images/muhizi.jpg" data-lightbox="portfolio" title="Muhizi Construction">
+                                            <i class="fa fa-eye"></i>
+                                        </a>
+                                        <a href="http://www.muhizidesigningconstruction.rw" target="_blank" title="View Live">
+                                            <i class="fa fa-link"></i>
+                                        </a>
+                                    </div>
+                                </div>
+                                <div class="portfolio-content">
+                                    <h4><a href="https://muhiziconstruction.netlify.app/" target="_blank" class="project-link">Muhizi Construction</a></h4>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Project 8: Weather App -->
+                        <div class="carousel-slide">
+                            <div class="portfolio-item">
+                                <div class="portfolio-img">
+                                    <img src="images/WeatherApp.jpg" alt="Weather App">
+                                    <div class="portfolio-btn">
+                                        <a href="images/WeatherApp.jpg" data-lightbox="portfolio" title="Weather App">
+                                            <i class="fa fa-eye"></i>
+                                        </a>
+                                        <a href="https://telesphore-uwabera.github.io/weather-app/" target="_blank" title="View Live">
+                                            <i class="fa fa-link"></i>
+                                        </a>
+                                    </div>
+                                </div>
+                                <div class="portfolio-content">
+                                    <h4><a href="https://weather-app-tele.netlify.app/" target="_blank" class="project-link">Weather App</a></h4>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
-                <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.3s">
-                    <div class="portfolio-item">
-                        <div class="portfolio-img">
-                            <img src="images/EcoRwanda.PNG" alt="EcoRwanda">
-                            <div class="portfolio-btn">
-                                <a href="images/EcoRwanda.PNG" data-lightbox="portfolio" title="EcoRwanda">
-                                    <i class="fa fa-eye"></i>
-                                </a>
-                                <a href="https://ecorwandaconservationportal.netlify.app/" target="_blank" title="View Live">
-                                    <i class="fa fa-link"></i>
-                                </a>
-                            </div>
-                        </div>
-                        <div class="portfolio-content">
-                            <h4>EcoRwanda Conservation Portal</h4>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.5s">
-                    <div class="portfolio-item">
-                        <div class="portfolio-img">
-                            <img src="images/TeleTech.jpg" alt="TeleTech">
-                            <div class="portfolio-btn">
-                                <a href="images/TeleTech.jpg" data-lightbox="portfolio" title="TeleTech">
-                                    <i class="fa fa-eye"></i>
-                                </a>
-                                <a href="https://teletech.netlify.app/" target="_blank" title="View Live">
-                                    <i class="fa fa-link"></i>
-                                </a>
-                            </div>
-                        </div>
-                        <div class="portfolio-content">
-                            <h4>TeleTech website</h4>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.1s">
-                    <div class="portfolio-item">
-                        <div class="portfolio-img">
-                            <img src="images/HoG.PNG" alt="House of Genious">
-                            <div class="portfolio-btn">
-                                <a href="images/HoG.PNG" data-lightbox="portfolio" title="House of Genious">
-                                    <i class="fa fa-eye"></i>
-                                </a>
-                                <a href="https://houseofgenius.rw/" target="_blank" title="View Live">
-                                    <i class="fa fa-link"></i>
-                                </a>
-                            </div>
-                        </div>
-                        <div class="portfolio-content">
-                            <h4>House of Genious</h4>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.3s">
-                    <div class="portfolio-item">
-                        <div class="portfolio-img">
-                            <img src="images/mpano.jpg" alt="Mpano Courier">
-                            <div class="portfolio-btn">
-                                <a href="images/mpano.jpg" data-lightbox="portfolio" title="Mpano Courier">
-                                    <i class="fa fa-eye"></i>
-                                </a>
-                                <a href="https://mpanocourierandrelocation.rw" target="_blank" title="View Live">
-                                    <i class="fa fa-link"></i>
-                                </a>
-                            </div>
-                        </div>
-                        <div class="portfolio-content">
-                            <h4>Mpano Courier</h4>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.5s">
-                    <div class="portfolio-item">
-                        <div class="portfolio-img">
-                            <img src="images/muhizi.jpg" alt="Muhizi Construction">
-                            <div class="portfolio-btn">
-                                <a href="images/muhizi.jpg" data-lightbox="portfolio" title="Muhizi Construction">
-                                    <i class="fa fa-eye"></i>
-                                </a>
-                                <a href="http://www.muhizidesigningconstruction.rw" target="_blank" title="View Live">
-                                    <i class="fa fa-link"></i>
-                                </a>
-                            </div>
-                        </div>
-                        <div class="portfolio-content">
-                            <h4>Muhizi Construction</h4>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-lg-4 col-md-6 wow fadeInUp hidden-project" data-wow-delay="0.1s" style="display: none;">
-                    <div class="portfolio-item">
-                        <div class="portfolio-img">
-                            <img src="images/Weather app.jpg" alt="Weather App">
-                            <div class="portfolio-btn">
-                                <a href="images/Weather app.jpg" data-lightbox="portfolio" title="Weather App">
-                                    <i class="fa fa-eye"></i>
-                                </a>
-                                <a href="https://telesphore-uwabera.github.io/weather-app/" target="_blank" title="View Live">
-                                    <i class="fa fa-link"></i>
-                                </a>
-                            </div>
-                        </div>
-                        <div class="portfolio-content">
-                            <h4>Weather App</h4>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="row mt-5">
-                <div class="col-12 text-center">
-                    <button id="loadMoreBtn" class="btn btn-primary btn-lg" onclick="loadMoreProjects()">
-                        View More Projects <i class="fas fa-arrow-down ms-2"></i>
-                    </button>
-                    <button id="viewLessBtn" class="btn btn-outline-primary btn-lg ms-3" onclick="viewLessProjects()" style="display: none; cursor: pointer !important; z-index: 9999; position: relative; pointer-events: auto;">
-                        View Less <i class="fas fa-arrow-up ms-2"></i>
-                    </button>
+                
+                <!-- Carousel Indicators -->
+                <div class="carousel-indicators" id="carousel-indicators">
+                    <!-- Indicators will be dynamically generated -->
                 </div>
             </div>
         </div>
@@ -1431,6 +1590,85 @@
         window.addEventListener('scroll', setActiveLink);
         setActiveLink();
     });
+
+    // Projects Carousel Functionality
+    let currentSlide = 0;
+    const totalSlides = 8; // Total number of projects
+    const track = document.getElementById('carousel-track');
+    const indicatorsContainer = document.getElementById('carousel-indicators');
+    let slidesToShow = 1; // Default for mobile
+
+    function getSlidesToShow() {
+        const width = window.innerWidth;
+        if (width >= 1200) return 5; // Extra large screens
+        if (width >= 992) return 4;  // Large screens
+        if (width >= 768) return 3;  // Medium screens
+        if (width >= 480) return 2;  // Small screens
+        return 1; // Mobile
+    }
+
+    function generateIndicators() {
+        indicatorsContainer.innerHTML = '';
+        
+        // Always show dots for all projects (8 dots for 8 projects)
+        for (let i = 0; i < totalSlides; i++) {
+            const indicator = document.createElement('span');
+            indicator.className = 'indicator';
+            if (i === currentSlide) indicator.classList.add('active');
+            indicator.onclick = () => goToSlide(i);
+            indicatorsContainer.appendChild(indicator);
+        }
+    }
+
+    function updateCarousel() {
+        slidesToShow = getSlidesToShow();
+        const slideWidth = 100 / slidesToShow; // Calculate slide width based on visible slides
+        const maxSlide = Math.max(0, totalSlides - slidesToShow);
+        
+        // Ensure currentSlide doesn't exceed maximum
+        if (currentSlide > maxSlide) {
+            currentSlide = maxSlide;
+        }
+        
+        track.style.transform = `translateX(-${currentSlide * slideWidth}%)`;
+        
+        // Update indicators
+        const indicators = document.querySelectorAll('.indicator');
+        indicators.forEach((indicator, index) => {
+            indicator.classList.toggle('active', index === currentSlide);
+        });
+    }
+
+
+    function goToSlide(slideIndex) {
+        slidesToShow = getSlidesToShow();
+        const maxSlide = Math.max(0, totalSlides - slidesToShow);
+        currentSlide = Math.min(slideIndex, maxSlide);
+        updateCarousel();
+    }
+
+    // Auto-play carousel (optional)
+    function startAutoPlay() {
+        setInterval(() => {
+            nextProject();
+        }, 5000); // Change slide every 5 seconds
+    }
+
+    // Initialize carousel
+    document.addEventListener('DOMContentLoaded', function() {
+        generateIndicators();
+        updateCarousel();
+        // Uncomment the line below to enable auto-play
+        // startAutoPlay();
+    });
+
+    // Handle window resize
+    window.addEventListener('resize', function() {
+        generateIndicators();
+        updateCarousel();
+    });
+
+    // Touch/swipe support for mobile
     </script>
 </body>
 
