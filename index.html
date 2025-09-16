@@ -85,6 +85,14 @@
             animation: colorPulse 2s ease-in-out infinite alternate;
         }
 
+        .typed-text-static {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.8rem;
+            color: #9b59b6;
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+        }
+
         @keyframes colorPulse {
             0% {
                 color: #e91e63;
@@ -112,6 +120,124 @@
         @media (max-width: 480px) {
             .typed-text-output {
                 font-size: 1rem;
+            }
+        }
+
+        /* Responsive Text Sizes for Hero Section */
+        @media (max-width: 1200px) {
+            .name-heading {
+                font-size: 2.2rem;
+            }
+            .hello-text {
+                font-size: 1.3rem;
+            }
+            .typed-text-output {
+                font-size: 1.1rem;
+            }
+            .typed-text-static {
+                font-size: 1.6rem;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .name-heading {
+                font-size: 2rem;
+            }
+            .hello-text {
+                font-size: 1.2rem;
+            }
+            .typed-text-output {
+                font-size: 1rem;
+            }
+            .typed-text-static {
+                font-size: 1.4rem;
+            }
+            .skill-highlight h5 {
+                font-size: 1rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .name-heading {
+                font-size: 1.8rem;
+            }
+            .hello-text {
+                font-size: 1.1rem;
+            }
+            .typed-text-output {
+                font-size: 0.9rem;
+            }
+            .typed-text-static {
+                font-size: 1.2rem;
+            }
+            .skill-highlight h5 {
+                font-size: 0.9rem;
+            }
+            .skill-highlight p {
+                font-size: 0.8rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .name-heading {
+                font-size: 1.6rem;
+            }
+            .hello-text {
+                font-size: 1rem;
+            }
+            .typed-text-output {
+                font-size: 0.85rem;
+            }
+            .typed-text-static {
+                font-size: 1rem;
+            }
+            .skill-highlight h5 {
+                font-size: 0.85rem;
+            }
+            .skill-highlight p {
+                font-size: 0.75rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .name-heading {
+                font-size: 1.4rem;
+            }
+            .hello-text {
+                font-size: 0.9rem;
+            }
+            .typed-text-output {
+                font-size: 0.8rem;
+            }
+            .typed-text-static {
+                font-size: 0.9rem;
+            }
+            .skill-highlight h5 {
+                font-size: 0.8rem;
+            }
+            .skill-highlight p {
+                font-size: 0.7rem;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .name-heading {
+                font-size: 1.2rem;
+            }
+            .hello-text {
+                font-size: 0.8rem;
+            }
+            .typed-text-output {
+                font-size: 0.75rem;
+            }
+            .typed-text-static {
+                font-size: 0.8rem;
+            }
+            .skill-highlight h5 {
+                font-size: 0.75rem;
+            }
+            .skill-highlight p {
+                font-size: 0.65rem;
             }
         }
 
@@ -512,12 +638,49 @@
     }
 }
 
-@media (max-width: 360px) {
-    .projects-carousel-container {
-        padding: 0 5px;
-        margin: 0 30px;
-    }
-}
+        @media (max-width: 360px) {
+            .projects-carousel-container {
+                padding: 0 5px;
+                margin: 0 30px;
+            }
+        }
+
+        /* Responsive Section Headings */
+        @media (max-width: 1200px) {
+            .display-5 {
+                font-size: 2.2rem;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .display-5 {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .display-5 {
+                font-size: 1.8rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .display-5 {
+                font-size: 1.6rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .display-5 {
+                font-size: 1.4rem;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .display-5 {
+                font-size: 1.2rem;
+            }
+        }
 
 /* Enhanced Navigation Styles */
 .navbar {
@@ -667,8 +830,7 @@
             <div class="col-lg-6 text-center">
                 <h2 class="hello-text wow fadeInUp" data-wow-delay="0.1s">HELLO, I'M</h2>
                 <h1 class="name-heading wow fadeInUp" data-wow-delay="0.3s">Telesphore Uwabera</h1>
-                <h1 class="typed-text-output wow fadeInUp" data-wow-delay="0.5s"></h1>
-                <h2 class="typed-text d-none" style="font-size: 1.8rem;">Software Engineer | Full-stack Developer | Cybersecurity Expert | Graphic Designer</h2>
+                <h2 class="typed-text-static wow fadeInUp" data-wow-delay="0.5s" style="font-size: 1.8rem; color: #9b59b6;">Software Engineer | Full-stack Developer | Cybersecurity Expert | Graphic Designer</h2>
                 <p class="intro-text wow fadeInUp" data-wow-delay="0.7s">Passionate about creating secure and scalable software solutions. Specializing in full-stack development and cybersecurity implementation.</p>
             </div>
             <div class="col-lg-6">
