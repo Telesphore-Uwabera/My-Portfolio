@@ -37,7 +37,7 @@
     <link rel="icon" type="image/png" sizes="16x16" href="img/fav/favicon-16x16.png">
     <link rel="manifest" href="img/fav/site.webmanifest">
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@400;500;600;700&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700;800;900&display=swap');
 
         .hello-text {
             font-family: 'Poppins', sans-serif;
@@ -62,7 +62,7 @@
         }
 
         .name-heading {
-            font-family: 'Playfair Display', serif;
+            font-family: 'Montserrat', sans-serif;
             font-size: 1.2rem !important;
             font-weight: 700;
             background: linear-gradient(135deg, #1a1a1a 0%, #333333 100%);
@@ -521,6 +521,60 @@
     overflow: visible;
 }
 
+.carousel-navigation {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    transform: translateY(-50%);
+    z-index: 10;
+    pointer-events: none;
+}
+
+.carousel-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(255, 255, 255, 0.9);
+    border: 2px solid #0d6efd;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    pointer-events: auto;
+    z-index: 15;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.carousel-btn:hover {
+    background: #0d6efd;
+    color: white;
+    transform: translateY(-50%) scale(1.1);
+    box-shadow: 0 6px 20px rgba(13, 110, 253, 0.3);
+}
+
+.carousel-btn.prev-btn {
+    left: 10px;
+}
+
+.carousel-btn.next-btn {
+    right: 10px;
+}
+
+.carousel-btn i {
+    font-size: 18px;
+    color: #0d6efd;
+    transition: color 0.3s ease;
+}
+
+.carousel-btn:hover i {
+    color: white;
+}
+
 
 .projects-carousel {
     overflow: hidden;
@@ -615,12 +669,38 @@
         padding: 0 20px;
         margin: 0 10px;
     }
+    
+    .carousel-btn {
+        width: 45px;
+        height: 45px;
+    }
+    
+    .carousel-btn.prev-btn {
+        left: 5px;
+    }
+    
+    .carousel-btn.next-btn {
+        right: 5px;
+    }
 }
 
 @media (max-width: 768px) {
     .projects-carousel-container {
         padding: 0 15px;
         margin: 0 15px;
+    }
+    
+    .carousel-btn {
+        width: 40px;
+        height: 40px;
+    }
+    
+    .carousel-btn.prev-btn {
+        left: 2px;
+    }
+    
+    .carousel-btn.next-btn {
+        right: 2px;
     }
 }
 
@@ -629,6 +709,19 @@
         padding: 0 10px;
         margin: 0 20px;
     }
+    
+    .carousel-btn {
+        width: 35px;
+        height: 35px;
+    }
+    
+    .carousel-btn.prev-btn {
+        left: 0px;
+    }
+    
+    .carousel-btn.next-btn {
+        right: 0px;
+    }
 }
 
 @media (max-width: 480px) {
@@ -636,12 +729,38 @@
         padding: 0 5px;
         margin: 0 25px;
     }
+    
+    .carousel-btn {
+        width: 32px;
+        height: 32px;
+    }
+    
+    .carousel-btn.prev-btn {
+        left: -5px;
+    }
+    
+    .carousel-btn.next-btn {
+        right: -5px;
+    }
 }
 
         @media (max-width: 360px) {
             .projects-carousel-container {
                 padding: 0 5px;
                 margin: 0 30px;
+            }
+            
+            .carousel-btn {
+                width: 30px;
+                height: 30px;
+            }
+            
+            .carousel-btn.prev-btn {
+                left: -8px;
+            }
+            
+            .carousel-btn.next-btn {
+                right: -8px;
             }
         }
 
@@ -1252,7 +1371,14 @@
             </div>
             <!-- Projects Carousel -->
             <div class="projects-carousel-container">
-                
+                <div class="carousel-navigation">
+                    <button class="carousel-btn prev-btn" onclick="previousProject()">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <button class="carousel-btn next-btn" onclick="nextProject()">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
                 <div class="projects-carousel" id="projects-carousel">
                     <div class="carousel-track" id="carousel-track">
                         <!-- Project 1: AY Rwanda Union Mission -->
@@ -1806,6 +1932,28 @@
         slidesToShow = getSlidesToShow();
         const maxSlide = Math.max(0, totalSlides - slidesToShow);
         currentSlide = Math.min(slideIndex, maxSlide);
+        updateCarousel();
+    }
+
+    function nextProject() {
+        slidesToShow = getSlidesToShow();
+        const maxSlide = Math.max(0, totalSlides - slidesToShow);
+        if (currentSlide < maxSlide) {
+            currentSlide++;
+        } else {
+            currentSlide = 0; // Loop back to start
+        }
+        updateCarousel();
+    }
+
+    function previousProject() {
+        slidesToShow = getSlidesToShow();
+        const maxSlide = Math.max(0, totalSlides - slidesToShow);
+        if (currentSlide > 0) {
+            currentSlide--;
+        } else {
+            currentSlide = maxSlide; // Loop to end
+        }
         updateCarousel();
     }
 
