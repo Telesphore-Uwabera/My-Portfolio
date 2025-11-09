@@ -2,7 +2,7 @@
 
 Welcome to the repository for my personal portfolio website, where I showcase my skills, projects, and contact information. This website serves as my digital portfolio and a way for people to get in touch with me.
 
-You can visit the live website here: [Personal Portfolio](https://uwaberatelesphore.netlify.app/)
+You can visit the live website here: [Personal Portfolio](https://uwaberatelesphore.com/)
 
 ## Table of Contents
 
@@ -118,7 +118,7 @@ Thank you for visiting my personal portfolio! Please feel free to contact me if 
 - **LinkedIn:** [telesphoreuwabera](https://www.linkedin.com/in/telesphoreuwabera/)
 - **Email:** uwaberatelesphore@gmail.com
 - **GitHub:** [Telesphore-Uwabera](https://github.com/Telesphore-Uwabera/)
-- **Portfolio:** [uwaberatelesphore.netlify.app](https://uwaberatelesphore.netlify.app/)
+- **Portfolio:** [uwaberatelesphore.com](https://uwaberatelesphore.com/)
 
 ---
 
