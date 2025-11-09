@@ -599,6 +599,51 @@
     overflow: visible;
 }
 
+.carousel-navigation {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transform: translateY(-50%);
+    z-index: 10;
+    pointer-events: none;
+}
+
+.carousel-btn {
+    pointer-events: auto;
+    border: none;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 8px 24px rgba(13, 110, 253, 0.18);
+    transition: transform 0.3s ease, background 0.3s ease;
+    color: #0d6efd;
+}
+
+.carousel-btn:focus-visible {
+    outline: 3px solid rgba(13, 110, 253, 0.4);
+    outline-offset: 2px;
+}
+
+.carousel-btn:hover {
+    transform: translateY(-2px) scale(1.05);
+    background: #0d6efd;
+    color: #fff;
+}
+
+.carousel-btn[aria-disabled="true"] {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
 .projects-carousel {
     overflow: hidden;
     border-radius: 15px;
@@ -695,12 +740,22 @@
         padding: 0 20px;
         margin: 0 10px;
     }
+    
+    .carousel-btn {
+        width: 44px;
+        height: 44px;
+    }
 }
 
 @media (max-width: 768px) {
     .projects-carousel-container {
         padding: 0 15px;
         margin: 0 15px;
+    }
+    
+    .carousel-btn {
+        width: 40px;
+        height: 40px;
     }
 }
 
@@ -709,6 +764,11 @@
         padding: 0 10px;
         margin: 0 20px;
     }
+    
+    .carousel-btn {
+        width: 36px;
+        height: 36px;
+    }
 }
 
 @media (max-width: 480px) {
@@ -716,12 +776,22 @@
         padding: 0 5px;
         margin: 0 25px;
     }
+    
+    .carousel-btn {
+        width: 32px;
+        height: 32px;
+    }
 }
 
         @media (max-width: 360px) {
             .projects-carousel-container {
                 padding: 0 5px;
                 margin: 0 30px;
+            }
+            
+            .carousel-btn {
+                width: 30px;
+                height: 30px;
             }
         }
 
@@ -1340,6 +1410,16 @@
             </div>
             <!-- Projects Carousel -->
             <div class="projects-carousel-container" role="region" aria-label="Projects carousel">
+                <div class="carousel-navigation" role="toolbar" aria-label="Project navigation controls">
+                    <button class="carousel-btn" id="carousel-prev" type="button" aria-label="Show previous projects" aria-controls="carousel-track">
+                        <i class="fas fa-chevron-left" aria-hidden="true"></i>
+                        <span class="visually-hidden">Previous</span>
+                    </button>
+                    <button class="carousel-btn" id="carousel-next" type="button" aria-label="Show next projects" aria-controls="carousel-track">
+                        <i class="fas fa-chevron-right" aria-hidden="true"></i>
+                        <span class="visually-hidden">Next</span>
+                    </button>
+                </div>
                 <div class="projects-carousel" id="projects-carousel">
                     <div class="carousel-track" id="carousel-track" role="list">
                         <!-- Project 1: AY Rwanda Union Mission -->
@@ -1848,6 +1928,9 @@
     const track = document.getElementById('carousel-track');
     const indicatorsContainer = document.getElementById('carousel-indicators');
     let slidesToShow = 1; // Default for mobile
+    const prevBtn = document.getElementById('carousel-prev');
+    const nextBtn = document.getElementById('carousel-next');
+    const carouselContainer = document.querySelector('.projects-carousel-container');
 
     function getSlidesToShow() {
         const width = window.innerWidth;
@@ -1869,6 +1952,7 @@
             indicator.setAttribute('aria-label', `Show project ${i + 1}`);
             if (i === currentSlide) indicator.classList.add('active');
             indicator.setAttribute('aria-current', i === currentSlide ? 'true' : 'false');
+            indicator.setAttribute('aria-controls', 'carousel-track');
             indicator.onclick = () => goToSlide(i);
             indicatorsContainer.appendChild(indicator);
         }
@@ -1892,8 +1976,22 @@
             indicator.classList.toggle('active', index === currentSlide);
             indicator.setAttribute('aria-current', index === currentSlide ? 'true' : 'false');
         });
+
+        updateNavigation();
     }
 
+    function updateNavigation() {
+        if (!prevBtn || !nextBtn) return;
+        slidesToShow = getSlidesToShow();
+        const maxSlide = Math.max(0, totalSlides - slidesToShow);
+        const atStart = currentSlide === 0;
+        const atEnd = currentSlide >= maxSlide;
+        
+        prevBtn.disabled = atStart;
+        nextBtn.disabled = atEnd;
+        prevBtn.setAttribute('aria-disabled', atStart ? 'true' : 'false');
+        nextBtn.setAttribute('aria-disabled', atEnd ? 'true' : 'false');
+    }
 
     function goToSlide(slideIndex) {
         slidesToShow = getSlidesToShow();
@@ -1902,10 +2000,47 @@
         updateCarousel();
     }
 
+    function nextProject() {
+        slidesToShow = getSlidesToShow();
+        const maxSlide = Math.max(0, totalSlides - slidesToShow);
+        if (currentSlide < maxSlide) {
+            currentSlide++;
+            updateCarousel();
+        }
+    }
+
+    function previousProject() {
+        if (currentSlide > 0) {
+            currentSlide--;
+            updateCarousel();
+        }
+    }
+
     // Initialize carousel
     document.addEventListener('DOMContentLoaded', function() {
         generateIndicators();
         updateCarousel();
+        
+        if (prevBtn) {
+            prevBtn.addEventListener('click', previousProject);
+        }
+
+        if (nextBtn) {
+            nextBtn.addEventListener('click', nextProject);
+        }
+
+        if (carouselContainer) {
+            carouselContainer.addEventListener('keydown', function(event) {
+                if (event.key === 'ArrowLeft') {
+                    event.preventDefault();
+                    previousProject();
+                } else if (event.key === 'ArrowRight') {
+                    event.preventDefault();
+                    nextProject();
+                }
+            });
+            carouselContainer.setAttribute('tabindex', '0');
+        }
     });
 
     // Handle window resize
