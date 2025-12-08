@@ -16,12 +16,12 @@ You can visit the live website here: [Personal Portfolio](https://uwaberatelesph
 
 ## About
 
-This website is designed to provide information about me, Telesphore Uwabera - a Software Engineer, Full-stack Developer, and Cybersecurity Expert. It includes sections for:
+This website is designed to provide information about me, Telesphore Uwabera - a Software Engineer, Full-stack Developer, and DevOps Engineer. It includes sections for:
 
 - **Home:** A brief introduction with centered layout and responsive design
 - **About:** Details about my background and 3+ years of experience
 - **Skills:** A comprehensive list of my technical skills with progress bars
-- **Services:** Information about software development and cybersecurity services I offer
+- **Services:** Information about software development and DevOps services I offer
 - **Projects:** Showcasing my previous work including TeleTech, EcoRwanda, and other projects
 - **Contact:** A contact form and my contact details
 
