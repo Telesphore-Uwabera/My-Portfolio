@@ -1718,9 +1718,9 @@
                         <article class="carousel-slide" role="group" aria-roledescription="slide" aria-label="Project 9 of 10">
                     <div class="portfolio-item">
                         <div class="portfolio-img">
-                                    <img src="images/AURORA.jpg" alt="Aurora Grand Hotel" loading="lazy" decoding="async">
+                                    <img src="images/aurora-icon.svg" alt="Aurora Grand Hotel logo" loading="lazy" decoding="async">
                             <div class="portfolio-btn">
-                                <a href="images/AURORA.jpg" data-lightbox="portfolio" title="Aurora Grand Hotel">
+                                <a href="images/aurora-icon.svg" data-lightbox="portfolio" title="Aurora Grand Hotel">
                                     <i class="fa fa-eye"></i>
                                 </a>
                                         <a href="https://www.muhizidesigningconstruction.rw" target="_blank" rel="noopener noreferrer" title="View Live">
@@ -1734,13 +1734,13 @@
                     </div>
                         </article>
 
-                        <!-- Project 10: Aurora Grand Hotel -->
+                        <!-- Project 10: VESCO -->
                         <article class="carousel-slide" role="group" aria-roledescription="slide" aria-label="Project 10 of 10">
                     <div class="portfolio-item">
                         <div class="portfolio-img">
-                                    <img src="images/VESCO.jpg" alt="Aurora Grand Hotel" loading="lazy" decoding="async">
+                                    <img src="images/vesco-logo.png" alt="VESCO logo" loading="lazy" decoding="async">
                             <div class="portfolio-btn">
-                                <a href="images/VESCO.jpg" data-lightbox="portfolio" title="VESCO">
+                                <a href="images/vesco-logo.png" data-lightbox="portfolio" title="VESCO">
                                     <i class="fa fa-eye"></i>
                                 </a>
                                         <a href="https://vescoltd.netlify.app/" target="_blank" rel="noopener noreferrer" title="View Live">
@@ -2104,7 +2104,7 @@
 
     // Projects Carousel Functionality
     let currentSlide = 0;
-    const totalSlides = 8; // Total number of projects
+    const totalSlides = document.querySelectorAll('.carousel-slide').length; // Total number of projects (auto-detected)
     const track = document.getElementById('carousel-track');
     const indicatorsContainer = document.getElementById('carousel-indicators');
     let slidesToShow = 1; // Default for mobile
