@@ -1,17 +1,35 @@
 (function ($) {
     "use strict";
 
-    // Spinner
-    document.addEventListener('DOMContentLoaded', function() {
+    // Spinner - Hide content until page loads
+    window.addEventListener('load', function() {
         var spinner = function () {
             setTimeout(function () {
                 var spinnerElement = document.getElementById('spinner');
+                var bodyElement = document.body;
+                
                 if (spinnerElement) {
                     spinnerElement.classList.remove('show');
+                    spinnerElement.classList.add('hidden');
                 }
-            }, 3000);
+                
+                // Show page content after spinner hides
+                if (bodyElement) {
+                    bodyElement.classList.remove('loading-page');
+                    bodyElement.classList.add('loaded');
+                }
+            }, 500); // Small delay for smooth transition
         };
         spinner();
+    });
+    
+    // Fallback: If load event doesn't fire, use DOMContentLoaded
+    document.addEventListener('DOMContentLoaded', function() {
+        // Keep content hidden until fully loaded
+        if (document.body) {
+            document.body.classList.add('loading-page');
+        }
+    });
         
         // Initiate the wowjs
         new WOW().init();

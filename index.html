@@ -9,7 +9,7 @@
         gtag('js', new Date());
         gtag('config', 'G-QBG1BNZ6X6');
     </script>
-    <link rel="icon" type="image/png" href="images/UTLogo.png">
+    <link rel="icon" type="image/png" href="images/UTLogo-transparent.png">
     <meta charset="utf-8">
     <title>Telesphore Uwabera | Full-stack Developer | DevOps Engineer | Graphic Designer</title>
     <meta content="width=device-width, initial-scale=1" name="viewport">
@@ -933,6 +933,38 @@
             }
 }
 
+        /* Loading Page Styles */
+        .loading-page {
+            overflow: hidden;
+        }
+        
+        .loading-page > *:not(#spinner) {
+            opacity: 0;
+            transition: opacity 0.5s ease-in;
+        }
+        
+        .loading-page.loaded > *:not(#spinner) {
+            opacity: 1;
+        }
+        
+        #spinner {
+            z-index: 9999;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.5s ease-out;
+        }
+        
+        #spinner.show {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        #spinner.hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
 /* Enhanced Navigation Styles */
 .navbar {
     transition: all 0.3s ease;
@@ -1041,10 +1073,10 @@
     </style>
 </head>
 
-<body data-bs-spy="scroll" data-bs-target=".navbar" data-bs-offset="100">
+<body data-bs-spy="scroll" data-bs-target=".navbar" data-bs-offset="100" class="loading-page">
     <a class="skip-link" href="#main-content">Skip to main content</a>
     <div id="spinner"
-        class="show bg-white position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center">
+        class="show bg-white position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center z-index-9999">
         <div class="spinner-border text-primary" style="width: 3rem; height: 3rem;" role="status">
             <span class="sr-only">Loading...</span>
         </div>
