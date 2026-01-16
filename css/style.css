@@ -997,8 +997,8 @@ body {
 /* Back to Top Button */
 /* Back to Top Buttons - Consolidated Definition */
 .back-to-top {
-    position: fixed;
-    bottom: 30px;
+    position: fixed !important;
+    bottom: 30px !important;
     width: 50px;
     height: 50px;
     border-radius: 50%;
@@ -1009,19 +1009,23 @@ body {
     justify-content: center;
     font-size: 1.5rem;
     transition: all 0.4s ease;
-    z-index: 999;
+    z-index: 9999 !important;
     opacity: 1;
     visibility: visible;
     box-shadow: 0 4px 12px rgba(155, 89, 182, 0.3);
     text-decoration: none;
+    margin: 0;
+    padding: 0;
 }
 
 .back-to-top-right {
-    right: 30px;
+    right: 30px !important;
+    left: auto !important;
 }
 
 .back-to-top-left {
-    left: 30px;
+    left: 30px !important;
+    right: auto !important;
 }
 
 .back-to-top:hover {
