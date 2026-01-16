@@ -45,16 +45,10 @@
             }
         });
 
-        // Back to top button
-        $(window).scroll(function () {
-            if ($(this).scrollTop() > 100) {
-                $('.back-to-top').fadeIn('slow');
-            } else {
-                $('.back-to-top').fadeOut('slow');
-            }
-        });
-        $('.back-to-top').click(function () {
-            $('html, body').animate({scrollTop: 0}, 1500, 'easeInOutExpo');
+        // Back to top button click handler
+        $('.back-to-top').on('click', function (e) {
+            e.preventDefault();
+            $('html, body').animate({scrollTop: 0}, 800, 'swing');
             return false;
         });
     });
@@ -65,6 +59,13 @@
             $('.navbar').fadeIn('slow').css('display', 'flex');
         } else {
             $('.navbar').fadeOut('slow').css('display', 'none');
+        }
+        
+        // Back to top button visibility (unified scroll handler)
+        if ($(this).scrollTop() > 300) {
+            $('.back-to-top').fadeIn('slow').addClass('show');
+        } else {
+            $('.back-to-top').fadeOut('slow').removeClass('show');
         }
     });
 
@@ -87,19 +88,6 @@
                 $('#navbarCollapse').collapse('hide');
             }
         }
-    });
-    
-    // Back to top button
-    $(window).scroll(function () {
-        if ($(this).scrollTop() > 300) {
-            $('.back-to-top').fadeIn('slow');
-        } else {
-            $('.back-to-top').fadeOut('slow');
-        }
-    });
-    $('.back-to-top').click(function () {
-        $('html, body').animate({scrollTop: 0}, 1500, 'easeInOutExpo');
-        return false;
     });
     
 
