@@ -998,7 +998,6 @@ body {
 .back-to-top {
     position: fixed;
     bottom: 30px;
-    right: 30px;
     width: 50px;
     height: 50px;
     border-radius: 50%;
@@ -1014,6 +1013,14 @@ body {
     visibility: visible;
     box-shadow: 0 4px 12px rgba(155, 89, 182, 0.3);
     text-decoration: none;
+}
+
+.back-to-top-right {
+    right: 30px;
+}
+
+.back-to-top-left {
+    left: 30px;
 }
 
 .back-to-top:hover {
@@ -2319,7 +2326,6 @@ p, h1, h2, h3, h4, h5, h6, span, div {
     height: 45px;
     border-radius: 50%;
     bottom: 30px;
-    right: 30px;
     position: fixed;
     background: linear-gradient(135deg, #9b59b6, #8e44ad);
     box-shadow: 0 4px 15px rgba(155, 89, 182, 0.3);
@@ -2328,6 +2334,14 @@ p, h1, h2, h3, h4, h5, h6, span, div {
     align-items: center;
     justify-content: center;
     z-index: 999;
+}
+
+.back-to-top-right {
+    right: 30px;
+}
+
+.back-to-top-left {
+    left: 30px;
 }
 
 .back-to-top:hover {
