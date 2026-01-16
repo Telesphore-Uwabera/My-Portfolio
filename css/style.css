@@ -995,6 +995,7 @@ body {
 }
 
 /* Back to Top Button */
+/* Back to Top Buttons - Consolidated Definition */
 .back-to-top {
     position: fixed;
     bottom: 30px;
@@ -1027,6 +1028,16 @@ body {
     transform: translateY(-5px);
     box-shadow: 0 8px 20px rgba(155, 89, 182, 0.5);
     background: linear-gradient(135deg, #8e44ad, #7d3c98);
+}
+
+.back-to-top i {
+    color: #ffffff;
+    font-size: 1.2rem;
+    transition: transform 0.3s ease;
+}
+
+.back-to-top:hover i {
+    transform: translateY(-2px);
 }
 
 .back-to-top.show {
@@ -2320,45 +2331,7 @@ p, h1, h2, h3, h4, h5, h6, span, div {
     animation: fadeIn 1.2s ease-out;
 }
 
-/* Enhanced Navigation Ball */
-.back-to-top {
-    width: 45px;
-    height: 45px;
-    border-radius: 50%;
-    bottom: 30px;
-    position: fixed;
-    background: linear-gradient(135deg, #9b59b6, #8e44ad);
-    box-shadow: 0 4px 15px rgba(155, 89, 182, 0.3);
-    transition: all 0.4s ease;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    z-index: 999;
-}
-
-.back-to-top-right {
-    right: 30px;
-}
-
-.back-to-top-left {
-    left: 30px;
-}
-
-.back-to-top:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 8px 20px rgba(155, 89, 182, 0.5);
-    background: linear-gradient(135deg, #8e44ad, #7d3c98);
-}
-
-.back-to-top i {
-    color: #ffffff;
-    font-size: 1.2rem;
-    transition: transform 0.3s ease;
-}
-
-.back-to-top:hover i {
-    transform: translateY(-2px);
-}
+/* Enhanced Navigation Ball - Consolidated (removed duplicate) */
 
 /* Enhanced Project Cards */
 .portfolio-item {
