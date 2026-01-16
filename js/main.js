@@ -30,7 +30,9 @@
             document.body.classList.add('loading-page');
         }
     });
-        
+    
+    // Initialize jQuery-dependent code
+    $(document).ready(function() {
         // Initiate the wowjs
         new WOW().init();
 

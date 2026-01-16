@@ -44,15 +44,12 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"> 
-    <link href="css/animate.min.css" rel="stylesheet">
     <link href="css/lightbox.min.css" rel="stylesheet">
-    <link href="css/owl.carousel.min.css" rel="stylesheet">
     <link href="css/bootstrap.min.css" rel="stylesheet">
     <link href="css/style.css" rel="stylesheet">
     <link rel="apple-touch-icon" sizes="180x180" href="img/fav/apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="32x32" href="img/fav/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="img/fav/favicon-16x16.png">
-    <link rel="manifest" href="img/fav/site.webmanifest">
     <script type="application/ld+json">
         {
             "@context": "https://schema.org",
@@ -2038,13 +2035,11 @@
 
     // View Less Projects Functionality
     function viewLessProjects() {
-        console.log('View Less clicked'); // Debug log
         
         const allProjects = document.querySelectorAll('#projects-container .col-lg-4');
         const loadMoreBtn = document.getElementById('loadMoreBtn');
         const viewLessBtn = document.getElementById('viewLessBtn');
         
-        console.log('Found projects:', allProjects.length); // Debug log
         
         // Add visual feedback
         if (viewLessBtn) {
@@ -2067,7 +2062,6 @@
         }
         if (viewLessBtn) {
             viewLessBtn.style.display = 'none';
-            console.log('Hiding View Less button');
         }
         
         // Scroll to projects section smoothly
@@ -2087,11 +2081,9 @@
     document.addEventListener('DOMContentLoaded', function() {
         const viewLessBtn = document.getElementById('viewLessBtn');
         if (viewLessBtn) {
-            console.log('View Less button found and event listener added');
             viewLessBtn.addEventListener('click', function(e) {
                 e.preventDefault();
                 e.stopPropagation();
-                console.log('View Less button clicked via event listener');
                 viewLessProjects();
             });
             
@@ -2101,10 +2093,8 @@
             });
             
             viewLessBtn.addEventListener('mouseleave', function() {
-                console.log('Mouse left View Less button');
             });
         } else {
-            console.log('View Less button NOT found!');
         }
     });
     
@@ -2116,10 +2106,8 @@
             viewLessBtn.addEventListener('click', function(e) {
                 e.preventDefault();
                 e.stopPropagation();
-                console.log('View Less button clicked via dynamic event listener');
                 viewLessProjects();
             });
-            console.log('Dynamic event listener attached to View Less button');
         }
     }
     </script>
