@@ -61,11 +61,11 @@
             $('.navbar').fadeOut('slow').css('display', 'none');
         }
         
-        // Back to top button visibility (unified scroll handler)
+        // Back to top button - always visible, just show visual feedback when scrolled
         if ($(this).scrollTop() > 300) {
-            $('.back-to-top').fadeIn('slow').addClass('show');
+            $('.back-to-top').addClass('show').css({'opacity': '1', 'visibility': 'visible'});
         } else {
-            $('.back-to-top').fadeOut('slow').removeClass('show');
+            $('.back-to-top').removeClass('show').css({'opacity': '1', 'visibility': 'visible'});
         }
     });
 
