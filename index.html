@@ -2422,14 +2422,14 @@ html {
             anniversaryMonth: 8, // September (0-indexed)
             anniversaryDay: 5,
             baseValues: {
-                yearsExperience: 0, // Will be calculated
-                happyClients: 40,   // Base value in 2022
-                projectsCompleted: 65, // Base value in 2022
-                technologiesMastered: 12 // Base value in 2022
+                yearsExperience: 0, // Will be calculated from startDate
+                happyClients: 16,   // Base in 2022: 16 + (3 years × 8) = 40 now
+                projectsCompleted: 32, // Base in 2022: 32 + (3 years × 6) = 50 now
+                technologiesMastered: 12 // Static value
             },
             yearlyGrowth: {
                 happyClients: 8,      // Add 8 clients per year
-                projectsCompleted: 12, // Add 12 projects per year
+                projectsCompleted: 6,  // Add 6 projects per year
                 technologiesMastered: 0 // Static - does not change
             }
         };
