@@ -99,10 +99,12 @@ body {
 
 /* Home Section */
 #home {
-    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f8f9fa 100%);
     min-height: 100vh;
     display: flex;
     align-items: center;
+    position: relative;
+    overflow: hidden;
     animation: fadeInDown 1s ease-out;
 }
 
@@ -110,16 +112,19 @@ body {
     content: '';
     position: absolute;
     top: 0;
-    right: 0;
-    width: 50%;
+    left: 0;
+    width: 100%;
     height: 100%;
-    background: linear-gradient(45deg, transparent, rgba(0, 123, 255, 0.05));
-    clip-path: polygon(25% 0%, 100% 0%, 100% 100%, 0% 100%);
+    background: 
+        radial-gradient(circle at 20% 50%, rgba(255, 255, 255, 0.15) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(255, 255, 255, 0.1) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 0;
 }
 
 #home .container {
     position: relative;
-    z-index: 1;
+    z-index: 2;
 }
 
 .profile-image-container {
@@ -272,8 +277,9 @@ body {
 
 /* About Section */
 #about {
-    background: #ffffff;
+    background: linear-gradient(135deg, #ffffff 0%, #f0f4ff 50%, #e8f0fe 100%);
     position: relative;
+    overflow: hidden;
     animation: slideInLeft 1.2s ease-out;
 }
 
@@ -283,6 +289,20 @@ body {
     text-justify: inter-word;
 }
 
+#about::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        linear-gradient(45deg, transparent 25%, rgba(102, 126, 234, 0.04) 25%, rgba(102, 126, 234, 0.04) 50%, transparent 50%, transparent 75%, rgba(102, 126, 234, 0.04) 75%);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+}
+
 #about::after {
     content: '';
     position: absolute;
@@ -290,12 +310,13 @@ body {
     left: 0;
     width: 100%;
     height: 100px;
-    background: linear-gradient(to right bottom, transparent 49%, #f8f9fa 50%);
+    background: linear-gradient(to right bottom, transparent 49%, rgba(240, 244, 255, 0.8) 50%);
+    z-index: 1;
 }
 
 #about .container {
     position: relative;
-    z-index: 1;
+    z-index: 2;
 }
 
 .years {
@@ -443,9 +464,28 @@ body {
 
 /* Skills Section */
 #skill {
-    background: #f8f9fa;
+    background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 50%, #f0f8ff 100%);
     position: relative;
+    overflow: hidden;
     animation: slideInRight 1.2s ease-out;
+}
+
+#skill::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 40%;
+    height: 100%;
+    background: linear-gradient(135deg, rgba(13, 110, 253, 0.06), transparent);
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 20% 100%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+#skill .container {
+    position: relative;
+    z-index: 2;
 }
 
 .skill-grid {
@@ -519,8 +559,28 @@ body {
 /* Services Section */
 #service {
     padding: 6rem 0;
-    background: var(--white);
+    background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 50%, #e9ecef 100%);
+    position: relative;
+    overflow: hidden;
     animation: fadeInUp 1.2s ease-out;
+}
+
+#service::before {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        radial-gradient(ellipse at bottom left, rgba(13, 110, 253, 0.1), transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+#service .container {
+    position: relative;
+    z-index: 2;
 }
 
 .service-item {
@@ -583,7 +643,7 @@ body {
 
 /* Projects Section */
 #project {
-    background: linear-gradient(135deg, #f6f9fc 0%, #eef2f7 100%);
+    background: linear-gradient(135deg, #f6f9fc 0%, #ffffff 50%, #f0f4ff 100%);
     position: relative;
     padding: 6rem 0;
     overflow: hidden;
@@ -594,12 +654,31 @@ body {
     content: '';
     position: absolute;
     top: 0;
-    left: 0;
     right: 0;
+    width: 50%;
     height: 100%;
-    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M54.627 0l.83.828-1.415 1.415L51.8 0h2.827zM5.373 0l-.83.828L5.96 2.243 8.2 0H5.374zM48.97 0l3.657 3.657-1.414 1.414L46.143 0h2.828zM11.03 0L7.372 3.657 8.787 5.07 13.857 0H11.03zm32.284 0L49.8 6.485 48.384 7.9l-7.9-7.9h2.83zM16.686 0L10.2 6.485 11.616 7.9l7.9-7.9h-2.83zM38.284 0l7.9 7.9-1.415 1.414L36.828 0h1.455zM20.687 0l-7.9 7.9 1.415 1.414L22.143 0h-1.456zM32.828 0l10.606 10.607-1.414 1.414L30.187 0h2.64zM27.172 0L16.686 10.607l1.415 1.414L28.828 0h-1.656zM22.857 0L12.25 10.607l1.414 1.414L24.97 0h-2.112zm5.714 0L39.36 10.607l-1.414 1.414L26.143 0h2.428zM13.715 0L0 13.715l1.414 1.414L15.13 0h-1.414zm8.572 0L33.574 11.287l-1.414 1.414L20.857 0h1.43zm3.428 0l11.287 11.287-1.414 1.414L24.287 0h1.428zM0 3.428L3.428 0h1.428L0 4.858zM0 9.142L9.142 0h1.428L0 10.572zm0 5.714L14.857 0h1.428L0 16.285zM0 20L20 0h2L0 22zm0 5.714L25.714 0h2L0 27.714zM0 34.285L34.285 0h1.428L0 35.715zm0 5.715L40 0h2L0 42zm0 5.714L45.714 0h2L0 47.714zm0 5.715L51.43 0h2L0 53.43zm0 5.714L57.143 0h2L0 59.143zm0 5.714L62.857 0h2L0 64.857zm5.714 0L68.57 0h2L7.714 70.57zm5.715 0L74.285 0h2L13.43 76.285zm5.714 0L80 0h2L19.143 82zm5.715 0L85.715 0h2L24.857 87.715zm5.714 0L91.43 0h2L30.57 93.43zm5.715 0L97.143 0h2L36.286 99.143zm5.714 0L102.857 0h2L42 104.857zm5.715 0L108.57 0h2L47.715 110.57zm5.714 0L114.285 0h2L53.43 116.285zm5.715 0L120 0h2L59.143 122zm5.714 0L125.715 0h2L64.857 127.715zM70.57 128L128 70.57V128H70.57zm5.715 0L128 76.285V128H76.285zM81.143 128L128 81.143V128H81.143zM87.714 128L128 87.714V128H87.714zM93.43 128l34.285-34.285V128H93.43zm5.714 0l28.57-28.57V128h-28.57zm5.715 0l22.857-22.857V128h-22.857zm5.714 0l17.143-17.143V128h-17.143zm5.715 0l11.428-11.428V128h-11.428zm5.714 0l5.715-5.715V128h-5.715z' fill='%230d6efd' fill-opacity='0.03'/%3E%3C/svg%3E") repeat;
-    opacity: 0.5;
+    background: linear-gradient(135deg, transparent, rgba(102, 126, 234, 0.06));
+    clip-path: polygon(30% 0, 100% 0, 100% 100%, 0 100%);
+    pointer-events: none;
     z-index: 0;
+}
+
+#project::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(13, 110, 253, 0.02) 2px, rgba(13, 110, 253, 0.02) 4px);
+    pointer-events: none;
+    z-index: 0;
+}
+
+#project .container {
+    position: relative;
+    z-index: 2;
 }
 
 .portfolio-container {
@@ -771,16 +850,30 @@ body {
 
 /* Contact Section */
 #contact {
-    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 50%, #e9ecef 100%);
     position: relative;
     padding-top: 0;
     margin-top: 0;
+    overflow: hidden;
     animation: fadeIn 1.2s ease-out;
+}
+
+#contact::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(13, 110, 253, 0.02) 10px, rgba(13, 110, 253, 0.02) 20px);
+    pointer-events: none;
+    z-index: 0;
 }
 
 #contact .container {
     position: relative;
-    z-index: 1;
+    z-index: 2;
 }
 
 .contact-form {
@@ -1995,13 +2088,30 @@ p, h1, h2, h3, h4, h5, h6, span, div {
 }
 
 .wow {
+    visibility: hidden;
     animation-duration: 1s;
     animation-fill-mode: both;
+}
+
+.wow.animated {
+    visibility: visible;
 }
 
 .wow.fadeInUp {
     animation-name: fadeInUp;
 }
+
+/* Smooth scroll behavior */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Enhanced animation delays for staggered effects */
+.animated-delay-1 { animation-delay: 0.1s !important; }
+.animated-delay-2 { animation-delay: 0.2s !important; }
+.animated-delay-3 { animation-delay: 0.3s !important; }
+.animated-delay-4 { animation-delay: 0.4s !important; }
+.animated-delay-5 { animation-delay: 0.5s !important; }
 
 /* Custom Scrollbar */
 ::-webkit-scrollbar {
@@ -2311,29 +2421,7 @@ p, h1, h2, h3, h4, h5, h6, span, div {
 }
 
 /* Unique Section Animations */
-#home {
-    animation: fadeInDown 1s ease-out;
-}
-
-#about {
-    animation: slideInLeft 1.2s ease-out;
-}
-
-#skill {
-    animation: slideInRight 1.2s ease-out;
-}
-
-#service {
-    animation: fadeInUp 1.2s ease-out;
-}
-
-#project {
-    animation: zoomIn 1s ease-out;
-}
-
-#contact {
-    animation: fadeIn 1.2s ease-out;
-}
+/* Section animations consolidated above in main definitions */
 
 /* Enhanced Navigation Ball - Consolidated (removed duplicate) */
 

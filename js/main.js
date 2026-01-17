@@ -1,9 +1,44 @@
 (function ($) {
     "use strict";
 
-    // Spinner - Hide content until page loads
+    // Enhanced Spinner - Hide content until page fully loads
     window.addEventListener('load', function() {
-        var spinner = function () {
+        // Wait for all images and resources to load
+        var images = document.querySelectorAll('img');
+        var imagesToLoad = images.length;
+        var imagesLoaded = 0;
+        
+        if (imagesToLoad === 0) {
+            hideSpinner();
+            return;
+        }
+        
+        var checkImages = function() {
+            images.forEach(function(img) {
+                if (img.complete) {
+                    imagesLoaded++;
+                } else {
+                    img.addEventListener('load', function() {
+                        imagesLoaded++;
+                        if (imagesLoaded === imagesToLoad) {
+                            hideSpinner();
+                        }
+                    });
+                    img.addEventListener('error', function() {
+                        imagesLoaded++;
+                        if (imagesLoaded === imagesToLoad) {
+                            hideSpinner();
+                        }
+                    });
+                }
+            });
+            
+            if (imagesLoaded === imagesToLoad) {
+                hideSpinner();
+            }
+        };
+        
+        var hideSpinner = function() {
             setTimeout(function () {
                 var spinnerElement = document.getElementById('spinner');
                 var bodyElement = document.body;
@@ -15,19 +50,24 @@
                 
                 // Show page content after spinner hides
                 if (bodyElement) {
-                    bodyElement.classList.remove('loading-page');
+                    bodyElement.classList.remove('page-loading');
                     bodyElement.classList.add('loaded');
                 }
-            }, 500); // Small delay for smooth transition
+            }, 300); // Smooth transition delay
         };
-        spinner();
+        
+        // Start checking images
+        setTimeout(checkImages, 100);
+        
+        // Fallback: Hide spinner after maximum wait time (3 seconds)
+        setTimeout(hideSpinner, 3000);
     });
     
     // Fallback: If load event doesn't fire, use DOMContentLoaded
     document.addEventListener('DOMContentLoaded', function() {
         // Keep content hidden until fully loaded
         if (document.body) {
-            document.body.classList.add('loading-page');
+            document.body.classList.add('page-loading');
         }
     });
     
