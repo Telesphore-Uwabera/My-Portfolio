@@ -2461,36 +2461,102 @@ html {
             };
         }
 
-        function updateStatsDisplay() {
+        // Animate counting from 0 to target value
+        function animateCount(element, target, duration = 2000) {
+            let start = 0;
+            const startTime = performance.now();
+            
+            function updateCount(currentTime) {
+                const elapsed = currentTime - startTime;
+                const progress = Math.min(elapsed / duration, 1);
+                
+                // Easing function for smooth animation
+                const easeOutQuart = 1 - Math.pow(1 - progress, 4);
+                const current = Math.floor(easeOutQuart * target);
+                
+                element.textContent = current + '+';
+                
+                if (progress < 1) {
+                    requestAnimationFrame(updateCount);
+                } else {
+                    element.textContent = target + '+';
+                }
+            }
+            
+            requestAnimationFrame(updateCount);
+        }
+
+        function updateStatsDisplay(animate = false) {
             const stats = calculateDynamicStats();
+            const duration = 2000; // 2 seconds animation
             
             // Update Years of Experience
             const yearsEl = document.getElementById('years-experience');
             if (yearsEl) {
-                yearsEl.textContent = stats.yearsExperience + '+';
+                if (animate) {
+                    animateCount(yearsEl, stats.yearsExperience, duration);
+                } else {
+                    yearsEl.textContent = stats.yearsExperience + '+';
+                }
             }
             
             // Update Happy Clients
             const clientsEl = document.getElementById('happy-clients');
             if (clientsEl) {
-                clientsEl.textContent = stats.happyClients + '+';
+                if (animate) {
+                    animateCount(clientsEl, stats.happyClients, duration);
+                } else {
+                    clientsEl.textContent = stats.happyClients + '+';
+                }
             }
             
             // Update Projects Completed
             const projectsEl = document.getElementById('projects-completed');
             if (projectsEl) {
-                projectsEl.textContent = stats.projectsCompleted + '+';
+                if (animate) {
+                    animateCount(projectsEl, stats.projectsCompleted, duration);
+                } else {
+                    projectsEl.textContent = stats.projectsCompleted + '+';
+                }
             }
             
             // Update Technologies Mastered
             const techEl = document.getElementById('technologies-mastered');
             if (techEl) {
-                techEl.textContent = stats.technologiesMastered + '+';
+                if (animate) {
+                    animateCount(techEl, stats.technologiesMastered, duration);
+                } else {
+                    techEl.textContent = stats.technologiesMastered + '+';
+                }
             }
         }
 
+        // Intersection Observer to trigger animation when section is visible
+        let hasAnimated = false;
+        
+        function setupScrollAnimation() {
+            const aboutSection = document.getElementById('about');
+            if (!aboutSection) return;
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting && !hasAnimated) {
+                        hasAnimated = true;
+                        updateStatsDisplay(true); // Animate
+                    }
+                });
+            }, {
+                threshold: 0.3 // Trigger when 30% of section is visible
+            });
+            
+            observer.observe(aboutSection);
+        }
+
         // Run on page load
-        document.addEventListener('DOMContentLoaded', updateStatsDisplay);
+        document.addEventListener('DOMContentLoaded', function() {
+            updateStatsDisplay(false); // Set initial values without animation
+            setupScrollAnimation(); // Setup scroll trigger
+        });
     })();
     </script>
 </body>
