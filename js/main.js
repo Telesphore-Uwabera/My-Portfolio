@@ -93,19 +93,19 @@
         });
     });
     
-    // Navbar on scrolling
+    // Navbar always visible - just add shadow on scroll
     $(window).scroll(function () {
-        if ($(this).scrollTop() > 300) {
-            $('.navbar').fadeIn('slow').css('display', 'flex');
+        if ($(this).scrollTop() > 50) {
+            $('.navbar').addClass('scrolled');
         } else {
-            $('.navbar').fadeOut('slow').css('display', 'none');
+            $('.navbar').removeClass('scrolled');
         }
         
-        // Back to top button - always visible, just show visual feedback when scrolled
+        // Back to top button - show when scrolled down
         if ($(this).scrollTop() > 300) {
             $('.back-to-top').addClass('show').css({'opacity': '1', 'visibility': 'visible'});
         } else {
-            $('.back-to-top').removeClass('show').css({'opacity': '1', 'visibility': 'visible'});
+            $('.back-to-top').removeClass('show').css({'opacity': '0', 'visibility': 'hidden'});
         }
     });
 
