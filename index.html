@@ -142,16 +142,17 @@
 
         .name-heading {
             font-family: 'Montserrat', sans-serif;
-            font-size: 1.2rem !important;
+            font-size: 2.5rem !important;
             font-weight: 800;
-            color: #ffffff;
-            -webkit-text-fill-color: #ffffff;
-            -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.8);
+            background: linear-gradient(135deg, #00ffff 0%, #00ff88 50%, #ffff00 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
             margin-bottom: 1rem;
             animation: fadeInUp 0.8s ease;
-            letter-spacing: -1px;
+            letter-spacing: 1px;
             line-height: 1.2;
-            text-shadow: 0 0 10px rgba(255, 255, 255, 0.5), 0 0 20px rgba(255, 255, 255, 0.3), 2px 2px 4px rgba(0, 0, 0, 0.4);
+            filter: drop-shadow(3px 3px 6px rgba(0, 0, 0, 0.5));
         }
 
         .typed-text-output {
@@ -165,12 +166,12 @@
 
         .typed-text-static {
             font-family: 'Poppins', sans-serif;
-            font-size: 1.8rem;
+            font-size: 1.4rem;
             color: #ffffff;
             margin-bottom: 1.5rem;
-            font-weight: 700;
-            -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.8);
-            text-shadow: 0 0 10px rgba(255, 255, 255, 0.5), 0 0 20px rgba(255, 255, 255, 0.3), 2px 2px 4px rgba(0, 0, 0, 0.4);
+            font-weight: 600;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.5);
+            letter-spacing: 0.5px;
         }
 
         @keyframes colorPulse {
