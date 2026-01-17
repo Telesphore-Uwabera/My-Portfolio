@@ -1,125 +1,180 @@
-# Telesphore Uwabera - Personal Portfolio
+<h1 align="center">👋🏾 Muraho! I'm <span style="color:#0077ff;">Telesphore Uwabera</span></h1>
 
-Welcome to the repository for my personal portfolio website, where I showcase my skills, projects, and contact information. This website serves as my digital portfolio and a way for people to get in touch with me.
+<h3 align="center">
+• Software Engineer • Full-Stack Developer • DevOps Engineer • Graphic Designer
+</h3>
 
-You can visit the live website here: [Personal Portfolio](https://uwaberatelesphore.com/)
+<p align="center">
+  <a href="https://wakatime.com/@b06c7fd4-f5a7-4da2-a0fb-d75ca1b1bc27">
+    <img src="https://wakatime.com/badge/user/b06c7fd4-f5a7-4da2-a0fb-d75ca1b1bc27.svg" alt="wakatime badge">
+  </a>
+</p>
 
-## Table of Contents
-
-- [About](#about)
-- [Features](#features)
-- [Recent Updates](#recent-updates)
-- [Usage](#usage)
-- [Technologies](#technologies)
-- [Contributing](#contributing)
-- [License](#license)
-
-## About
-
-This website is designed to provide information about me, Telesphore Uwabera - a Software Engineer, Full-stack Developer, and DevOps Engineer. It includes sections for:
-
-- **Home:** A brief introduction with centered layout and responsive design
-- **About:** Details about my background and 3+ years of experience
-- **Skills:** A comprehensive list of my technical skills with progress bars
-- **Services:** Information about software development and DevOps services I offer
-- **Projects:** Showcasing my previous work including TeleTech, EcoRwanda, and other projects
-- **Contact:** A contact form and my contact details
-
-## Features
-
-- **Fully Responsive Design:** The website is optimized for all devices, from large desktop screens to mobile phones, with proper viewport configuration and mobile-first CSS
-- **Centered Layout:** All content is properly centered within their respective sections for better visual appeal
-- **Interactive Elements:** Contact form, social media links, download CV functionality, and smooth navigation
-- **Animated Content:** WOW.js animations and smooth transitions for enhanced user experience
-- **Modern UI/UX:** Clean, professional design with gradient effects and modern styling
-- **Performance Optimized:** Fast loading times with optimized images and efficient CSS/JS
-
-## Recent Updates
-
-### Mobile Responsiveness & Layout Improvements (Latest)
-- ✅ **Fixed mobile content stability** - Content now stays within device width boundaries
-- ✅ **Reduced text and element sizes** for better mobile responsiveness
-- ✅ **Centered intro text** - All intro content (HELLO, name, title, description) is now perfectly centered
-- ✅ **Repositioned elements** - Profile image moved above skill boxes, buttons and social icons centered below intro text
-- ✅ **Enhanced navigation bar** - Improved visibility with backdrop blur and better styling
-- ✅ **Responsive typography** - Font sizes optimized for different screen sizes (desktop, tablet, mobile)
-
-### Technical Improvements
-- ✅ **Fixed viewport meta tag** for proper mobile rendering
-- ✅ **Added comprehensive CSS media queries** for all device breakpoints
-- ✅ **Improved CSS organization** with proper specificity and no conflicting rules
-- ✅ **Enhanced button and social icon positioning** with flexbox centering
-
-## Usage
-
-### Local Development
-
-1. **Clone the Repository:**
-   ```bash
-   git clone https://github.com/Telesphore-Uwabera/My-Portfolio.git
-   ```
-
-2. **Navigate to the Project Folder:**
-   ```bash
-   cd My-Portfolio
-   ```
-
-3. **Start Local Server:**
-   ```bash
-   # Using Python (recommended)
-   python -m http.server 8000
-   
-   # Or using Node.js
-   npx http-server
-   
-   # Or simply open index.html in your browser
-   ```
-
-4. **View the Website:**
-   - Open your browser and go to `http://localhost:8000`
-   - The website will be fully functional with all features
-
-### Production Deployment
-
-The website is automatically deployed to Netlify when changes are pushed to the master branch.
-
-## Technologies
-
-The website is built using the following modern technologies and tools:
-
-- **HTML5** - Semantic markup and structure
-- **CSS3** - Advanced styling with flexbox, grid, and animations
-- **Bootstrap 5** - Responsive framework and components
-- **JavaScript (ES6+)** - Interactive functionality and animations
-- **WOW.js** - Scroll animations and effects
-- **jQuery** - DOM manipulation and event handling
-- **Font Awesome** - Icon library for social media and UI icons
-
-## Contributing
-
-If you want to contribute to this project or have suggestions for improvements, please:
-
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit your changes (`git commit -m 'Add some amazing feature'`)
-4. Push to the branch (`git push origin feature/amazing-feature`)
-5. Open a Pull Request
-
-Your feedback and contributions are welcome!
-
-## License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
-## Contact
-
-Thank you for visiting my personal portfolio! Please feel free to contact me if you have any questions or would like to collaborate.
-
-- **LinkedIn:** [telesphoreuwabera](https://www.linkedin.com/in/telesphoreuwabera/)
-- **Email:** uwaberatelesphore@gmail.com
-- **GitHub:** [Telesphore-Uwabera](https://github.com/Telesphore-Uwabera/)
-- **Portfolio:** [uwaberatelesphore.com](https://uwaberatelesphore.com/)
+<div align="center">
+  <img src="https://media2.giphy.com/media/qgQUggAC3Pfv687qPC/giphy.gif" width="430" height="200" />
+</div>
 
 ---
 
-**Last Updated:** September 2024 | **Version:** 2.0 (Mobile Responsive)
+## 🌍 Connect With Me
+
+<p align="center">
+  <a href="https://www.linkedin.com/in/telesphoreuwabera/">
+    <img src="https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white"/>
+  </a>
+
+  <a href="https://www.instagram.com/uwaberatelesphore/">
+    <img src="https://img.shields.io/badge/Instagram-C13584?style=for-the-badge&logo=instagram&logoColor=white"/>
+  </a>
+
+  <a href="https://www.facebook.com/TelesphoreUWABERA/">
+    <img src="https://img.shields.io/badge/Facebook-1877f2?style=for-the-badge&logo=facebook&logoColor=white"/>
+  </a>
+
+  <a href="https://x.com/Tecyyyyyy">
+    <img src="https://img.shields.io/badge/X-000000?style=for-the-badge&logo=x&logoColor=white"/>
+  </a>
+</p>
+
+---
+
+## 👨🏾‍💻 About Me
+
+I am a Software Engineering student at the  
+**[African Leadership University](https://www.alueducation.com/)** — passionate about designing, building, and securing modern digital systems.
+
+✨ **Who I Am**
+- 🚀 Versatile engineer with experience in Full-Stack development, DevOps, and design  
+- 🎨 Skilled Graphic Designer and creative problem-solver  
+- 📚 Lifelong learner who enjoys music & reading  
+- 💼 Passionate about building impactful, scalable tech solutions  
+
+📮 **Reach me:** **telesphore91073@gmail.com**  
+🌐 **Portfolio:** https://uwaberatelesphore.netlify.app/
+
+---
+
+## 💻🛠️ Tech Stack
+
+### 🧠 Core Programming Languages
+![HTML5](https://img.shields.io/badge/html5-%23E34F26.svg?style=for-the-badge&logo=html5&logoColor=white)
+![CSS3](https://img.shields.io/badge/css3-%231572B6.svg?style=for-the-badge&logo=css3&logoColor=white)
+![C](https://img.shields.io/badge/C-00599C?style=for-the-badge&logo=c&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
+![PHP](https://img.shields.io/badge/PHP-777BB4?style=for-the-badge&logo=php&logoColor=white)
+![Dart](https://img.shields.io/badge/Dart-0175C2?style=for-the-badge&logo=dart&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
+
+---
+
+### 🧩 Frameworks & Libraries
+![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
+![React Native](https://img.shields.io/badge/React_Native-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
+![Flutter](https://img.shields.io/badge/Flutter-02569B?style=for-the-badge&logo=flutter&logoColor=white)
+![Express.js](https://img.shields.io/badge/Express.js-000000?style=for-the-badge&logo=express&logoColor=white)
+![Bootstrap](https://img.shields.io/badge/Bootstrap-563D7C?style=for-the-badge&logo=bootstrap&logoColor=white)
+![Tailwind_CSS](https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)
+![TS-Node](https://img.shields.io/badge/TypeScript%20Node-3178C6?style=for-the-badge&logo=ts-node&logoColor=white)
+
+---
+
+### 🎨 Frontend
+![HTML5](https://img.shields.io/badge/html5-%23E34F26.svg?style=for-the-badge&logo=html5&logoColor=white)
+![CSS3](https://img.shields.io/badge/css3-%231572B6.svg?style=for-the-badge&logo=css3&logoColor=white)
+![JavaScript](https://img.shields.io/badge/javascript-%23F7DF1E.svg?style=for-the-badge&logo=javascript&logoColor=black)
+![React](https://img.shields.io/badge/react-%2320232a.svg?style=for-the-badge&logo=react&logoColor=%2361DAFB)
+![Bootstrap](https://img.shields.io/badge/bootstrap-%23563D7C.svg?style=for-the-badge&logo=bootstrap&logoColor=white)
+![TailwindCSS](https://img.shields.io/badge/tailwindcss-%2338B2AC.svg?style=for-the-badge&logo=tailwind-css&logoColor=white)
+
+---
+
+### 📱 Mobile App Development
+![React Native](https://img.shields.io/badge/React_Native-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
+![Flutter](https://img.shields.io/badge/Flutter-02569B?style=for-the-badge&logo=flutter&logoColor=white)
+![Dart](https://img.shields.io/badge/Dart-0175C2?style=for-the-badge&logo=dart&logoColor=white)
+
+---
+
+### ⚙️ Backend
+![NodeJS](https://img.shields.io/badge/node.js-6DA55F?style=for-the-badge&logo=node.js&logoColor=white)
+![PHP](https://img.shields.io/badge/php-%23777BB4.svg?style=for-the-badge&logo=php&logoColor=white)
+![ExpressJS](https://img.shields.io/badge/Express.js-000000?style=for-the-badge&logo=express&logoColor=white)
+![API](https://img.shields.io/badge/REST_API-005571?style=for-the-badge&logo=api&logoColor=white)
+![Python](https://img.shields.io/badge/python-3670A0?style=for-the-badge&logo=python&logoColor=ffdd54)
+![TS-Node](https://img.shields.io/badge/TypeScript%20Node-3178C6?style=for-the-badge&logo=ts-node&logoColor=white)
+
+---
+
+### 🗄️ Databases
+![MySQL](https://img.shields.io/badge/mysql-%2300f.svg?style=for-the-badge&logo=mysql&logoColor=white)
+![MongoDB](https://img.shields.io/badge/MongoDB-%234ea94b.svg?style=for-the-badge&logo=mongodb&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/postgresql-%23336791.svg?style=for-the-badge&logo=postgresql&logoColor=white)
+
+---
+
+### ☁️ Cloud & Media Services
+![Cloudinary](https://img.shields.io/badge/Cloudinary-3448C5?style=for-the-badge&logo=cloudinary&logoColor=white)
+![AWS](https://img.shields.io/badge/AWS-FF9900?style=for-the-badge&logo=amazonaws&logoColor=black)
+![Firebase](https://img.shields.io/badge/Firebase-FFCA28?style=for-the-badge&logo=firebase&logoColor=black)
+
+---
+
+### 🎨 UI/UX & Design Tools
+![Figma](https://img.shields.io/badge/figma-%23F24E1E.svg?style=for-the-badge&logo=figma&logoColor=white)
+![Canva](https://img.shields.io/badge/Canva-%2300C4CC.svg?style=for-the-badge&logo=Canva&logoColor=white)
+
+---
+
+### ⚙️ DevOps & Tools
+![Git](https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white)
+![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)
+![Azure](https://img.shields.io/badge/Azure-0078D4?style=for-the-badge&logo=microsoftazure&logoColor=white)
+![Postman](https://img.shields.io/badge/Postman-FF6C37?style=for-the-badge&logo=postman&logoColor=white)
+![CI/CD](https://img.shields.io/badge/CI%2FCD-000000?style=for-the-badge&logo=githubactions&logoColor=white)
+![Vercel](https://img.shields.io/badge/vercel-%23000000.svg?style=for-the-badge&logo=vercel&logoColor=white)
+![Netlify](https://img.shields.io/badge/netlify-%2300C7B7.svg?style=for-the-badge&logo=netlify&logoColor=white)
+
+---
+
+## 📊 GitHub Analytics
+
+<p align="center">
+  <img src="https://github-readme-stats-eight-theta.vercel.app/api?username=Telesphore-Uwabera&show_icons=true&include_all_commits=true&count_private=true&hide_border=true" height="160px" />
+  <img src="https://github-readme-stats-eight-theta.vercel.app/api/top-langs/?username=Telesphore-Uwabera&layout=compact&hide_border=true" height="160px" />
+</p>
+
+---
+
+## 🌐 Portfolio Website
+
+This repository contains my personal portfolio website showcasing my skills, projects, and services.
+
+🔗 **Live Site:** [uwaberatelesphore.netlify.app](https://uwaberatelesphore.netlify.app/)
+
+### Features
+- ✅ Fully responsive design for all devices
+- ✅ Dynamic stats with counting animations
+- ✅ Modern UI with gradient effects
+- ✅ Project showcase carousel
+- ✅ Contact form integration
+
+---
+
+## 📬 Contact
+
+<p align="center">
+  <a href="mailto:telesphore91073@gmail.com">
+    <img src="https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white"/>
+  </a>
+  <a href="https://uwaberatelesphore.netlify.app/">
+    <img src="https://img.shields.io/badge/Portfolio-000000?style=for-the-badge&logo=About.me&logoColor=white"/>
+  </a>
+</p>
+
+---
+
+<p align="center">
+  <img src="https://komarev.com/ghpvc/?username=Telesphore-Uwabera&label=Profile%20views&color=0e75b6&style=flat" alt="profile views" />
+</p>
