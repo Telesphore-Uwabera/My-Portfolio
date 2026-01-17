@@ -1388,7 +1388,7 @@ html {
             <div class="row g-5">
                 <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.1s">
                     <div class="years">
-                        <h1>3+</h1>
+                        <h1 id="years-experience">3+</h1>
                         <h5>Years</h5>
                         <h3>Software Engineer</h3>
                     </div>
@@ -1404,19 +1404,19 @@ html {
                     <div class="stats-container">
                         <div class="d-flex align-items-center mb-4">
                             <h5 class="border-end pe-3 me-3 mb-0">Happy Clients</h5>
-                            <h2 class="text-primary fw-bold mb-0" data-toggle="counter-up" data-count="40">40+</h2>
+                            <h2 class="text-primary fw-bold mb-0" data-toggle="counter-up" id="happy-clients">40+</h2>
                         </div>
                         <p class="mb-4">I take pride in delivering high-quality solutions that exceed client expectations. My focus on user experience and attention to details has helped me build strong relationships with my clients.</p>
                         
                         <div class="d-flex align-items-center mb-4">
                             <h5 class="border-end pe-3 me-3 mb-0">Projects Completed</h5>
-                            <h2 class="text-primary fw-bold mb-0" data-toggle="counter-up" data-count="65">65+</h2>
+                            <h2 class="text-primary fw-bold mb-0" data-toggle="counter-up" id="projects-completed">65+</h2>
                         </div>
                         <p class="mb-4">Each project is an opportunity to learn and grow. I approach every challenge with enthusiasm and dedication, ensuring that the final product meets the highest standards of quality and performance.</p>
 
                         <div class="d-flex align-items-center mb-4">
                             <h5 class="border-end pe-3 me-3 mb-0">Technologies Mastered</h5>
-                            <h2 class="text-primary fw-bold mb-0" data-toggle="counter-up" data-count="12">12+</h2>
+                            <h2 class="text-primary fw-bold mb-0" data-toggle="counter-up" id="technologies-mastered">12+</h2>
                         </div>
                         <p class="mb-0">I've mastered a wide range of technologies, including React.js, Node.js, Python, Django, and various database systems, allowing me to provide comprehensive solutions for any project. I'm always eager to explore new technologies and expand my skill set.</p>
                     </div>
@@ -2412,6 +2412,86 @@ html {
     });
 
     // Touch/swipe support for mobile
+    </script>
+    <script>
+    // Dynamic Stats Calculator - Updates on September 5th each year
+    (function() {
+        // Configuration - Base values and start date
+        const config = {
+            startDate: new Date(2022, 8, 5), // September 5, 2022 (month is 0-indexed)
+            anniversaryMonth: 8, // September (0-indexed)
+            anniversaryDay: 5,
+            baseValues: {
+                yearsExperience: 0, // Will be calculated
+                happyClients: 40,   // Base value in 2022
+                projectsCompleted: 65, // Base value in 2022
+                technologiesMastered: 12 // Base value in 2022
+            },
+            yearlyGrowth: {
+                happyClients: 8,      // Add 8 clients per year
+                projectsCompleted: 12, // Add 12 projects per year
+                technologiesMastered: 2 // Add 2 technologies per year
+            }
+        };
+
+        function calculateYearsOfExperience() {
+            const today = new Date();
+            const startDate = config.startDate;
+            
+            let years = today.getFullYear() - startDate.getFullYear();
+            
+            // Check if we've passed September 5th this year
+            const anniversaryThisYear = new Date(today.getFullYear(), config.anniversaryMonth, config.anniversaryDay);
+            
+            if (today < anniversaryThisYear) {
+                years--;
+            }
+            
+            return Math.max(0, years);
+        }
+
+        function calculateDynamicStats() {
+            const yearsCompleted = calculateYearsOfExperience();
+            
+            return {
+                yearsExperience: yearsCompleted,
+                happyClients: config.baseValues.happyClients + (yearsCompleted * config.yearlyGrowth.happyClients),
+                projectsCompleted: config.baseValues.projectsCompleted + (yearsCompleted * config.yearlyGrowth.projectsCompleted),
+                technologiesMastered: config.baseValues.technologiesMastered + (yearsCompleted * config.yearlyGrowth.technologiesMastered)
+            };
+        }
+
+        function updateStatsDisplay() {
+            const stats = calculateDynamicStats();
+            
+            // Update Years of Experience
+            const yearsEl = document.getElementById('years-experience');
+            if (yearsEl) {
+                yearsEl.textContent = stats.yearsExperience + '+';
+            }
+            
+            // Update Happy Clients
+            const clientsEl = document.getElementById('happy-clients');
+            if (clientsEl) {
+                clientsEl.textContent = stats.happyClients + '+';
+            }
+            
+            // Update Projects Completed
+            const projectsEl = document.getElementById('projects-completed');
+            if (projectsEl) {
+                projectsEl.textContent = stats.projectsCompleted + '+';
+            }
+            
+            // Update Technologies Mastered
+            const techEl = document.getElementById('technologies-mastered');
+            if (techEl) {
+                techEl.textContent = stats.technologiesMastered + '+';
+            }
+        }
+
+        // Run on page load
+        document.addEventListener('DOMContentLoaded', updateStatsDisplay);
+    })();
     </script>
 </body>
 
