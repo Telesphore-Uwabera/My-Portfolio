@@ -76,12 +76,22 @@
         // Initiate the wowjs
         new WOW().init();
 
-        // Sticky Navbar
+        // Combined scroll handler for better performance
         $(window).scroll(function () {
-            if ($(this).scrollTop() > 45) {
-                $('.navbar').addClass('sticky-top shadow-sm');
+            var scrollTop = $(this).scrollTop();
+            
+            // Sticky Navbar with shadow
+            if (scrollTop > 45) {
+                $('.navbar').addClass('sticky-top shadow-sm scrolled');
             } else {
-                $('.navbar').removeClass('sticky-top shadow-sm');
+                $('.navbar').removeClass('sticky-top shadow-sm scrolled');
+            }
+            
+            // Back to top button - show when scrolled down
+            if (scrollTop > 300) {
+                $('.back-to-top').addClass('show').css({'opacity': '1', 'visibility': 'visible'});
+            } else {
+                $('.back-to-top').removeClass('show').css({'opacity': '0', 'visibility': 'hidden'});
             }
         });
 
@@ -91,22 +101,6 @@
             $('html, body').animate({scrollTop: 0}, 800, 'swing');
             return false;
         });
-    });
-    
-    // Navbar always visible - just add shadow on scroll
-    $(window).scroll(function () {
-        if ($(this).scrollTop() > 50) {
-            $('.navbar').addClass('scrolled');
-        } else {
-            $('.navbar').removeClass('scrolled');
-        }
-        
-        // Back to top button - show when scrolled down
-        if ($(this).scrollTop() > 300) {
-            $('.back-to-top').addClass('show').css({'opacity': '1', 'visibility': 'visible'});
-        } else {
-            $('.back-to-top').removeClass('show').css({'opacity': '0', 'visibility': 'hidden'});
-        }
     });
 
     // Smooth scrolling on the navbar links
@@ -150,7 +144,6 @@
     $('.btn-play').click(function () {
         $videoSrc = $(this).data("src");
     });
-    console.log($videoSrc);
     $('#videoModal').on('shown.bs.modal', function (e) {
         $("#video").attr('src', $videoSrc + "?autoplay=1&amp;modestbranding=1&amp;showinfo=0");
     })

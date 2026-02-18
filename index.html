@@ -9,7 +9,9 @@
         gtag('js', new Date());
         gtag('config', 'G-QBG1BNZ6X6');
     </script>
-    <link rel="icon" type="image/webp" href="images/UTLogo-transparent.webp">
+    <link rel="icon" type="image/png" href="images/UTLogo-transparent.webp">
+    <link rel="icon" type="image/webp" sizes="32x32" href="images/UTLogo.webp">
+    <link rel="icon" type="image/webp" sizes="16x16" href="images/UTLogo.webp">
     <meta charset="utf-8">
     <title>Telesphore Uwabera | Full-stack Developer | DevOps Engineer | Graphic Designer</title>
     <meta content="width=device-width, initial-scale=1" name="viewport">
@@ -21,7 +23,7 @@
         content="Telesphore Uwabera is a professional Full-stack Developer & DevOps Engineer in Kigali. Specializing in SEO-ready websites, secure digital platforms, and UI/UX design."
         name="description">
     <meta content="Telesphore Uwabera" name="author">
-    <meta name="copyright" content="© 2024 Telesphore Uwabera. All rights reserved.">
+    <meta name="copyright" content="© 2025 Telesphore Uwabera. All rights reserved.">
     <meta name="rights" content="All rights reserved by Telesphore Uwabera.">
     <link rel="canonical" href="https://uwaberatelesphore.netlify.app/">
     <meta property="og:type" content="website">
@@ -39,7 +41,6 @@
         content="Telesphore Uwabera delivers SEO-ready full-stack websites, secure digital platforms, UI/UX design, and cloud integrations for Kigali and global brands.">
     <meta name="twitter:image" content="https://uwaberatelesphore.netlify.app/images/Telesphore.webp">
     <meta name="theme-color" content="#0d6efd">
-    <link rel="icon" type="image/webp" sizes="32x32" href="images/UTLogo.webp">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preload" as="image" href="images/Telesphore.webp" fetchpriority="high">
@@ -48,7 +49,7 @@
     <link href="css/all.min.css" rel="stylesheet">
     <link href="css/bootstrapicons.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap loaded locally in css/bootstrap.min.css -->
     <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800&display=swap"
         rel="stylesheet">
     <link href="css/animate.min.css" rel="stylesheet">
@@ -57,8 +58,6 @@
     <link href="css/bootstrap.min.css" rel="stylesheet">
     <link href="css/style.css" rel="stylesheet">
     <link rel="apple-touch-icon" sizes="180x180" href="images/UTLogo.webp">
-    <link rel="icon" type="image/webp" sizes="32x32" href="images/UTLogo.webp">
-    <link rel="icon" type="image/webp" sizes="16x16" href="images/UTLogo.webp">
     <script type="application/ld+json">
         {
             "@context": "https://schema.org",
@@ -2269,7 +2268,7 @@
                     </div>
                     <div class="col-lg-6">
                         <div class="contact-form bg-white rounded p-5">
-                            <form name="contact" method="POST" data-netlify="true" data-netlify-recaptcha="true">
+                            <form name="contact" method="POST" data-netlify="true" data-netlify-recaptcha="true" id="contact-form" novalidate>
                                 <div class="row g-3">
                                     <div class="col-md-6">
                                         <div class="form-floating">
@@ -2389,7 +2388,7 @@
             <div class="row mt-4">
                 <div class="col-12 text-center copyright">
                     <!-- Copyright Notice: Unauthorized copying or redistribution of this site’s code, content, and design is prohibited. -->
-                    <p class="mb-0">&copy; 2024 <a href="https://www.linkedin.com/in/telesphoreuwabera/">Telesphore
+                    <p class="mb-0">&copy; <span id="copyright-year">2025</span> <a href="https://www.linkedin.com/in/telesphoreuwabera/">Telesphore
                             Uwabera</a>. All Rights Reserved.</p>
                 </div>
             </div>
@@ -2851,6 +2850,83 @@
             document.addEventListener('DOMContentLoaded', function () {
                 updateStatsDisplay(false); // Set initial values without animation
                 setupScrollAnimation(); // Setup scroll trigger
+                
+                // Dynamic copyright year
+                const copyrightYear = document.getElementById('copyright-year');
+                if (copyrightYear) {
+                    copyrightYear.textContent = new Date().getFullYear();
+                }
+                
+                // Form validation
+                const contactForm = document.getElementById('contact-form');
+                if (contactForm) {
+                    contactForm.addEventListener('submit', function(e) {
+                        let isValid = true;
+                        const fields = ['name', 'email', 'subject', 'message'];
+                        
+                        // Clear previous errors
+                        fields.forEach(function(field) {
+                            const input = document.getElementById(field);
+                            if (input) {
+                                input.classList.remove('is-invalid', 'is-valid');
+                            }
+                        });
+                        
+                        // Validate each field
+                        fields.forEach(function(field) {
+                            const input = document.getElementById(field);
+                            if (input) {
+                                const value = input.value.trim();
+                                
+                                if (!value) {
+                                    input.classList.add('is-invalid');
+                                    isValid = false;
+                                } else if (field === 'email') {
+                                    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                                    if (!emailRegex.test(value)) {
+                                        input.classList.add('is-invalid');
+                                        isValid = false;
+                                    } else {
+                                        input.classList.add('is-valid');
+                                    }
+                                } else {
+                                    input.classList.add('is-valid');
+                                }
+                            }
+                        });
+                        
+                        if (!isValid) {
+                            e.preventDefault();
+                            // Focus first invalid field
+                            const firstInvalid = contactForm.querySelector('.is-invalid');
+                            if (firstInvalid) {
+                                firstInvalid.focus();
+                            }
+                        }
+                    });
+                    
+                    // Real-time validation on blur
+                    const inputs = contactForm.querySelectorAll('input, textarea');
+                    inputs.forEach(function(input) {
+                        input.addEventListener('blur', function() {
+                            const value = this.value.trim();
+                            this.classList.remove('is-invalid', 'is-valid');
+                            
+                            if (!value) {
+                                this.classList.add('is-invalid');
+                            } else if (this.type === 'email') {
+                                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                                if (!emailRegex.test(value)) {
+                                    this.classList.add('is-invalid');
+                                } else {
+                                    this.classList.add('is-valid');
+                                }
+                            } else {
+                                this.classList.add('is-valid');
+                            }
+                        });
+                    });
+                }
             });
         })();
     </script>
