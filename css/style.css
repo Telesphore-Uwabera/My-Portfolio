@@ -97,6 +97,36 @@ body {
     transform: translateY(-5px);
 }
 
+/* Section Spacing */
+section {
+    margin-bottom: 2rem;
+}
+
+.container-xxl {
+    padding-top: 4rem;
+    padding-bottom: 4rem;
+}
+
+.py-6 {
+    padding-top: 5rem !important;
+    padding-bottom: 5rem !important;
+}
+
+/* Content Spacing */
+.row + .row {
+    margin-top: 2rem;
+}
+
+h2.display-5 {
+    margin-bottom: 1.5rem;
+}
+
+.service-item,
+.skill-card,
+.portfolio-item {
+    margin-bottom: 1.5rem;
+}
+
 /* Home Section */
 #home {
     background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f8f9fa 100%);
