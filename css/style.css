@@ -1,14 +1,22 @@
 /* Global Styles */
 :root {
-    --primary: #007bff;
-    --primary-dark: #0056b3;
-    --secondary: #6c757d;
+    --primary: #667eea;
+    --primary-dark: #5a6fd6;
+    --secondary: #764ba2;
     --dark: #2c3e50;
     --light: #f8f9fa;
     --white: #ffffff;
     --gray: #e9ecef;
     --shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
-    --transition: all 0.3s ease;
+    --transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.text-primary {
+    color: #667eea !important;
+}
+
+.bg-primary {
+    background: linear-gradient(135deg, #667eea, #764ba2) !important;
 }
 
 body {
@@ -54,8 +62,8 @@ body {
     left: 0;
     width: 0;
     height: 2px;
-    background: #007bff;
-    transition: width 0.3s ease;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    transition: width 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
 }
 
 .navbar-nav .nav-link:hover,
@@ -99,32 +107,37 @@ body {
 
 /* Section Spacing */
 section {
-    margin-bottom: 2rem;
+    margin-bottom: 0;
 }
 
 .container-xxl {
-    padding-top: 4rem;
-    padding-bottom: 4rem;
+    padding-top: 3rem;
+    padding-bottom: 3rem;
 }
 
 .py-6 {
-    padding-top: 5rem !important;
-    padding-bottom: 5rem !important;
+    padding-top: 3rem !important;
+    padding-bottom: 3rem !important;
+}
+
+.py-5 {
+    padding-top: 2.5rem !important;
+    padding-bottom: 2.5rem !important;
 }
 
 /* Content Spacing */
 .row + .row {
-    margin-top: 2rem;
+    margin-top: 1.5rem;
 }
 
-h2.display-5 {
-    margin-bottom: 1.5rem;
+h2.h3 {
+    margin-bottom: 0.75rem;
 }
 
 .service-item,
 .skill-card,
 .portfolio-item {
-    margin-bottom: 1.5rem;
+    margin-bottom: 1rem;
 }
 
 /* Home Section */
@@ -293,24 +306,22 @@ h2.display-5 {
     align-items: center;
     justify-content: center;
     border-radius: 12px;
-    background: #007bff;
+    background: linear-gradient(135deg, #667eea, #764ba2);
     color: #fff;
     font-size: 1.2rem;
-    transition: all 0.3s ease;
+    transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94), box-shadow 0.3s ease;
 }
 
 .btn-square:hover {
-    transform: translateY(-3px) rotate(5deg);
-    background: #0056b3;
-    box-shadow: 0 5px 15px rgba(0, 123, 255, 0.3);
+    transform: translateY(-4px) scale(1.05);
+    box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
 }
 
 /* About Section */
 #about {
-    background: linear-gradient(135deg, #ffffff 0%, #f0f4ff 50%, #e8f0fe 100%);
+    background: #ffffff;
     position: relative;
     overflow: hidden;
-    animation: slideInLeft 1.2s ease-out;
 }
 
 /* Ensure About section paragraphs align to both margins */
@@ -326,22 +337,14 @@ h2.display-5 {
     left: 0;
     width: 100%;
     height: 100%;
-    background-image: 
-        linear-gradient(45deg, transparent 25%, rgba(102, 126, 234, 0.04) 25%, rgba(102, 126, 234, 0.04) 50%, transparent 50%, transparent 75%, rgba(102, 126, 234, 0.04) 75%);
+    background: transparent;
     background-size: 40px 40px;
     pointer-events: none;
     z-index: 0;
 }
 
 #about::after {
-    content: '';
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    width: 100%;
-    height: 100px;
-    background: linear-gradient(to right bottom, transparent 49%, rgba(240, 244, 255, 0.8) 50%);
-    z-index: 1;
+    display: none;
 }
 
 #about .container {
@@ -350,9 +353,9 @@ h2.display-5 {
 }
 
 .years {
-    background: linear-gradient(135deg, #007bff, #00c6ff);
+    background: linear-gradient(135deg, #667eea, #764ba2);
     color: white;
-    padding: 3.5rem;
+    padding: 2.5rem;
     border-radius: 30px;
     box-shadow: 0 20px 40px rgba(0, 123, 255, 0.3);
     transition: all 0.5s ease;
@@ -494,10 +497,9 @@ h2.display-5 {
 
 /* Skills Section */
 #skill {
-    background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 50%, #f0f8ff 100%);
+    background: #f8f9fa;
     position: relative;
     overflow: hidden;
-    animation: slideInRight 1.2s ease-out;
 }
 
 #skill::before {
@@ -527,23 +529,23 @@ h2.display-5 {
 
 .skill-card {
     background: #ffffff;
-    border-radius: 15px;
-    padding: 25px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
-    transition: all 0.4s ease;
-    margin-bottom: 30px;
-    border-left: 4px solid #007bff;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94), box-shadow 0.3s ease;
+    margin-bottom: 20px;
+    border-left: 3px solid #667eea;
 }
 
 .skill-card:hover {
-    transform: translateY(-10px);
-    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(102, 126, 234, 0.15);
 }
 
 .skill-header {
     display: flex;
     align-items: center;
-    margin-bottom: 20px;
+    margin-bottom: 15px;
 }
 
 .skill-header i {
@@ -559,11 +561,11 @@ h2.display-5 {
 
 .skill-content {
     padding-left: 15px;
-    border-left: 3px solid #007bff;
+    border-left: 3px solid #667eea;
 }
 
 .skill-item {
-    margin-bottom: 15px;
+    margin-bottom: 10px;
 }
 
 .skill-name {
@@ -588,11 +590,10 @@ h2.display-5 {
 
 /* Services Section */
 #service {
-    padding: 6rem 0;
-    background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 50%, #e9ecef 100%);
+    padding: 3rem 0;
+    background: #ffffff;
     position: relative;
     overflow: hidden;
-    animation: fadeInUp 1.2s ease-out;
 }
 
 #service::before {
@@ -613,20 +614,26 @@ h2.display-5 {
     z-index: 2;
 }
 
-.service-item {
-    background: #ffffff;
-    padding: 30px;
-    border-radius: 15px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
-    transition: all 0.4s ease;
+/* Digital Strategy Section */
+#digital-strategy {
+    background: #f8f9fa;
     position: relative;
     overflow: hidden;
-    border-radius: 15px;
+}
+
+.service-item {
+    background: #ffffff;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94), box-shadow 0.3s ease;
+    position: relative;
+    overflow: hidden;
 }
 
 .service-item:hover {
-    transform: scale(1.03);
-    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(102, 126, 234, 0.15);
 }
 
 .service-item::before {
@@ -673,37 +680,20 @@ h2.display-5 {
 
 /* Projects Section */
 #project {
-    background: linear-gradient(135deg, #f6f9fc 0%, #ffffff 50%, #f0f4ff 100%);
+    background: #ffffff;
     position: relative;
-    padding: 6rem 0;
+    padding: 3rem 0;
     overflow: hidden;
-    animation: zoomIn 1s ease-out;
 }
 
 #project::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    right: 0;
-    width: 50%;
-    height: 100%;
-    background: linear-gradient(135deg, transparent, rgba(102, 126, 234, 0.06));
-    clip-path: polygon(30% 0, 100% 0, 100% 100%, 0 100%);
+    display: none;
     pointer-events: none;
     z-index: 0;
 }
 
 #project::after {
-    content: '';
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-image: 
-        repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(13, 110, 253, 0.02) 2px, rgba(13, 110, 253, 0.02) 4px);
-    pointer-events: none;
-    z-index: 0;
+    display: none;
 }
 
 #project .container {
@@ -880,25 +870,15 @@ h2.display-5 {
 
 /* Contact Section */
 #contact {
-    background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 50%, #e9ecef 100%);
+    background: #f8f9fa;
     position: relative;
     padding-top: 0;
     margin-top: 0;
     overflow: hidden;
-    animation: fadeIn 1.2s ease-out;
 }
 
 #contact::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-image: 
-        repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(13, 110, 253, 0.02) 10px, rgba(13, 110, 253, 0.02) 20px);
-    pointer-events: none;
-    z-index: 0;
+    display: none;
 }
 
 #contact .container {
@@ -981,8 +961,8 @@ h2.display-5 {
 
 /* Footer */
 .footer {
-    background: linear-gradient(135deg, #1a1a1a, #2d2d2d);
-    padding: 4rem 0 2rem;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    padding: 2rem 0;
     color: #fff;
     position: relative;
     z-index: 1;
@@ -1056,7 +1036,20 @@ h2.display-5 {
 }
 
 .footer .d-flex {
-    gap: 15px;
+    gap: 10px;
+    flex-wrap: nowrap;
+}
+
+@media (max-width: 576px) {
+    .footer .btn-square {
+        width: 32px;
+        height: 32px;
+        font-size: 12px;
+    }
+    
+    .footer .d-flex {
+        gap: 6px;
+    }
 }
 
 .footer .contact-info {
@@ -1103,10 +1096,7 @@ h2.display-5 {
 }
 
 .footer .copyright {
-    border-top: 1px solid rgba(255, 255, 255, 0.1);
-    padding-top: 2rem;
-    margin-top: 2rem;
-    text-align: center;
+    display: none;
 }
 
 .footer .copyright a {
@@ -1181,13 +1171,15 @@ h2.display-5 {
 }
 
 .btn-primary {
-    background: var(--primary);
+    background: linear-gradient(135deg, #667eea, #764ba2);
     border: none;
+    transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94), box-shadow 0.3s ease;
 }
 
 .btn-primary:hover {
-    background: var(--primary-dark);
-    transform: translateY(-2px);
+    background: linear-gradient(135deg, #5a6fd6, #6a4190);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(102, 126, 234, 0.35);
 }
 
 /* Mobile Responsiveness Fixes */
@@ -2109,7 +2101,62 @@ p, h1, h2, h3, h4, h5, h6, span, div {
 @keyframes fadeInDown {
     from {
         opacity: 0;
-        transform: translateY(-20px);
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes fadeInRight {
+    from {
+        opacity: 0;
+        transform: translateX(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes scaleIn {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(50px);
     }
     to {
         opacity: 1;
@@ -2119,8 +2166,9 @@ p, h1, h2, h3, h4, h5, h6, span, div {
 
 .wow {
     visibility: hidden;
-    animation-duration: 1s;
+    animation-duration: 0.8s;
     animation-fill-mode: both;
+    animation-timing-function: cubic-bezier(0.25, 0.46, 0.45, 0.94);
 }
 
 .wow.animated {
@@ -2129,6 +2177,22 @@ p, h1, h2, h3, h4, h5, h6, span, div {
 
 .wow.fadeInUp {
     animation-name: fadeInUp;
+}
+
+.wow.fadeInDown {
+    animation-name: fadeInDown;
+}
+
+.wow.fadeInLeft {
+    animation-name: fadeInLeft;
+}
+
+.wow.fadeInRight {
+    animation-name: fadeInRight;
+}
+
+.wow.scaleIn {
+    animation-name: scaleIn;
 }
 
 /* Smooth scroll behavior */

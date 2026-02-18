@@ -225,6 +225,39 @@
             letter-spacing: 0.5px;
         }
 
+        .role-item {
+            display: inline;
+        }
+
+        .role-separator {
+            display: inline;
+        }
+
+        @media (max-width: 576px) {
+            .typed-text-static {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: 0.3rem;
+                font-size: 1rem;
+            }
+
+            .role-item {
+                display: block;
+            }
+
+            .role-separator {
+                display: none;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .typed-text-static {
+                font-size: 0.85rem;
+                gap: 0.2rem;
+            }
+        }
+
         @keyframes colorPulse {
             0% {
                 color: #e91e63;
@@ -981,38 +1014,38 @@
 
         .carousel-slide {
             flex-shrink: 0;
-            padding: 15px;
+            padding: 10px;
             box-sizing: border-box;
             width: 100%;
             /* Default: 1 project per view on mobile */
         }
 
         /* Responsive slide widths */
-        @media (min-width: 480px) {
+        @media (min-width: 576px) {
             .carousel-slide {
                 width: 50%;
-                /* 2 projects per view on small screens */
+                padding: 12px;
             }
         }
 
         @media (min-width: 768px) {
             .carousel-slide {
                 width: 33.333%;
-                /* 3 projects per view on medium screens */
+                padding: 12px;
             }
         }
 
         @media (min-width: 992px) {
             .carousel-slide {
                 width: 25%;
-                /* 4 projects per view on large screens */
+                padding: 15px;
             }
         }
 
         @media (min-width: 1200px) {
             .carousel-slide {
                 width: 20%;
-                /* 5 projects per view on extra large screens */
+                padding: 15px;
             }
         }
 
@@ -1024,11 +1057,30 @@
             background: #fff;
             border-radius: 12px;
             overflow: hidden;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .carousel-slide .portfolio-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 30px rgba(102, 126, 234, 0.25);
         }
 
         .carousel-slide .portfolio-img {
             flex-shrink: 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .carousel-slide .portfolio-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .carousel-slide .portfolio-item:hover .portfolio-img img {
+            transform: scale(1.05);
         }
 
         .carousel-slide .portfolio-content {
@@ -1036,8 +1088,18 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 15px;
-            min-height: 60px;
+            padding: 12px 10px;
+            min-height: 50px;
+            background: #fff;
+        }
+
+        .carousel-slide .portfolio-content h6,
+        .carousel-slide .portfolio-content .project-link {
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin: 0;
+            text-align: center;
+            line-height: 1.3;
         }
 
         .carousel-indicators {
@@ -1084,20 +1146,8 @@
         /* Responsive Carousel */
         @media (max-width: 992px) {
             .projects-carousel-container {
-                padding: 0 20px;
-                margin: 0 10px;
-            }
-
-            .carousel-btn {
-                width: 44px;
-                height: 44px;
-            }
-        }
-
-        @media (max-width: 768px) {
-            .projects-carousel-container {
                 padding: 0 15px;
-                margin: 0 15px;
+                margin: 0 35px;
             }
 
             .carousel-btn {
@@ -1106,10 +1156,10 @@
             }
         }
 
-        @media (max-width: 576px) {
+        @media (max-width: 768px) {
             .projects-carousel-container {
                 padding: 0 10px;
-                margin: 0 20px;
+                margin: 0 30px;
             }
 
             .carousel-btn {
@@ -1118,10 +1168,10 @@
             }
         }
 
-        @media (max-width: 480px) {
+        @media (max-width: 576px) {
             .projects-carousel-container {
                 padding: 0 5px;
-                margin: 0 25px;
+                margin: 0 35px;
             }
 
             .carousel-btn {
@@ -1130,34 +1180,60 @@
             }
         }
 
-        /* Responsive Portfolio Image Heights */
-        @media (min-width: 1200px) {
-            .portfolio-img {
-                height: 160px;
+        @media (max-width: 480px) {
+            .projects-carousel-container {
+                padding: 0;
+                margin: 0 30px;
+            }
+
+            .carousel-btn {
+                width: 30px;
+                height: 30px;
             }
         }
 
-        @media (min-width: 992px) and (max-width: 1199px) {
-            .portfolio-img {
+        /* Responsive Portfolio Image Heights */
+        .carousel-slide .portfolio-img {
+            height: 180px;
+        }
+
+        @media (min-width: 1200px) {
+            .carousel-slide .portfolio-img {
                 height: 140px;
             }
         }
 
-        @media (min-width: 768px) and (max-width: 991px) {
-            .portfolio-img {
+        @media (min-width: 992px) and (max-width: 1199px) {
+            .carousel-slide .portfolio-img {
                 height: 130px;
             }
         }
 
-        @media (min-width: 480px) and (max-width: 767px) {
-            .portfolio-img {
-                height: 110px;
+        @media (min-width: 768px) and (max-width: 991px) {
+            .carousel-slide .portfolio-img {
+                height: 140px;
             }
         }
 
-        @media (max-width: 479px) {
-            .portfolio-img {
-                height: 100px;
+        @media (min-width: 576px) and (max-width: 767px) {
+            .carousel-slide .portfolio-img {
+                height: 150px;
+            }
+        }
+
+        @media (max-width: 575px) {
+            .carousel-slide .portfolio-img {
+                height: 200px;
+            }
+            
+            .carousel-slide .portfolio-content h6,
+            .carousel-slide .portfolio-content .project-link {
+                font-size: 0.95rem;
+            }
+            
+            .carousel-slide .portfolio-content {
+                padding: 15px;
+                min-height: 55px;
             }
         }
 
@@ -1185,13 +1261,18 @@
 
         @media (max-width: 360px) {
             .projects-carousel-container {
-                padding: 0 5px;
-                margin: 0 30px;
+                padding: 0;
+                margin: 0 25px;
             }
 
             .carousel-btn {
-                width: 30px;
-                height: 30px;
+                width: 28px;
+                height: 28px;
+                font-size: 12px;
+            }
+            
+            .carousel-slide .portfolio-img {
+                height: 180px;
             }
         }
 
@@ -1387,13 +1468,16 @@
     <main id="main-content" role="main">
         <section class="container-fluid bg-light" id="home" aria-labelledby="home-heading">
             <div class="container">
-                <div class="row g-5 align-items-center">
+                <div class="row g-4 align-items-center">
                     <div class="col-lg-6 text-center">
                         <h2 id="home-heading" class="hello-text wow fadeInUp" data-wow-delay="0.1s">HELLO, I'M</h2>
                         <h1 class="name-heading wow fadeInUp" data-wow-delay="0.3s">Telesphore Uwabera</h1>
-                        <h2 class="typed-text-static wow fadeInUp" data-wow-delay="0.5s"
-                            style="font-size: 1.6rem; color: #9b59b6; letter-spacing: 1px;">
-                            Software Engineer &nbsp;•&nbsp; Full-stack Developer &nbsp;•&nbsp; DevOps Engineer
+                        <h2 class="typed-text-static wow fadeInUp" data-wow-delay="0.5s">
+                            <span class="role-item">Software Engineer</span>
+                            <span class="role-separator">&nbsp;•&nbsp;</span>
+                            <span class="role-item">Full-stack Developer</span>
+                            <span class="role-separator">&nbsp;•&nbsp;</span>
+                            <span class="role-item">DevOps Engineer</span>
                         </h2>
                         
                         <p class="intro-text wow fadeInUp" data-wow-delay="0.7s" style="margin-top: 1.5rem;">
@@ -1465,110 +1549,87 @@
         <section class="container-xxl py-6" id="about" aria-labelledby="about-heading">
             <div class="container">
                 <div class="row">
-                    <div class="col-12 text-center mb-5">
-                        <h2 id="about-heading" class="display-5 mb-3">About Me</h2>
-                        <p class="mb-0 text-muted">A multidisciplinary software engineer in Kigali partnering with
-                            organizations to build dependable, human-centered digital products.</p>
+                    <div class="col-12 text-center mb-3">
+                        <h2 id="about-heading" class="h3 mb-2">About Me</h2>
+                        <p class="mb-0 text-muted text-center">Software engineer in Kigali building reliable digital products.</p>
                     </div>
                 </div>
-                <div class="row g-5">
+                <div class="row g-4">
                     <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.1s">
                         <div class="years">
                             <h1 id="years-experience">3+</h1>
                             <h5>Years</h5>
                             <h3>Software Engineer</h3>
                         </div>
-                        <p class="mb-4">I am a passionate full-stack developer with a strong foundation in frontend and
-                            backend, desktop apps, cloud/IoT systems, APIs, and even AI/ML integration technologies. My
-                            journey in software development has been driven by a constant desire to learn and create
-                            innovative solutions.</p>
-                        <div class="about-features">
-                            <p class="mb-3"><i class="far fa-check-circle"></i>Expertise in modern web technologies and
-                                frameworks</p>
-                            <p class="mb-3"><i class="far fa-check-circle"></i>Strong problem-solving and analytical
-                                skills</p>
-                            <p class="mb-3"><i class="far fa-check-circle"></i>Commitment to writing clean, maintainable
-                                code</p>
-                            <p class="mb-3"><i class="far fa-check-circle"></i>Passion for creating user-friendly
-                                applications</p>
+                        <p class="mb-4 text-center">Full-stack developer experienced in frontend, backend, cloud systems, and APIs.</p>
+                        <div class="about-features text-center">
+                            <p class="mb-3"><i class="far fa-check-circle"></i> Modern web technologies</p>
+                            <p class="mb-3"><i class="far fa-check-circle"></i> Problem-solving mindset</p>
+                            <p class="mb-3"><i class="far fa-check-circle"></i> Clean, maintainable code</p>
+                            <p class="mb-3"><i class="far fa-check-circle"></i> User-focused design</p>
                         </div>
                     </div>
                     <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.5s">
-                        <div class="stats-container">
-                            <div class="d-flex align-items-center mb-4">
+                        <div class="stats-container text-center">
+                            <div class="d-flex align-items-center justify-content-center mb-4">
                                 <h5 class="border-end pe-3 me-3 mb-0">Happy Clients</h5>
                                 <h2 class="text-primary fw-bold mb-0" data-toggle="counter-up" id="happy-clients">40+
                                 </h2>
                             </div>
-                            <p class="mb-4">I take pride in delivering high-quality solutions that exceed client
-                                expectations. My focus on user experience and attention to details has helped me build
-                                strong relationships with my clients.</p>
+                            <p class="mb-4">Delivering quality solutions with focus on user experience.</p>
 
-                            <div class="d-flex align-items-center mb-4">
+                            <div class="d-flex align-items-center justify-content-center mb-4">
                                 <h5 class="border-end pe-3 me-3 mb-0">Projects Completed</h5>
                                 <h2 class="text-primary fw-bold mb-0" data-toggle="counter-up" id="projects-completed">
                                     65+</h2>
                             </div>
-                            <p class="mb-4">Each project is an opportunity to learn and grow. I approach every challenge
-                                with enthusiasm and dedication, ensuring that the final product meets the highest
-                                standards of quality and performance.</p>
+                            <p class="mb-4 text-center">Every project meets high standards of quality and performance.</p>
 
-                            <div class="d-flex align-items-center mb-4">
+                            <div class="d-flex align-items-center justify-content-center mb-4">
                                 <h5 class="border-end pe-3 me-3 mb-0">Technologies Mastered</h5>
                                 <h2 class="text-primary fw-bold mb-0" data-toggle="counter-up"
                                     id="technologies-mastered">12+</h2>
                             </div>
-                            <p class="mb-0">I've mastered a wide range of technologies, including React.js, Node.js,
-                                Python, Django, and various database systems, allowing me to provide comprehensive
-                                solutions for any project. I'm always eager to explore new technologies and expand my
-                                skill set.</p>
+                            <p class="mb-0 text-center">Proficient in React, Node.js, Python, Django, and various databases.</p>
                         </div>
                     </div>
                 </div>
 
                 <!-- Additional Achievements Section -->
-                <div class="row g-4 mt-5">
+                <div class="row g-4 mt-3">
                     <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.1s">
-                        <div class="service-item d-flex flex-column bg-white rounded h-100 p-4 p-lg-5">
-                            <div class="text-center mb-4">
-                                <i class="fas fa-award fa-3x text-primary"></i>
+                        <div class="service-item d-flex flex-column bg-white rounded h-100 p-3 p-lg-4">
+                            <div class="text-center mb-2">
+                                <i class="fas fa-award fa-2x text-primary"></i>
                             </div>
                             <div class="text-center">
-                                <h4 class="mb-3">Certifications</h4>
-                                <span>Certified in Full Stack Development, UI/UX Design, and DevOps from recognized
-                                    institutions.</span>
+                                <h5 class="mb-2">Certifications</h5>
+                                <span>Full Stack, UI/UX, and DevOps certified.</span>
                             </div>
                         </div>
                     </div>
                     <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.3s">
-                        <div class="service-item d-flex flex-column bg-white rounded h-100 p-4 p-lg-5">
-                            <div class="text-center mb-4">
-                                <i class="fas fa-graduation-cap fa-3x text-primary"></i>
+                        <div class="service-item d-flex flex-column bg-white rounded h-100 p-3 p-lg-4">
+                            <div class="text-center mb-2">
+                                <i class="fas fa-graduation-cap fa-2x text-primary"></i>
                             </div>
                             <div class="text-center">
-                                <h4 class="mb-3">Education</h4>
+                                <h5 class="mb-2">Education</h5>
                                 <div class="education-details text-center">
-                                    <h6 class="mb-2">African Leadership University</h6>
-                                    <p class="mb-2" style="font-size: 0.9rem; color: #666; text-align: center;">Bachelor
-                                        of Software Engineering</p>
-                                    <p class="mb-3" style="font-size: 0.85rem; color: #888; text-align: center;">2022 -
-                                        2025</p>
-                                    <span class="d-block mb-0"
-                                        style="font-size: 0.9rem; text-align: center;">Specialization in full-stack
-                                        development and DevOps</span>
+                                    <p class="mb-1 small text-center">African Leadership University</p>
+                                    <p class="mb-0 small text-muted text-center">BSc Software Engineering (2022-2025)</p>
                                 </div>
                             </div>
                         </div>
                     </div>
                     <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.5s">
-                        <div class="service-item d-flex flex-column bg-white rounded h-100 p-4 p-lg-5">
-                            <div class="text-center mb-4">
-                                <i class="fas fa-users fa-3x text-primary"></i>
+                        <div class="service-item d-flex flex-column bg-white rounded h-100 p-3 p-lg-4">
+                            <div class="text-center mb-2">
+                                <i class="fas fa-users fa-2x text-primary"></i>
                             </div>
                             <div class="text-center">
-                                <h4 class="mb-3">Community</h4>
-                                <span>Active contributor to open-source projects and tech communities, sharing knowledge
-                                    and expertise.</span>
+                                <h5 class="mb-2">Community</h5>
+                                <span>Open-source contributor and tech community member.</span>
                             </div>
                         </div>
                     </div>
@@ -1579,9 +1640,8 @@
             <div class="container">
                 <div class="row">
                     <div class="col-12 text-center">
-                        <h2 id="skills-heading" class="display-5 mb-4">Technical Skills</h2>
-                        <p class="mb-4">My skills are organized according to software engineering principles, covering
-                            the full stack development spectrum.</p>
+                        <h2 id="skills-heading" class="h3 mb-2">Technical Skills</h2>
+                        <p class="mb-3">Full-stack development skills organized by specialty.</p>
                     </div>
                 </div>
 
@@ -1596,17 +1656,15 @@
                             <div class="skill-content">
                                 <div class="skill-item">
                                     <span class="skill-name">HTML5 & CSS3</span>
-                                    <p class="skill-description">Advanced proficiency in creating responsive and
-                                        accessible web interfaces</p>
+                                    <p class="skill-description">Responsive, accessible interfaces</p>
                                 </div>
                                 <div class="skill-item">
                                     <span class="skill-name">JavaScript (ES6+)</span>
-                                    <p class="skill-description">Expert in modern JavaScript features and frameworks</p>
+                                    <p class="skill-description">Modern JS features & frameworks</p>
                                 </div>
                                 <div class="skill-item">
                                     <span class="skill-name">React.js and TypeScript</span>
-                                    <p class="skill-description">Strong experience in building complex React and
-                                        TypeScript websites</p>
+                                    <p class="skill-description">Complex web applications</p>
                                 </div>
                             </div>
                         </div>
@@ -1622,18 +1680,15 @@
                             <div class="skill-content">
                                 <div class="skill-item">
                                     <span class="skill-name">Python & Django</span>
-                                    <p class="skill-description">Expert in building scalable web applications and APIs
-                                    </p>
+                                    <p class="skill-description">Scalable web apps & APIs</p>
                                 </div>
                                 <div class="skill-item">
                                     <span class="skill-name">PHP</span>
-                                    <p class="skill-description">Strong experience in server-side scripting and web
-                                        development</p>
+                                    <p class="skill-description">Server-side development</p>
                                 </div>
                                 <div class="skill-item">
                                     <span class="skill-name">RESTful APIs</span>
-                                    <p class="skill-description">Proficient in designing and implementing RESTful
-                                        services</p>
+                                    <p class="skill-description">RESTful service design</p>
                                 </div>
                             </div>
                         </div>
@@ -1649,18 +1704,15 @@
                             <div class="skill-content">
                                 <div class="skill-item">
                                     <span class="skill-name">MySQL</span>
-                                    <p class="skill-description">Expert in relational database design and optimization
-                                    </p>
+                                    <p class="skill-description">Database design & optimization</p>
                                 </div>
                                 <div class="skill-item">
                                     <span class="skill-name">PostgreSQL</span>
-                                    <p class="skill-description">Strong experience in advanced database features and
-                                        performance tuning</p>
+                                    <p class="skill-description">Advanced features & tuning</p>
                                 </div>
                                 <div class="skill-item">
                                     <span class="skill-name">MongoDB</span>
-                                    <p class="skill-description">Proficient in NoSQL database design and implementation
-                                    </p>
+                                    <p class="skill-description">NoSQL design & implementation</p>
                                 </div>
                             </div>
                         </div>
@@ -1676,18 +1728,15 @@
                             <div class="skill-content">
                                 <div class="skill-item">
                                     <span class="skill-name">Flutter</span>
-                                    <p class="skill-description">Expert in cross-platform mobile app development with
-                                        Flutter</p>
+                                    <p class="skill-description">Cross-platform mobile apps</p>
                                 </div>
                                 <div class="skill-item">
                                     <span class="skill-name">React Native</span>
-                                    <p class="skill-description">Proficient in building native mobile applications with
-                                        updated technologies</p>
+                                    <p class="skill-description">Native mobile applications</p>
                                 </div>
                                 <div class="skill-item">
                                     <span class="skill-name">Mobile UI/UX</span>
-                                    <p class="skill-description">Strong focus on creating intuitive mobile interfaces
-                                    </p>
+                                    <p class="skill-description">Intuitive mobile interfaces</p>
                                 </div>
                             </div>
                         </div>
@@ -1703,17 +1752,15 @@
                             <div class="skill-content">
                                 <div class="skill-item">
                                     <span class="skill-name">Bootstrap</span>
-                                    <p class="skill-description">Expert in responsive web design using Bootstrap
-                                        framework</p>
+                                    <p class="skill-description">Responsive web design</p>
                                 </div>
                                 <div class="skill-item">
                                     <span class="skill-name">jQuery</span>
-                                    <p class="skill-description">Proficient in DOM manipulation and event handling</p>
+                                    <p class="skill-description">DOM manipulation & events</p>
                                 </div>
                                 <div class="skill-item">
                                     <span class="skill-name">Node.js</span>
-                                    <p class="skill-description">Strong experience in server-side JavaScript development
-                                    </p>
+                                    <p class="skill-description">Server-side JavaScript</p>
                                 </div>
                             </div>
                         </div>
@@ -1729,18 +1776,15 @@
                             <div class="skill-content">
                                 <div class="skill-item">
                                     <span class="skill-name">Figma</span>
-                                    <p class="skill-description">Expert in creating interactive prototypes and design
-                                        systems</p>
+                                    <p class="skill-description">Prototypes & design systems</p>
                                 </div>
                                 <div class="skill-item">
                                     <span class="skill-name">Canva</span>
-                                    <p class="skill-description">Strong experience in creating marketing and social
-                                        media graphics</p>
+                                    <p class="skill-description">Marketing graphics</p>
                                 </div>
                                 <div class="skill-item">
                                     <span class="skill-name">Photoshop</span>
-                                    <p class="skill-description">Strong experience in editing marketing and social media
-                                        graphics</p>
+                                    <p class="skill-description">Image editing & retouching</p>
                                 </div>
                             </div>
                         </div>
@@ -1751,10 +1795,10 @@
 
         <section class="container-fluid bg-light my-5 py-6" id="service" aria-labelledby="services-heading">
             <div class="container">
-                <div class="row g-5 mb-5 wow fadeInUp" data-wow-delay="0.1s">
+                <div class="row g-4 mb-3 wow fadeInUp" data-wow-delay="0.1s">
                     <div class="col-12 text-center">
-                        <h2 id="services-heading" class="display-5 mb-0">My Services</h2>
-                        <p class="text-muted mt-3">Comprehensive solutions tailored to your needs</p>
+                        <h2 id="services-heading" class="h3 mb-2">My Services</h2>
+                        <p class="text-muted mb-0">Solutions tailored to your needs</p>
                     </div>
                 </div>
                 <div class="row g-4 justify-content-center">
@@ -1766,7 +1810,7 @@
                             </div>
                             <div class="service-content">
                                 <h4>Web Development</h4>
-                                <p>Custom web applications built with modern technologies and best practices.</p>
+                                <p>Modern, scalable web applications.</p>
                                 <ul class="service-features">
                                     <li><i class="fas fa-check"></i> Responsive Design</li>
                                     <li><i class="fas fa-check"></i> Performance Optimization</li>
@@ -1784,7 +1828,7 @@
                             </div>
                             <div class="service-content">
                                 <h4>DevOps</h4>
-                                <p>Streamlined development operations for faster and more reliable deployments.</p>
+                                <p>Faster, reliable deployments.</p>
                                 <ul class="service-features">
                                     <li><i class="fas fa-check"></i> CI/CD Pipelines</li>
                                     <li><i class="fas fa-check"></i> Docker & Kubernetes</li>
@@ -1802,7 +1846,7 @@
                             </div>
                             <div class="service-content">
                                 <h4>Mobile Development</h4>
-                                <p>Native and cross-platform mobile applications for iOS and Android systems.</p>
+                                <p>iOS and Android apps.</p>
                                 <ul class="service-features">
                                     <li><i class="fas fa-check"></i> Flutter Development</li>
                                     <li><i class="fas fa-check"></i> React Native</li>
@@ -1820,7 +1864,7 @@
                             </div>
                             <div class="service-content">
                                 <h4>UI/UX Design</h4>
-                                <p>Beautiful and intuitive user interfaces that enhance user experience.</p>
+                                <p>Intuitive interfaces that convert.</p>
                                 <ul class="service-features">
                                     <li><i class="fas fa-check"></i> Wireframing</li>
                                     <li><i class="fas fa-check"></i> Prototyping</li>
@@ -1838,7 +1882,7 @@
                             </div>
                             <div class="service-content">
                                 <h4>Database Management</h4>
-                                <p>Efficient database design and management for optimal performance.</p>
+                                <p>Optimized database solutions.</p>
                                 <ul class="service-features">
                                     <li><i class="fas fa-check"></i> SQL & NoSQL</li>
                                     <li><i class="fas fa-check"></i> Data Modeling</li>
@@ -1856,7 +1900,7 @@
                             </div>
                             <div class="service-content">
                                 <h4>Technical Consulting</h4>
-                                <p>Expert guidance and solutions for your technical challenges.</p>
+                                <p>Expert technical guidance.</p>
                                 <ul class="service-features">
                                     <li><i class="fas fa-check"></i> Architecture Design</li>
                                     <li><i class="fas fa-check"></i> Code Review</li>
@@ -1870,52 +1914,39 @@
 
         <section class="container-xxl py-5" id="digital-strategy" aria-labelledby="digital-strategy-heading">
             <div class="container">
-                <div class="row g-5 align-items-center">
+                <div class="row g-4 align-items-center">
                     <div class="col-lg-7 wow fadeInUp" data-wow-delay="0.1s">
-                        <h2 id="digital-strategy-heading" class="mb-3">SEO-Driven Digital Strategy Built for Growth</h2>
-                        <p class="mb-4 text-muted">Search engines reward websites that combine technical strength with
-                            human-centered storytelling. My process aligns analytics, keyword research, and structured data,
-                            and accessibility to ensure client platforms perform in competitive result pages.</p>
+                        <h2 id="digital-strategy-heading" class="h4 mb-2">SEO-Driven Digital Strategy</h2>
+                        <p class="mb-3 text-muted">Technical excellence with user-focused design for better rankings.</p>
                         <ul class="seo-highlight-list list-unstyled">
-                            <li><i class="fas fa-search text-primary"></i><span>Comprehensive technical SEO audits
-                                    covering Core Web Vitals, schema markup, sitemap management, and on-page
-                                    optimization across every service page.</span></li>
-                            <li><i class="fas fa-bolt text-primary"></i><span>Performance-first engineering using
-                                    responsive design, lazy loading, semantic HTML, and secure HTTPS integrations to
-                                    improve rankings and user experience.</span></li>
-                            <li><i class="fas fa-chart-line text-primary"></i><span>Data-informed content plans that
-                                    target high-intent keywords for software engineering, DevOps consulting, UI/UX
-                                    design, and cloud automation in Rwanda and beyond.</span></li>
+                            <li><i class="fas fa-search text-primary"></i><span>Technical SEO: Core Web Vitals, schema markup, sitemap optimization</span></li>
+                            <li><i class="fas fa-bolt text-primary"></i><span>Performance engineering: responsive design, lazy loading, semantic HTML</span></li>
+                            <li><i class="fas fa-chart-line text-primary"></i><span>Keyword-targeted content for software, DevOps, and UI/UX services</span></li>
                         </ul>
                     </div>
                     <div class="col-lg-5 wow fadeInUp" data-wow-delay="0.3s">
                         <div class="bg-white rounded-3 shadow-sm p-4 h-100">
-                            <h3 class="mb-3">What Clients Gain</h3>
-                            <p class="mb-4">Every engagement includes measurable SEO roadmaps, secure deployment
-                                pipelines, and training so teams can manage content confidently after launch.</p>
+                            <h5 class="mb-2">What Clients Gain</h5>
+                            <p class="mb-3 small">SEO roadmaps, secure deployment, and team training.</p>
                             <div class="d-flex align-items-center mb-3">
                                 <i class="fas fa-globe-africa fa-2x text-primary me-3"></i>
                                 <div>
                                     <h5 class="mb-1">Global Reach from Kigali</h5>
-                                    <p class="mb-0 small text-muted">Attract investors, partners, and customers across
-                                        Africa, Europe, and North America with localized and internationalized content.
-                                    </p>
+                                    <p class="mb-0 small text-muted">Reach audiences across Africa, Europe, and North America.</p>
                                 </div>
                             </div>
                             <div class="d-flex align-items-center mb-3">
                                 <i class="fas fa-lock fa-2x text-primary me-3"></i>
                                 <div>
                                     <h5 class="mb-1">Security-First Mindset</h5>
-                                    <p class="mb-0 small text-muted">Mitigate risk with proactive vulnerability
-                                        assessments, secure coding practices, and ongoing monitoring.</p>
+                                    <p class="mb-0 small text-muted">Secure coding, vulnerability assessments, and monitoring.</p>
                                 </div>
                             </div>
                             <div class="d-flex align-items-center">
                                 <i class="fas fa-hand-holding-heart fa-2x text-primary me-3"></i>
                                 <div>
                                     <h5 class="mb-1">Partnership Approach</h5>
-                                    <p class="mb-0 small text-muted">Collaborative delivery models that integrate
-                                        seamlessly with in-house teams and long-term digital roadmaps.</p>
+                                    <p class="mb-0 small text-muted">Seamless integration with your team and roadmap.</p>
                                 </div>
                             </div>
                         </div>
@@ -1925,12 +1956,12 @@
         </section>
             
         </section>
-        <section class="container-xxl py-6 pt-5" id="project" aria-labelledby="projects-heading">
+        <section class="container-xxl py-5" id="project" aria-labelledby="projects-heading">
             <div class="container" style="overflow: visible;">
-                <div class="row g-5 mb-5 align-items-center wow fadeInUp" data-wow-delay="0.1s">
+                <div class="row g-4 mb-3 align-items-center wow fadeInUp" data-wow-delay="0.1s">
                     <div class="col-12 text-center">
-                        <h2 id="projects-heading" class="display-5 mb-0">My Projects</h2>
-                        <p class="text-muted">Explore my latest work and achievements</p>
+                        <h2 id="projects-heading" class="h3 mb-2">My Projects</h2>
+                        <p class="text-muted">Recent work and achievements</p>
                     </div>
                 </div>
                 <!-- Projects Carousel -->
@@ -2230,42 +2261,41 @@
         </section>
         <section class="container-xxl py-6" id="contact" aria-labelledby="contact-heading">
             <div class="container">
-                <div class="row g-5 mb-5 wow fadeInUp" data-wow-delay="0.1s">
+                <div class="row g-4 mb-3 wow fadeInUp" data-wow-delay="0.1s">
                     <div class="col-lg-6">
-                        <h2 id="contact-heading" class="display-5 mb-0">Let's Work Together</h2>
-                        <p class="text-primary fs-4 mb-4">Get In Touch</p>
-                        <p class="mb-4">I'm always open to discussing new projects, creative ideas or opportunities to
-                            be part of your visions. Feel free to reach out!</p>
-                        <div class="d-flex align-items-center mb-4">
-                            <div class="flex-shrink-0 bg-primary rounded-circle p-3">
+                        <h2 id="contact-heading" class="h3 mb-2">Let's Work Together</h2>
+                        <p class="text-primary fs-5 mb-2">Get In Touch</p>
+                        <p class="mb-3">Open to new projects and opportunities. Let's connect!</p>
+                        <div class="d-flex align-items-center mb-3">
+                            <div class="flex-shrink-0 bg-primary rounded-circle p-2">
                                 <i class="fas fa-envelope-open text-white"></i>
                             </div>
                             <div class="ms-3">
-                                <h5 class="text-primary">Email Me</h5>
-                                <p class="mb-0">telesphore91073@gmail.com</p>
+                                <h6 class="text-primary mb-0">Email Me</h6>
+                                <p class="mb-0 small">telesphore91073@gmail.com</p>
                             </div>
                         </div>
-                        <div class="d-flex align-items-center mb-4">
-                            <div class="flex-shrink-0 bg-primary rounded-circle p-3">
+                        <div class="d-flex align-items-center mb-3">
+                            <div class="flex-shrink-0 bg-primary rounded-circle p-2">
                                 <i class="fas fa-phone-alt text-white"></i>
                             </div>
                             <div class="ms-3">
-                                <h5 class="text-primary">Call Me</h5>
-                                <p class="mb-0">+250 785 043 355</p>
+                                <h6 class="text-primary mb-0">Call Me</h6>
+                                <p class="mb-0 small">+250 785 043 355</p>
                             </div>
                         </div>
                         <div class="d-flex align-items-center">
-                            <div class="flex-shrink-0 bg-primary rounded-circle p-3">
+                            <div class="flex-shrink-0 bg-primary rounded-circle p-2">
                                 <i class="fas fa-map-marker-alt text-white"></i>
                             </div>
                             <div class="ms-3">
-                                <h5 class="text-primary">Location</h5>
-                                <p class="mb-0">Kigali, Rwanda (1°58'15.9"S 30°10'04.3"E)</p>
+                                <h6 class="text-primary mb-0">Location</h6>
+                                <p class="mb-0 small">Kigali, Rwanda</p>
                             </div>
                         </div>
                     </div>
                     <div class="col-lg-6">
-                        <div class="contact-form bg-white rounded p-5">
+                        <div class="contact-form bg-white rounded p-4">
                             <form name="contact" method="POST" data-netlify="true" data-netlify-recaptcha="true" id="contact-form" novalidate>
                                 <div class="row g-3">
                                     <div class="col-md-6">
@@ -2292,7 +2322,7 @@
                                     <div class="col-12">
                                         <div class="form-floating">
                                             <textarea class="form-control" placeholder="Leave a message here"
-                                                id="message" name="message" style="height: 150px" required></textarea>
+                                                id="message" name="message" style="height: 100px" required></textarea>
                                             <label for="message">Message</label>
                                         </div>
                                     </div>
@@ -2300,7 +2330,7 @@
                                         <div data-netlify-recaptcha="true"></div>
                                     </div>
                                     <div class="col-12 text-center">
-                                        <button class="btn btn-primary py-3 px-5" type="submit">Send Message</button>
+                                        <button class="btn btn-primary py-2 px-4" type="submit">Send Message</button>
                                     </div>
                                 </div>
                             </form>
@@ -2312,7 +2342,7 @@
                         <div class="map-container rounded">
                             <iframe
                                 src="https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d4729.91392973596!2d30.165275574967044!3d-1.9710710980110935!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMcKwNTgnMTUuOSJTIDMwwrAxMCcwNC4zIkU!5e1!3m2!1sen!2srw!4v1761172180217!5m2!1sen!2srw"
-                                width="100%" height="450" style="border:0;" allowfullscreen="" loading="lazy"
+                                width="100%" height="300" style="border:0;" allowfullscreen="" loading="lazy"
                                 referrerpolicy="no-referrer-when-downgrade"
                                 title="Kigali, Rwanda - New Location (1°58'15.9'S 30°10'04.3'E)">
                             </iframe>
@@ -2323,64 +2353,25 @@
             </div>
         </section>
     </main>
-    <div class="container-fluid footer">
+    <div class="container-fluid footer py-4">
         <div class="container">
-            <div class="row g-4">
-                <div class="col-lg-4 col-md-6">
-                    <h5 class="text-white mb-4">Quick Links</h5>
-                    <div class="d-flex flex-column">
-                        <a class="text-white-50 mb-2" href="#home"><i class="fas fa-angle-right me-2"></i>Home</a>
-                        <a class="text-white-50 mb-2" href="#about"><i class="fas fa-angle-right me-2"></i>About</a>
-                        <a class="text-white-50 mb-2" href="#skill"><i class="fas fa-angle-right me-2"></i>Skills</a>
-                        <a class="text-white-50 mb-2" href="#service"><i
-                                class="fas fa-angle-right me-2"></i>Services</a>
-                        <a class="text-white-50 mb-2" href="#project"><i
-                                class="fas fa-angle-right me-2"></i>Projects</a>
-                        <a class="text-white-50" href="#contact"><i class="fas fa-angle-right me-2"></i>Contact</a>
+            <div class="row align-items-center">
+                <div class="col-md-4 text-center text-md-start mb-3 mb-md-0">
+                    <a href="mailto:telesphore91073@gmail.com" class="text-white-50 text-decoration-none">
+                        <i class="fas fa-envelope me-2"></i>telesphore91073@gmail.com
+                    </a>
+                </div>
+                <div class="col-md-4 text-center mb-3 mb-md-0">
+                    <div class="d-flex justify-content-center footer-social">
+                        <a class="btn btn-square" href="https://github.com/Telesphore-Uwabera" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i></a>
+                        <a class="btn btn-square" href="https://www.linkedin.com/in/telesphoreuwabera/" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin-in"></i></a>
+                        <a class="btn btn-square" href="https://x.com/Tecyyyyyy" target="_blank" rel="noopener noreferrer"><i class="fab fa-x-twitter"></i></a>
+                        <a class="btn btn-square" href="https://www.instagram.com/uwaberatelesphore/" target="_blank" rel="noopener noreferrer"><i class="fab fa-instagram"></i></a>
+                        <a class="btn btn-square" href="https://www.facebook.com/TelesphoreUWABERA/" target="_blank" rel="noopener noreferrer"><i class="fab fa-facebook-f"></i></a>
                     </div>
                 </div>
-                <div class="col-lg-4 col-md-6">
-                    <h5 class="text-white mb-4">Contact Info</h5>
-                    <div class="d-flex flex-column contact-info">
-                        <a href="https://www.google.com/maps?q=1%C2%B058'15.9%22S+30%C2%B010'04.3%22E" target="_blank"
-                            rel="noopener noreferrer" class="contact-item">
-                            <i class="fas fa-map-marker-alt"></i>
-                            <span>Kigali, Rwanda (1°58'15.9"S 30°10'04.3"E)</span>
-                        </a>
-                        <a href="tel:+250785043355" class="contact-item">
-                            <i class="fas fa-phone-alt"></i>
-                            <span>+250 785 043 355 / +250 739 305 120</span>
-                        </a>
-                        <a href="mailto:telesphore91073@gmail.com" class="contact-item">
-                            <i class="fas fa-envelope"></i>
-                            <span>telesphore91073@gmail.com</span>
-                        </a>
-                    </div>
-                </div>
-                <div class="col-lg-4 col-md-6">
-                    <h5 class="text-white mb-4">Follow Me</h5>
-                    <div class="d-flex">
-                        <a class="btn btn-square me-2" href="https://github.com/Telesphore-Uwabera" target="_blank"
-                            rel="noopener noreferrer">
-                            <i class="fab fa-github"></i>
-                        </a>
-                        <a class="btn btn-square me-2" href="https://www.linkedin.com/in/telesphoreuwabera/"
-                            target="_blank" rel="noopener noreferrer">
-                            <i class="fab fa-linkedin-in"></i>
-                        </a>
-                        <a class="btn btn-square me-2" href="https://x.com/Tecyyyyyy" target="_blank"
-                            rel="noopener noreferrer">
-                            <i class="fab fa-x-twitter"></i>
-                        </a>
-                        <a class="btn btn-square me-2" href="https://www.instagram.com/uwaberatelesphore/"
-                            target="_blank" rel="noopener noreferrer">
-                            <i class="fab fa-instagram"></i>
-                        </a>
-                        <a class="btn btn-square" href="https://www.facebook.com/TelesphoreUWABERA/" target="_blank"
-                            rel="noopener noreferrer">
-                            <i class="fab fa-facebook-f"></i>
-                        </a>
-                    </div>
+                <div class="col-md-4 text-center text-md-end">
+                    <span class="text-white-50">&copy; <span id="copyright-year">2025</span> Telesphore Uwabera</span>
                 </div>
             </div>
             <div class="row mt-4">
@@ -2591,8 +2582,8 @@
             if (width >= 1200) return 5; // Extra large screens
             if (width >= 992) return 4;  // Large screens
             if (width >= 768) return 3;  // Medium screens
-            if (width >= 480) return 2;  // Small screens
-            return 1; // Mobile
+            if (width >= 576) return 2;  // Small screens
+            return 1; // Mobile (one card per row on small screens)
         }
 
         function generateIndicators() {
@@ -2607,7 +2598,7 @@
                 if (i === currentSlide) indicator.classList.add('active');
                 indicator.setAttribute('aria-current', i === currentSlide ? 'true' : 'false');
                 indicator.setAttribute('aria-controls', 'carousel-track');
-                indicator.onclick = () => goToSlide(i);
+                indicator.onclick = () => { goToSlide(i); resetAutoSlide(); };
                 indicatorsContainer.appendChild(indicator);
             }
         }
@@ -2670,17 +2661,48 @@
             }
         }
 
+        // Auto-slide functionality
+        let autoSlideInterval;
+        const autoSlideDelay = 3000; // 3 seconds
+
+        function startAutoSlide() {
+            autoSlideInterval = setInterval(function() {
+                const maxSlide = totalSlides - slidesToShow;
+                if (currentSlide >= maxSlide) {
+                    currentSlide = 0; // Loop back to start
+                } else {
+                    currentSlide++;
+                }
+                updateCarousel();
+            }, autoSlideDelay);
+        }
+
+        function stopAutoSlide() {
+            clearInterval(autoSlideInterval);
+        }
+
+        function resetAutoSlide() {
+            stopAutoSlide();
+            startAutoSlide();
+        }
+
         // Initialize carousel
         document.addEventListener('DOMContentLoaded', function () {
             generateIndicators();
             updateCarousel();
 
             if (prevBtn) {
-                prevBtn.addEventListener('click', previousProject);
+                prevBtn.addEventListener('click', function() {
+                    previousProject();
+                    resetAutoSlide();
+                });
             }
 
             if (nextBtn) {
-                nextBtn.addEventListener('click', nextProject);
+                nextBtn.addEventListener('click', function() {
+                    nextProject();
+                    resetAutoSlide();
+                });
             }
 
             if (carouselContainer) {
@@ -2688,13 +2710,22 @@
                     if (event.key === 'ArrowLeft') {
                         event.preventDefault();
                         previousProject();
+                        resetAutoSlide();
                     } else if (event.key === 'ArrowRight') {
                         event.preventDefault();
                         nextProject();
+                        resetAutoSlide();
                     }
                 });
                 carouselContainer.setAttribute('tabindex', '0');
+
+                // Pause on hover
+                carouselContainer.addEventListener('mouseenter', stopAutoSlide);
+                carouselContainer.addEventListener('mouseleave', startAutoSlide);
             }
+
+            // Start auto-sliding
+            startAutoSlide();
         });
 
         // Handle window resize
