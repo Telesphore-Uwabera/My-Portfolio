@@ -892,6 +892,33 @@
             transform: scale(1.15);
         }
 
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: nowrap;
+        }
+
+        @media (max-width: 576px) {
+            .social-icons {
+                gap: 10px;
+            }
+
+            .social-icons .social-icon {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                width: 34px;
+                height: 34px;
+            }
+
+            .social-icons .social-icon i {
+                font-size: 16px;
+                line-height: 1;
+            }
+        }
+
         /* Floating Animation for Cards */
         @keyframes float {
             0% {
@@ -2275,7 +2302,7 @@
                                 </div>
                             </article> -->
                             <!-- Project 11: Mpano Courier -->
-                            <!-- <article class="carousel-slide" role="group" aria-roledescription="slide"
+                            <article class="carousel-slide" role="group" aria-roledescription="slide"
                                 aria-label="Project 11 of 12">
                                 <div class="portfolio-item">
                                     <div class="portfolio-img">
@@ -2300,7 +2327,7 @@
                                                 Relocation Website</a></h4>
                                     </div>
                                 </div>
-                            </article> -->
+                            </article>
                             <!-- Project 12: AnimalGuardian Mobile App -->
                             <!-- <article class="carousel-slide" role="group" aria-roledescription="slide"
                                 aria-label="Project 12 of 12">
