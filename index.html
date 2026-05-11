@@ -511,13 +511,14 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            background: #f8f9fa;
+            background: #ffffff;
+            padding: 20px;
         }
 
         .portfolio-img img {
             width: 100%;
             height: 100%;
-            object-fit: cover;
+            object-fit: contain;
             object-position: center;
             border-radius: 12px 12px 0 0;
             transition: transform 0.3s ease;
@@ -1110,12 +1111,17 @@
             flex-shrink: 0;
             position: relative;
             overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #ffffff;
+            padding: 20px;
         }
 
         .carousel-slide .portfolio-img img {
             width: 100%;
             height: 100%;
-            object-fit: cover;
+            object-fit: contain;
             transition: transform 0.3s ease;
         }
 
@@ -1171,6 +1177,53 @@
             opacity: 0.7;
         }
 
+        /* Continuous Scroll Animation */
+        @keyframes scroll-horizontal {
+            0% {
+                transform: translateX(0);
+            }
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+
+        .projects-carousel {
+            overflow: hidden;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+
+        .carousel-track {
+            display: flex;
+            width: max-content;
+            animation: scroll-horizontal 40s linear infinite;
+            transition: none !important;
+        }
+
+        .carousel-track:hover {
+            animation-play-state: paused;
+        }
+
+        .carousel-slide {
+            flex: 0 0 300px;
+            padding: 15px;
+            box-sizing: border-box;
+        }
+
+        @media (max-width: 768px) {
+            .carousel-slide {
+                flex: 0 0 280px;
+                padding: 10px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .carousel-slide {
+                flex: 0 0 250px;
+            }
+        }
+
         /* Project Link Styling */
         .carousel-slide .project-link {
             color: #333;
@@ -1183,52 +1236,9 @@
             text-decoration: none;
         }
 
-        /* Responsive Carousel */
         @media (max-width: 992px) {
             .projects-carousel-container {
                 padding: 0 15px;
-                margin: 0 35px;
-            }
-
-            .carousel-btn {
-                width: 40px;
-                height: 40px;
-            }
-        }
-
-        @media (max-width: 768px) {
-            .projects-carousel-container {
-                padding: 0 10px;
-                margin: 0 30px;
-            }
-
-            .carousel-btn {
-                width: 36px;
-                height: 36px;
-            }
-        }
-
-        @media (max-width: 576px) {
-            .projects-carousel-container {
-                padding: 0 5px;
-                margin: 0 35px;
-            }
-
-            .carousel-btn {
-                width: 32px;
-                height: 32px;
-            }
-        }
-
-        @media (max-width: 480px) {
-            .projects-carousel-container {
-                padding: 0;
-                margin: 0 30px;
-            }
-
-            .carousel-btn {
-                width: 30px;
-                height: 30px;
             }
         }
 
@@ -2017,407 +2027,309 @@
                         <h2 id="projects-heading" class="h3 mb-2">My Projects</h2>
                         <p class="text-muted">Recent work and achievements</p>
                     </div>
-                </div>
-                <!-- Projects Carousel -->
-                <div class="projects-carousel-container" role="region" aria-label="Projects carousel">
-                    <div class="carousel-navigation" role="toolbar" aria-label="Project navigation controls">
-                        <button class="carousel-btn" id="carousel-prev" type="button"
-                            aria-label="Show previous projects" aria-controls="carousel-track">
-                            <i class="fas fa-chevron-left" aria-hidden="true"></i>
-                            <span class="visually-hidden">Previous</span>
-                        </button>
-                        <button class="carousel-btn" id="carousel-next" type="button" aria-label="Show next projects"
-                            aria-controls="carousel-track">
-                            <i class="fas fa-chevron-right" aria-hidden="true"></i>
-                            <span class="visually-hidden">Next</span>
-                        </button>
-                    </div>
+                      <!-- Projects Carousel -->
+                <div class="projects-carousel-container" role="region" aria-label="Projects showcase">
                     <div class="projects-carousel" id="projects-carousel">
                         <div class="carousel-track" id="carousel-track" role="list">
+                            <!-- Original Slides -->
                             <!-- Project 1: Kigali Safety OSH Training Center -->
-                            <article class="carousel-slide" role="group" aria-roledescription="slide"
-                                aria-label="Project 1 of 14">
+                            <article class="carousel-slide" role="listitem">
                                 <div class="portfolio-item">
                                     <div class="portfolio-img">
-                                        <img src="images/ksoshtc-logo.webp"
-                                            alt="Kigali Safety OSH Training Center - Occupational Safety and Health Training"
-                                            title="Kigali Safety Project" loading="lazy" decoding="async">
+                                        <img src="images/ksoshtc-logo.webp" alt="Kigali Safety OSH Training Center" loading="lazy">
                                         <div class="portfolio-btn">
-                                            <a href="images/ksoshtc-logo.webp" data-lightbox="portfolio"
-                                                title="View Kigali Safety Screenshot">
-                                                <i class="fa fa-eye"></i>
-                                            </a>
-                                            <a href="https://www.kigalisafetytraining.com/" target="_blank"
-                                                rel="noopener noreferrer" title="View Kigali Safety Live Website">
-                                                <i class="fa fa-link"></i>
-                                            </a>
+                                            <a href="images/ksoshtc-logo.webp" data-lightbox="portfolio"><i class="fa fa-eye"></i></a>
+                                            <a href="https://www.kigalisafetytraining.com/" target="_blank" rel="noopener noreferrer"><i class="fa fa-link"></i></a>
                                         </div>
                                     </div>
                                     <div class="portfolio-content">
-                                        <h4><a href="https://www.kigalisafetytraining.com/" target="_blank"
-                                                rel="noopener noreferrer" class="project-link"
-                                                title="Visit Kigali Safety OSH Training Center">Kigali Safety OSH
-                                                Training Center Website</a></h4>
+                                        <h4><a href="https://www.kigalisafetytraining.com/" target="_blank" rel="noopener noreferrer" class="project-link">Kigali Safety</a></h4>
                                     </div>
                                 </div>
                             </article>
-                            <!-- Project 2: Ark Design Website -->
-                            <article class="carousel-slide" role="group" aria-roledescription="slide"
-                                aria-label="Project 2 of 14">
+                            <!-- Project 2: Ark Design -->
+                            <article class="carousel-slide" role="listitem">
                                 <div class="portfolio-item">
                                     <div class="portfolio-img">
-                                        <img src="images/ArkDesign.webp"
-                                            alt="Ark Design - Architecture and Construction Planning Rwanda"
-                                            title="Ark Design Project" loading="lazy" decoding="async">
+                                        <img src="images/ArkDesign.webp" alt="Ark Design" loading="lazy">
                                         <div class="portfolio-btn">
-                                            <a href="images/ArkDesign.webp" data-lightbox="portfolio"
-                                                title="View Ark Design Screenshot">
-                                                <i class="fa fa-eye"></i>
-                                            </a>
-                                            <a href="https://inyubako.com/" target="_blank" rel="noopener noreferrer"
-                                                title="View Ark Design Live Website">
-                                                <i class="fa fa-link"></i>
-                                            </a>
+                                            <a href="images/ArkDesign.webp" data-lightbox="portfolio"><i class="fa fa-eye"></i></a>
+                                            <a href="https://inyubako.com/" target="_blank" rel="noopener noreferrer"><i class="fa fa-link"></i></a>
                                         </div>
                                     </div>
                                     <div class="portfolio-content">
-                                        <h4><a href="https://inyubako.com/" target="_blank" rel="noopener noreferrer"
-                                                class="project-link" title="Visit Ark Design">Ark Design Website</a>
-                                        </h4>
+                                        <h4><a href="https://inyubako.com/" target="_blank" rel="noopener noreferrer" class="project-link">Ark Design</a></h4>
                                     </div>
                                 </div>
                             </article>
                             <!-- Project 3: SYPE Ministry -->
-                            <article class="carousel-slide" role="group" aria-roledescription="slide"
-                                aria-label="Project 3 of 14">
+                            <article class="carousel-slide" role="listitem">
                                 <div class="portfolio-item">
                                     <div class="portfolio-img">
-                                        <img src="images/SYPEMinistry.webp"
-                                            alt="SYPE Ministry - Spiritual Youth Power Empowerment Website"
-                                            title="SYPE Ministry Project" loading="lazy" decoding="async">
+                                        <img src="images/SYPEMinistry.webp" alt="SYPE Ministry" loading="lazy">
                                         <div class="portfolio-btn">
-                                            <a href="images/SYPEMinistry.webp" data-lightbox="portfolio"
-                                                title="View SYPE Ministry Screenshot">
-                                                <i class="fa fa-eye"></i>
-                                            </a>
-                                            <a href="https://www.sypeministry.org/" target="_blank"
-                                                rel="noopener noreferrer" title="View SYPE Ministry Live Website">
-                                                <i class="fa fa-link"></i>
-                                            </a>
+                                            <a href="images/SYPEMinistry.webp" data-lightbox="portfolio"><i class="fa fa-eye"></i></a>
+                                            <a href="https://www.sypeministry.org/" target="_blank" rel="noopener noreferrer"><i class="fa fa-link"></i></a>
                                         </div>
                                     </div>
                                     <div class="portfolio-content">
-                                        <h4><a href="https://www.sypeministry.org/" target="_blank"
-                                                rel="noopener noreferrer" class="project-link"
-                                                title="Visit SYPE Ministry">SYPE Ministry Website</a></h4>
+                                        <h4><a href="https://www.sypeministry.org/" target="_blank" rel="noopener noreferrer" class="project-link">SYPE Ministry</a></h4>
                                     </div>
                                 </div>
                             </article>
                             <!-- Project 4: VESCO -->
-                            <article class="carousel-slide" role="group" aria-roledescription="slide"
-                                aria-label="Project 4 of 14">
+                            <article class="carousel-slide" role="listitem">
                                 <div class="portfolio-item">
                                     <div class="portfolio-img">
-                                        <img src="images/vesco-logo.webp" alt="VESCO - Water Materials Supply Logo"
-                                            title="VESCO Water Materials Supply Project" loading="lazy"
-                                            decoding="async">
+                                        <img src="images/vesco-logo.webp" alt="VESCO" loading="lazy">
                                         <div class="portfolio-btn">
-                                            <a href="images/vesco-logo.webp" data-lightbox="portfolio"
-                                                title="View VESCO Project Screenshot">
-                                                <i class="fa fa-eye"></i>
-                                            </a>
-                                            <a href="https://www.vescowater.com/" target="_blank"
-                                                rel="noopener noreferrer" title="View VESCO Live Website">
-                                                <i class="fa fa-link"></i>
-                                            </a>
+                                            <a href="images/vesco-logo.webp" data-lightbox="portfolio"><i class="fa fa-eye"></i></a>
+                                            <a href="https://www.vescowater.com/" target="_blank" rel="noopener noreferrer"><i class="fa fa-link"></i></a>
                                         </div>
                                     </div>
                                     <div class="portfolio-content">
-                                        <h4><a href="https://www.vescowater.com/" target="_blank"
-                                                rel="noopener noreferrer" class="project-link"
-                                                title="Visit VESCO Water Materials Supply">VESCO Water Materials Supply
-                                                Website</a></h4>
+                                        <h4><a href="https://www.vescowater.com/" target="_blank" rel="noopener noreferrer" class="project-link">VESCO Water</a></h4>
                                     </div>
                                 </div>
                             </article>
-                            <!-- Project 5: TeleTech website -->
-                            <article class="carousel-slide" role="group" aria-roledescription="slide"
-                                aria-label="Project 5 of 14">
+                            <!-- Project 5: TeleTech -->
+                            <article class="carousel-slide" role="listitem">
                                 <div class="portfolio-item">
                                     <div class="portfolio-img">
-                                        <img src="images/TeleTech.webp"
-                                            alt="TeleTech - Technology Solutions and Services Rwanda"
-                                            title="TeleTech Project" loading="lazy" decoding="async">
+                                        <img src="images/TeleTech.webp" alt="TeleTech" loading="lazy">
                                         <div class="portfolio-btn">
-                                            <a href="images/TeleTech.webp" data-lightbox="portfolio"
-                                                title="View TeleTech Screenshot">
-                                                <i class="fa fa-eye"></i>
-                                            </a>
-                                            <a href="https://www.teletechrwanda.com/" target="_blank"
-                                                rel="noopener noreferrer" title="View TeleTech Live Website">
-                                                <i class="fa fa-link"></i>
-                                            </a>
+                                            <a href="images/TeleTech.webp" data-lightbox="portfolio"><i class="fa fa-eye"></i></a>
+                                            <a href="https://www.teletechrwanda.com/" target="_blank" rel="noopener noreferrer"><i class="fa fa-link"></i></a>
                                         </div>
                                     </div>
                                     <div class="portfolio-content">
-                                        <h4><a href="https://www.teletechrwanda.com/" target="_blank"
-                                                rel="noopener noreferrer" class="project-link"
-                                                title="Visit TeleTech Rwanda">TeleTech Website</a></h4>
+                                        <h4><a href="https://www.teletechrwanda.com/" target="_blank" rel="noopener noreferrer" class="project-link">TeleTech Rwanda</a></h4>
                                     </div>
                                 </div>
                             </article>
                             <!-- Project 6: Muhizi Construction -->
-                            <article class="carousel-slide" role="group" aria-roledescription="slide"
-                                aria-label="Project 6 of 14">
+                            <article class="carousel-slide" role="listitem">
                                 <div class="portfolio-item">
                                     <div class="portfolio-img">
-                                        <img src="images/muhizi.webp"
-                                            alt="Muhizi Construction - Building and Designing Services in Rwanda"
-                                            title="Muhizi Construction Project" loading="lazy" decoding="async">
+                                        <img src="images/muhizi.webp" alt="Muhizi Construction" loading="lazy">
                                         <div class="portfolio-btn">
-                                            <a href="images/muhizi.webp" data-lightbox="portfolio"
-                                                title="View Muhizi Construction Screenshot">
-                                                <i class="fa fa-eye"></i>
-                                            </a>
-                                            <a href="https://www.muhizidesigningconstruction.rw" target="_blank"
-                                                rel="noopener noreferrer" title="View Muhizi Construction Live Website">
-                                                <i class="fa fa-link"></i>
-                                            </a>
+                                            <a href="images/muhizi.webp" data-lightbox="portfolio"><i class="fa fa-eye"></i></a>
+                                            <a href="https://www.muhizidesigningconstruction.rw" target="_blank" rel="noopener noreferrer"><i class="fa fa-link"></i></a>
                                         </div>
                                     </div>
                                     <div class="portfolio-content">
-                                        <h4><a href="https://www.muhizidesigningconstruction.rw" target="_blank"
-                                                rel="noopener noreferrer" class="project-link"
-                                                title="Visit Muhizi Construction">Muhizi Construction
-                                                Website</a></h4>
+                                        <h4><a href="https://www.muhizidesigningconstruction.rw" target="_blank" rel="noopener noreferrer" class="project-link">Muhizi Construction</a></h4>
                                     </div>
                                 </div>
                             </article>
                             <!-- Project 7: House of Genius -->
-                            <article class="carousel-slide" role="group" aria-roledescription="slide"
-                                aria-label="Project 7 of 14">
+                            <article class="carousel-slide" role="listitem">
                                 <div class="portfolio-item">
                                     <div class="portfolio-img">
-                                        <img src="images/HoG.webp"
-                                            alt="House of Genius - Creative Hub and Innovation Space Rwanda"
-                                            title="House of Genius Project" loading="lazy" decoding="async">
+                                        <img src="images/HoG.webp" alt="House of Genius" loading="lazy">
                                         <div class="portfolio-btn">
-                                            <a href="images/HoG.webp" data-lightbox="portfolio"
-                                                title="View House of Genius Screenshot">
-                                                <i class="fa fa-eye"></i>
-                                            </a>
-                                            <a href="https://houseofgenius.rw/" target="_blank"
-                                                rel="noopener noreferrer" title="View House of Genius Live Website">
-                                                <i class="fa fa-link"></i>
-                                            </a>
+                                            <a href="images/HoG.webp" data-lightbox="portfolio"><i class="fa fa-eye"></i></a>
+                                            <a href="https://houseofgenius.rw/" target="_blank" rel="noopener noreferrer"><i class="fa fa-link"></i></a>
                                         </div>
                                     </div>
                                     <div class="portfolio-content">
-                                        <h4><a href="https://houseofgenius.rw/" target="_blank"
-                                                rel="noopener noreferrer" class="project-link"
-                                                title="Visit House of Genius">House of Genius
-                                                Website</a></h4>
+                                        <h4><a href="https://houseofgenius.rw/" target="_blank" rel="noopener noreferrer" class="project-link">House of Genius</a></h4>
                                     </div>
                                 </div>
                             </article>
-                            <!-- Project 8: AY Rwanda Union Mission -->
-                            <!-- <article class="carousel-slide" role="group" aria-roledescription="slide"
-                                aria-label="Project 8 of 14">
+                            <!-- Project 8: Mpano Courier -->
+                            <article class="carousel-slide" role="listitem">
                                 <div class="portfolio-item">
                                     <div class="portfolio-img">
-                                        <img src="images/AYRUM.webp"
-                                            alt="AY Rwanda Union Mission - Youth Organization Website"
-                                            title="AY Rwanda Union Mission Project" loading="lazy" decoding="async">
+                                        <img src="images/mpano.webp" alt="Mpano Courier" loading="lazy">
                                         <div class="portfolio-btn">
-                                            <a href="images/AYRUM.webp" data-lightbox="portfolio"
-                                                title="View AY Rwanda Union Mission Screenshot">
-                                                <i class="fa fa-eye"></i>
-                                            </a>
-                                            <a href="https://ayrum.netlify.app/" target="_blank"
-                                                rel="noopener noreferrer"
-                                                title="View AY Rwanda Union Mission Live Website">
-                                                <i class="fa fa-link"></i>
-                                            </a>
+                                            <a href="images/mpano.webp" data-lightbox="portfolio"><i class="fa fa-eye"></i></a>
+                                            <a href="https://www.mpanocourrier.rw/" target="_blank" rel="noopener noreferrer"><i class="fa fa-link"></i></a>
                                         </div>
                                     </div>
                                     <div class="portfolio-content">
-                                        <h4><a href="https://ayrum.netlify.app/" target="_blank"
-                                                rel="noopener noreferrer" class="project-link"
-                                                title="Visit AY Rwanda Union Mission">AY Rwanda Union Mission
-                                                Website</a></h4>
-                                    </div>
-                                </div>
-                            </article> -->
-                            <!-- Project 9: DigLearner -->
-                            <!-- <article class="carousel-slide" role="group" aria-roledescription="slide"
-                                aria-label="Project 9 of 14">
-                                <div class="portfolio-item">
-                                    <div class="portfolio-img">
-                                        <img src="images/diglearner.webp"
-                                            alt="DigLearner - Digital Learning Resources Platform"
-                                            title="DigLearner Project" loading="lazy" decoding="async">
-                                        <div class="portfolio-btn">
-                                            <a href="images/diglearner.webp" data-lightbox="portfolio"
-                                                title="View DigLearner Screenshot">
-                                                <i class="fa fa-eye"></i>
-                                            </a>
-                                            <a href="https://diglearner.netlify.app/" target="_blank"
-                                                rel="noopener noreferrer" title="View DigLearner Live Website">
-                                                <i class="fa fa-link"></i>
-                                            </a>
-                                        </div>
-                                    </div>
-                                    <div class="portfolio-content">
-                                        <h4><a href="https://diglearner.netlify.app/" target="_blank"
-                                                rel="noopener noreferrer" class="project-link"
-                                                title="Visit DigLearner">DigLearner</a></h4>
-                                    </div>
-                                </div>
-                            </article> -->
-                            <!-- Project 10: EcoRwanda Conservation Portal -->
-                            <!-- <article class="carousel-slide" role="group" aria-roledescription="slide"
-                                aria-label="Project 10 of 14">
-                                <div class="portfolio-item">
-                                    <div class="portfolio-img">
-                                        <img src="images/EcoRwanda.webp"
-                                            alt="EcoRwanda Conservation Portal - Environmental Conservation Platform"
-                                            title="EcoRwanda Conservation Portal" loading="lazy" decoding="async">
-                                        <div class="portfolio-btn">
-                                            <a href="images/EcoRwanda.webp" data-lightbox="portfolio"
-                                                title="View EcoRwanda Screenshot">
-                                                <i class="fa fa-eye"></i>
-                                            </a>
-                                            <a href="https://ecorwandaconservationportal.netlify.app/" target="_blank"
-                                                rel="noopener noreferrer" title="View EcoRwanda Live Website">
-                                                <i class="fa fa-link"></i>
-                                            </a>
-                                        </div>
-                                    </div>
-                                    <div class="portfolio-content">
-                                        <h4><a href="https://ecorwandaconservationportal.netlify.app/" target="_blank"
-                                                rel="noopener noreferrer" class="project-link"
-                                                title="Visit EcoRwanda Conservation Portal">EcoRwanda Conservation
-                                                Portal</a></h4>
-                                    </div>
-                                </div>
-                            </article> -->
-                            <!-- Project 11: Mpano Courier -->
-                            <article class="carousel-slide" role="group" aria-roledescription="slide"
-                                aria-label="Project 11 of 14">
-                                <div class="portfolio-item">
-                                    <div class="portfolio-img">
-                                        <img src="images/mpano.webp"
-                                            alt="Mpano Courier and Relocation - Logistics and Delivery Services"
-                                            title="Mpano Courier Project" loading="lazy" decoding="async">
-                                        <div class="portfolio-btn">
-                                            <a href="images/mpano.webp" data-lightbox="portfolio"
-                                                title="View Mpano Courier Screenshot">
-                                                <i class="fa fa-eye"></i>
-                                            </a>
-                                            <a href="https://www.mpanocourrier.rw/" target="_blank"
-                                                rel="noopener noreferrer" title="View Mpano Courier Live Website">
-                                                <i class="fa fa-link"></i>
-                                            </a>
-                                        </div>
-                                    </div>
-                                    <div class="portfolio-content">
-                                        <h4><a href="https://www.mpanocourrier.rw/" target="_blank"
-                                                rel="noopener noreferrer" class="project-link"
-                                                title="Visit Mpano Courier and Relocation">Mpano Courier and
-                                                Relocation Website</a></h4>
+                                        <h4><a href="https://www.mpanocourrier.rw/" target="_blank" rel="noopener noreferrer" class="project-link">Mpano Courier</a></h4>
                                     </div>
                                 </div>
                             </article>
-                            <!-- Project 13: e-Cunga Portal -->
-                            <article class="carousel-slide" role="group" aria-roledescription="slide"
-                                aria-label="Project 13 of 14">
+                            <!-- Project 9: e-Cunga Portal -->
+                            <article class="carousel-slide" role="listitem">
                                 <div class="portfolio-item">
                                     <div class="portfolio-img">
-                                        <img src="images/e-Cunga-logo.webp"
-                                            alt="e-Cunga Portal - Digital platform"
-                                            title="e-Cunga Portal Project" loading="lazy" decoding="async">
+                                        <img src="images/e-Cunga-logo.webp" alt="e-Cunga Portal" loading="lazy">
                                         <div class="portfolio-btn">
-                                            <a href="images/e-Cunga-logo.webp" data-lightbox="portfolio"
-                                                title="View e-Cunga Portal image">
-                                                <i class="fa fa-eye"></i>
-                                            </a>
-                                            <a href="https://www.ecunga.com/" target="_blank"
-                                                rel="noopener noreferrer" title="View e-Cunga Portal live website">
-                                                <i class="fa fa-link"></i>
-                                            </a>
+                                            <a href="images/e-Cunga-logo.webp" data-lightbox="portfolio"><i class="fa fa-eye"></i></a>
+                                            <a href="https://www.ecunga.com/" target="_blank" rel="noopener noreferrer"><i class="fa fa-link"></i></a>
                                         </div>
                                     </div>
                                     <div class="portfolio-content">
-                                        <h4><a href="https://www.ecunga.com/" target="_blank"
-                                                rel="noopener noreferrer" class="project-link"
-                                                title="Visit e-Cunga Portal">e-Cunga Portal</a></h4>
+                                        <h4><a href="https://www.ecunga.com/" target="_blank" rel="noopener noreferrer" class="project-link">e-Cunga Portal</a></h4>
                                     </div>
                                 </div>
                             </article>
-                            <!-- Project 14: TW Quantus -->
-                            <article class="carousel-slide" role="group" aria-roledescription="slide"
-                                aria-label="Project 14 of 14">
+                            <!-- Project 10: TW Quantus -->
+                            <article class="carousel-slide" role="listitem">
                                 <div class="portfolio-item">
                                     <div class="portfolio-img">
-                                        <img src="images/tw-quantus-logo.webp"
-                                            alt="TW Quantus - Sample client project"
-                                            title="TW Quantus Project" loading="lazy" decoding="async">
+                                        <img src="images/tw-quantus-logo.webp" alt="TW Quantus" loading="lazy">
                                         <div class="portfolio-btn">
-                                            <a href="images/tw-quantus-logo.webp" data-lightbox="portfolio"
-                                                title="View TW Quantus image">
-                                                <i class="fa fa-eye"></i>
-                                            </a>
-                                            <a href="https://twquantus.com" target="_blank"
-                                                rel="noopener noreferrer" title="View TW Quantus live website">
-                                                <i class="fa fa-link"></i>
-                                            </a>
+                                            <a href="images/tw-quantus-logo.webp" data-lightbox="portfolio"><i class="fa fa-eye"></i></a>
+                                            <a href="https://twquantus.com" target="_blank" rel="noopener noreferrer"><i class="fa fa-link"></i></a>
                                         </div>
                                     </div>
                                     <div class="portfolio-content">
-                                        <h4><a href="https://twquantus.com" target="_blank"
-                                                rel="noopener noreferrer" class="project-link"
-                                                title="Visit TW Quantus">TW Quantus</a></h4>
+                                        <h4><a href="https://twquantus.com" target="_blank" rel="noopener noreferrer" class="project-link">TW Quantus</a></h4>
                                     </div>
                                 </div>
                             </article>
-                            <!-- Project 12: AnimalGuardian Mobile App -->
-                            <!-- <article class="carousel-slide" role="group" aria-roledescription="slide"
-                                aria-label="Project 12 of 14">
-                                <div class="portfolio-item">
-                                    <div class="portfolio-img">
-                                        <img src="images/AnimalGuardian.webp"
-                                            alt="AnimalGuardian Mobile App - Animal Health and Protection"
-                                            loading="lazy" decoding="async" title="AnimalGuardian Mobile App Project">
-                                        <div class="portfolio-btn">
-                                            <a href="images/AnimalGuardian.webp" data-lightbox="portfolio"
-                                                title="View AnimalGuardian App Screenshot">
-                                                <i class="fa fa-eye"></i>
-                                            </a>
-                                            <a href="downloads/AnimalGuardian.apk" download="AnimalGuardian.apk"
-                                                title="Download AnimalGuardian APK">
-                                                <i class="fa fa-download"></i>
-                                            </a>
-                                        </div>
-                                    </div>
-                                    <div class="portfolio-content">
-                                        <h4><a href="downloads/AnimalGuardian.apk" download="AnimalGuardian.apk"
-                                                class="project-link" title="Download AnimalGuardian App">AnimalGuardian
-                                                Mobile App</a></h4>
-                                    </div>
-                                </div>
-                            </article> -->
 
-
-
+                            <!-- Cloned Slides for Seamless Loop -->
+                            <article class="carousel-slide" role="listitem">
+                                <div class="portfolio-item">
+                                    <div class="portfolio-img">
+                                        <img src="images/ksoshtc-logo.webp" alt="Kigali Safety" loading="lazy">
+                                        <div class="portfolio-btn">
+                                            <a href="images/ksoshtc-logo.webp" data-lightbox="portfolio"><i class="fa fa-eye"></i></a>
+                                            <a href="https://www.kigalisafetytraining.com/" target="_blank" rel="noopener noreferrer"><i class="fa fa-link"></i></a>
+                                        </div>
+                                    </div>
+                                    <div class="portfolio-content">
+                                        <h4><a href="https://www.kigalisafetytraining.com/" target="_blank" rel="noopener noreferrer" class="project-link">Kigali Safety</a></h4>
+                                    </div>
+                                </div>
+                            </article>
+                            <article class="carousel-slide" role="listitem">
+                                <div class="portfolio-item">
+                                    <div class="portfolio-img">
+                                        <img src="images/ArkDesign.webp" alt="Ark Design" loading="lazy">
+                                        <div class="portfolio-btn">
+                                            <a href="images/ArkDesign.webp" data-lightbox="portfolio"><i class="fa fa-eye"></i></a>
+                                            <a href="https://inyubako.com/" target="_blank" rel="noopener noreferrer"><i class="fa fa-link"></i></a>
+                                        </div>
+                                    </div>
+                                    <div class="portfolio-content">
+                                        <h4><a href="https://inyubako.com/" target="_blank" rel="noopener noreferrer" class="project-link">Ark Design</a></h4>
+                                    </div>
+                                </div>
+                            </article>
+                            <article class="carousel-slide" role="listitem">
+                                <div class="portfolio-item">
+                                    <div class="portfolio-img">
+                                        <img src="images/SYPEMinistry.webp" alt="SYPE Ministry" loading="lazy">
+                                        <div class="portfolio-btn">
+                                            <a href="images/SYPEMinistry.webp" data-lightbox="portfolio"><i class="fa fa-eye"></i></a>
+                                            <a href="https://www.sypeministry.org/" target="_blank" rel="noopener noreferrer"><i class="fa fa-link"></i></a>
+                                        </div>
+                                    </div>
+                                    <div class="portfolio-content">
+                                        <h4><a href="https://www.sypeministry.org/" target="_blank" rel="noopener noreferrer" class="project-link">SYPE Ministry</a></h4>
+                                    </div>
+                                </div>
+                            </article>
+                            <article class="carousel-slide" role="listitem">
+                                <div class="portfolio-item">
+                                    <div class="portfolio-img">
+                                        <img src="images/vesco-logo.webp" alt="VESCO" loading="lazy">
+                                        <div class="portfolio-btn">
+                                            <a href="images/vesco-logo.webp" data-lightbox="portfolio"><i class="fa fa-eye"></i></a>
+                                            <a href="https://www.vescowater.com/" target="_blank" rel="noopener noreferrer"><i class="fa fa-link"></i></a>
+                                        </div>
+                                    </div>
+                                    <div class="portfolio-content">
+                                        <h4><a href="https://www.vescowater.com/" target="_blank" rel="noopener noreferrer" class="project-link">VESCO Water</a></h4>
+                                    </div>
+                                </div>
+                            </article>
+                            <article class="carousel-slide" role="listitem">
+                                <div class="portfolio-item">
+                                    <div class="portfolio-img">
+                                        <img src="images/TeleTech.webp" alt="TeleTech" loading="lazy">
+                                        <div class="portfolio-btn">
+                                            <a href="images/TeleTech.webp" data-lightbox="portfolio"><i class="fa fa-eye"></i></a>
+                                            <a href="https://www.teletechrwanda.com/" target="_blank" rel="noopener noreferrer"><i class="fa fa-link"></i></a>
+                                        </div>
+                                    </div>
+                                    <div class="portfolio-content">
+                                        <h4><a href="https://www.teletechrwanda.com/" target="_blank" rel="noopener noreferrer" class="project-link">TeleTech Rwanda</a></h4>
+                                    </div>
+                                </div>
+                            </article>
+                            <article class="carousel-slide" role="listitem">
+                                <div class="portfolio-item">
+                                    <div class="portfolio-img">
+                                        <img src="images/muhizi.webp" alt="Muhizi Construction" loading="lazy">
+                                        <div class="portfolio-btn">
+                                            <a href="images/muhizi.webp" data-lightbox="portfolio"><i class="fa fa-eye"></i></a>
+                                            <a href="https://www.muhizidesigningconstruction.rw" target="_blank" rel="noopener noreferrer"><i class="fa fa-link"></i></a>
+                                        </div>
+                                    </div>
+                                    <div class="portfolio-content">
+                                        <h4><a href="https://www.muhizidesigningconstruction.rw" target="_blank" rel="noopener noreferrer" class="project-link">Muhizi Construction</a></h4>
+                                    </div>
+                                </div>
+                            </article>
+                            <article class="carousel-slide" role="listitem">
+                                <div class="portfolio-item">
+                                    <div class="portfolio-img">
+                                        <img src="images/HoG.webp" alt="House of Genius" loading="lazy">
+                                        <div class="portfolio-btn">
+                                            <a href="images/HoG.webp" data-lightbox="portfolio"><i class="fa fa-eye"></i></a>
+                                            <a href="https://houseofgenius.rw/" target="_blank" rel="noopener noreferrer"><i class="fa fa-link"></i></a>
+                                        </div>
+                                    </div>
+                                    <div class="portfolio-content">
+                                        <h4><a href="https://houseofgenius.rw/" target="_blank" rel="noopener noreferrer" class="project-link">House of Genius</a></h4>
+                                    </div>
+                                </div>
+                            </article>
+                            <article class="carousel-slide" role="listitem">
+                                <div class="portfolio-item">
+                                    <div class="portfolio-item">
+                                        <div class="portfolio-img">
+                                            <img src="images/mpano.webp" alt="Mpano Courier" loading="lazy">
+                                            <div class="portfolio-btn">
+                                                <a href="images/mpano.webp" data-lightbox="portfolio"><i class="fa fa-eye"></i></a>
+                                                <a href="https://www.mpanocourrier.rw/" target="_blank" rel="noopener noreferrer"><i class="fa fa-link"></i></a>
+                                            </div>
+                                        </div>
+                                        <div class="portfolio-content">
+                                            <h4><a href="https://www.mpanocourrier.rw/" target="_blank" rel="noopener noreferrer" class="project-link">Mpano Courier</a></h4>
+                                        </div>
+                                    </div>
+                                </div>
+                            </article>
+                            <article class="carousel-slide" role="listitem">
+                                <div class="portfolio-item">
+                                    <div class="portfolio-img">
+                                        <img src="images/e-Cunga-logo.webp" alt="e-Cunga Portal" loading="lazy">
+                                        <div class="portfolio-btn">
+                                            <a href="images/e-Cunga-logo.webp" data-lightbox="portfolio"><i class="fa fa-eye"></i></a>
+                                            <a href="https://www.ecunga.com/" target="_blank" rel="noopener noreferrer"><i class="fa fa-link"></i></a>
+                                        </div>
+                                    </div>
+                                    <div class="portfolio-content">
+                                        <h4><a href="https://www.ecunga.com/" target="_blank" rel="noopener noreferrer" class="project-link">e-Cunga Portal</a></h4>
+                                    </div>
+                                </div>
+                            </article>
+                            <article class="carousel-slide" role="listitem">
+                                <div class="portfolio-item">
+                                    <div class="portfolio-img">
+                                        <img src="images/tw-quantus-logo.webp" alt="TW Quantus" loading="lazy">
+                                        <div class="portfolio-btn">
+                                            <a href="images/tw-quantus-logo.webp" data-lightbox="portfolio"><i class="fa fa-eye"></i></a>
+                                            <a href="https://twquantus.com" target="_blank" rel="noopener noreferrer"><i class="fa fa-link"></i></a>
+                                        </div>
+                                    </div>
+                                    <div class="portfolio-content">
+                                        <h4><a href="https://twquantus.com" target="_blank" rel="noopener noreferrer" class="project-link">TW Quantus</a></h4>
+                                    </div>
+                                </div>
+                            </article>
                         </div>
                     </div>
-
-                    <!-- Carousel Indicators -->
-                    <div class="carousel-indicators" id="carousel-indicators" role="tablist"
-                        aria-label="Project navigation">
-                        <!-- Indicators will be dynamically generated -->
-                    </div>
                 </div>
+          </div>
             </div>
         </section>
         <section class="container-xxl py-6" id="contact" aria-labelledby="contact-heading">
@@ -2735,174 +2647,31 @@
             setActiveLink();
         });
 
-        // Projects Carousel Functionality
-        let currentSlide = 0;
-        const totalSlides = document.querySelectorAll('.carousel-slide').length; // Total number of projects (auto-detected)
-        const track = document.getElementById('carousel-track');
-        const indicatorsContainer = document.getElementById('carousel-indicators');
-        let slidesToShow = 1; // Default for mobile
-        const prevBtn = document.getElementById('carousel-prev');
-        const nextBtn = document.getElementById('carousel-next');
-        const carouselContainer = document.querySelector('.projects-carousel-container');
-
-        function getSlidesToShow() {
-            const width = window.innerWidth;
-            if (width >= 1200) return 5; // Extra large screens
-            if (width >= 992) return 4;  // Large screens
-            if (width >= 768) return 3;  // Medium screens
-            if (width >= 576) return 2;  // Small screens
-            return 1; // Mobile (one card per row on small screens)
-        }
-
-        function generateIndicators() {
-            indicatorsContainer.innerHTML = '';
-
-            // Always show dots for all projects (8 dots for 8 projects)
-            for (let i = 0; i < totalSlides; i++) {
-                const indicator = document.createElement('button');
-                indicator.className = 'indicator';
-                indicator.type = 'button';
-                indicator.setAttribute('aria-label', `Show project ${i + 1}`);
-                if (i === currentSlide) indicator.classList.add('active');
-                indicator.setAttribute('aria-current', i === currentSlide ? 'true' : 'false');
-                indicator.setAttribute('aria-controls', 'carousel-track');
-                indicator.onclick = () => { goToSlide(i); resetAutoSlide(); };
-                indicatorsContainer.appendChild(indicator);
-            }
-        }
-
-        function updateCarousel() {
-            slidesToShow = getSlidesToShow();
-            const slideWidth = 100 / slidesToShow; // Calculate slide width based on visible slides
-            const maxSlide = Math.max(0, totalSlides - slidesToShow);
-
-            // Ensure currentSlide doesn't exceed maximum
-            if (currentSlide > maxSlide) {
-                currentSlide = maxSlide;
-            }
-
-            track.style.transform = `translateX(-${currentSlide * slideWidth}%)`;
-
-            // Update indicators
-            const indicators = document.querySelectorAll('.indicator');
-            indicators.forEach((indicator, index) => {
-                indicator.classList.toggle('active', index === currentSlide);
-                indicator.setAttribute('aria-current', index === currentSlide ? 'true' : 'false');
-            });
-
-            updateNavigation();
-        }
-
-        function updateNavigation() {
-            if (!prevBtn || !nextBtn) return;
-            slidesToShow = getSlidesToShow();
-            const maxSlide = Math.max(0, totalSlides - slidesToShow);
-            const atStart = currentSlide === 0;
-            const atEnd = currentSlide >= maxSlide;
-
-            prevBtn.disabled = atStart;
-            nextBtn.disabled = atEnd;
-            prevBtn.setAttribute('aria-disabled', atStart ? 'true' : 'false');
-            nextBtn.setAttribute('aria-disabled', atEnd ? 'true' : 'false');
-        }
-
-        function goToSlide(slideIndex) {
-            slidesToShow = getSlidesToShow();
-            const maxSlide = Math.max(0, totalSlides - slidesToShow);
-            currentSlide = Math.min(slideIndex, maxSlide);
-            updateCarousel();
-        }
-
-        function nextProject() {
-            slidesToShow = getSlidesToShow();
-            const maxSlide = Math.max(0, totalSlides - slidesToShow);
-            if (currentSlide < maxSlide) {
-                currentSlide++;
-                updateCarousel();
-            }
-        }
-
-        function previousProject() {
-            if (currentSlide > 0) {
-                currentSlide--;
-                updateCarousel();
-            }
-        }
-
-        // Auto-slide functionality
-        let autoSlideInterval;
-        const autoSlideDelay = 3000; // 3 seconds
-
-        function startAutoSlide() {
-            autoSlideInterval = setInterval(function () {
-                const maxSlide = totalSlides - slidesToShow;
-                if (currentSlide >= maxSlide) {
-                    currentSlide = 0; // Loop back to start
-                } else {
-                    currentSlide++;
-                }
-                updateCarousel();
-            }, autoSlideDelay);
-        }
-
-        function stopAutoSlide() {
-            clearInterval(autoSlideInterval);
-        }
-
-        function resetAutoSlide() {
-            stopAutoSlide();
-            startAutoSlide();
-        }
-
-        // Initialize carousel
+        // Projects Carousel - Continuous Scroll Logic
         document.addEventListener('DOMContentLoaded', function () {
-            generateIndicators();
-            updateCarousel();
+            const track = document.getElementById('carousel-track');
+            const carouselContainer = document.querySelector('.projects-carousel-container');
 
-            if (prevBtn) {
-                prevBtn.addEventListener('click', function () {
-                    previousProject();
-                    resetAutoSlide();
+            if (carouselContainer && track) {
+                // Pause animation on hover
+                carouselContainer.addEventListener('mouseenter', () => {
+                    track.style.animationPlayState = 'paused';
                 });
-            }
-
-            if (nextBtn) {
-                nextBtn.addEventListener('click', function () {
-                    nextProject();
-                    resetAutoSlide();
+                carouselContainer.addEventListener('mouseleave', () => {
+                    track.style.animationPlayState = 'running';
                 });
-            }
 
-            if (carouselContainer) {
+                // Keyboard support for accessibility (though scroll is automatic)
                 carouselContainer.addEventListener('keydown', function (event) {
                     if (event.key === 'ArrowLeft') {
-                        event.preventDefault();
-                        previousProject();
-                        resetAutoSlide();
+                        track.scrollLeft -= 300;
                     } else if (event.key === 'ArrowRight') {
-                        event.preventDefault();
-                        nextProject();
-                        resetAutoSlide();
+                        track.scrollLeft += 300;
                     }
                 });
                 carouselContainer.setAttribute('tabindex', '0');
-
-                // Pause on hover
-                carouselContainer.addEventListener('mouseenter', stopAutoSlide);
-                carouselContainer.addEventListener('mouseleave', startAutoSlide);
             }
-
-            // Start auto-sliding
-            startAutoSlide();
         });
-
-        // Handle window resize
-        window.addEventListener('resize', function () {
-            generateIndicators();
-            updateCarousel();
-        });
-
-        // Touch/swipe support for mobile
     </script>
     <script>
         // Dynamic Stats Calculator - Updates on September 5th each year
