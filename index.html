@@ -1177,16 +1177,7 @@
             opacity: 0.7;
         }
 
-        /* Continuous Scroll Animation */
-        @keyframes scroll-horizontal {
-            0% {
-                transform: translateX(0);
-            }
-            100% {
-                transform: translateX(-50%);
-            }
-        }
-
+        /* Continuous Scroll Animation - controlled by JS RAF loop */
         .projects-carousel {
             overflow: hidden;
             border-radius: 15px;
@@ -1197,12 +1188,7 @@
         .carousel-track {
             display: flex;
             width: max-content;
-            animation: scroll-horizontal 40s linear infinite;
-            transition: none !important;
-        }
-
-        .carousel-track:hover {
-            animation-play-state: paused;
+            will-change: transform;
         }
 
         .carousel-slide {
@@ -2022,13 +2008,17 @@
         </section>
         <section class="container-xxl py-5" id="project" aria-labelledby="projects-heading">
             <div class="container" style="overflow: visible;">
-                <div class="row g-4 mb-3 align-items-center wow fadeInUp" data-wow-delay="0.1s">
-                    <div class="col-12 text-center">
+                <div class="row g-4 mb-3 align-items-center">
+                    <div class="col-12 text-center wow fadeInUp" data-wow-delay="0.1s">
                         <h2 id="projects-heading" class="h3 mb-2">My Projects</h2>
                         <p class="text-muted">Recent work and achievements</p>
                     </div>
-                      <!-- Projects Carousel -->
-                <div class="projects-carousel-container" role="region" aria-label="Projects showcase">
+                </div>
+
+                <div class="row">
+                    <div class="col-12">
+                        <!-- Projects Carousel -->
+                        <div class="projects-carousel-container" role="region" aria-label="Projects showcase">
                     <div class="projects-carousel" id="projects-carousel">
                         <div class="carousel-track" id="carousel-track" role="list">
                             <!-- Original Slides -->
@@ -2284,17 +2274,15 @@
                             </article>
                             <article class="carousel-slide" role="listitem">
                                 <div class="portfolio-item">
-                                    <div class="portfolio-item">
-                                        <div class="portfolio-img">
-                                            <img src="images/mpano.webp" alt="Mpano Courier" loading="lazy">
-                                            <div class="portfolio-btn">
-                                                <a href="images/mpano.webp" data-lightbox="portfolio"><i class="fa fa-eye"></i></a>
-                                                <a href="https://www.mpanocourrier.rw/" target="_blank" rel="noopener noreferrer"><i class="fa fa-link"></i></a>
-                                            </div>
+                                    <div class="portfolio-img">
+                                        <img src="images/mpano.webp" alt="Mpano Courier" loading="lazy">
+                                        <div class="portfolio-btn">
+                                            <a href="images/mpano.webp" data-lightbox="portfolio"><i class="fa fa-eye"></i></a>
+                                            <a href="https://www.mpanocourrier.rw/" target="_blank" rel="noopener noreferrer"><i class="fa fa-link"></i></a>
                                         </div>
-                                        <div class="portfolio-content">
-                                            <h4><a href="https://www.mpanocourrier.rw/" target="_blank" rel="noopener noreferrer" class="project-link">Mpano Courier</a></h4>
-                                        </div>
+                                    </div>
+                                    <div class="portfolio-content">
+                                        <h4><a href="https://www.mpanocourrier.rw/" target="_blank" rel="noopener noreferrer" class="project-link">Mpano Courier</a></h4>
                                     </div>
                                 </div>
                             </article>
@@ -2328,8 +2316,9 @@
                             </article>
                         </div>
                     </div>
+                        </div>
+                    </div>
                 </div>
-          </div>
             </div>
         </section>
         <section class="container-xxl py-6" id="contact" aria-labelledby="contact-heading">
@@ -2647,30 +2636,51 @@
             setActiveLink();
         });
 
-        // Projects Carousel - Continuous Scroll Logic
+        // Projects Carousel - Seamless RAF Infinite Scroll
         document.addEventListener('DOMContentLoaded', function () {
             const track = document.getElementById('carousel-track');
             const carouselContainer = document.querySelector('.projects-carousel-container');
+            if (!track || !carouselContainer) return;
 
-            if (carouselContainer && track) {
-                // Pause animation on hover
-                carouselContainer.addEventListener('mouseenter', () => {
-                    track.style.animationPlayState = 'paused';
-                });
-                carouselContainer.addEventListener('mouseleave', () => {
-                    track.style.animationPlayState = 'running';
-                });
+            let position = 0;
+            const speed = 0.6; // pixels per frame (~36px/s at 60fps)
+            let isPaused = false;
+            let rafId;
 
-                // Keyboard support for accessibility (though scroll is automatic)
-                carouselContainer.addEventListener('keydown', function (event) {
-                    if (event.key === 'ArrowLeft') {
-                        track.scrollLeft -= 300;
-                    } else if (event.key === 'ArrowRight') {
-                        track.scrollLeft += 300;
-                    }
-                });
-                carouselContainer.setAttribute('tabindex', '0');
+            function getHalfWidth() {
+                // Half the track = one full set of original slides
+                return track.scrollWidth / 2;
             }
+
+            function tick() {
+                if (!isPaused) {
+                    position += speed;
+                    // Seamless reset: when we've scrolled one full set, snap back
+                    if (position >= getHalfWidth()) {
+                        position = 0;
+                    }
+                    track.style.transform = 'translateX(-' + position + 'px)';
+                }
+                rafId = requestAnimationFrame(tick);
+            }
+
+            // Pause on hover
+            carouselContainer.addEventListener('mouseenter', function () { isPaused = true; });
+            carouselContainer.addEventListener('mouseleave', function () { isPaused = false; });
+
+            // Pause when tab/window loses focus to save resources
+            document.addEventListener('visibilitychange', function () {
+                isPaused = document.hidden;
+            });
+
+            // Keyboard accessibility
+            carouselContainer.setAttribute('tabindex', '0');
+            carouselContainer.addEventListener('keydown', function (event) {
+                if (event.key === 'ArrowLeft') { position = Math.max(0, position - 300); }
+                if (event.key === 'ArrowRight') { position = Math.min(getHalfWidth() - 1, position + 300); }
+            });
+
+            rafId = requestAnimationFrame(tick);
         });
     </script>
     <script>
