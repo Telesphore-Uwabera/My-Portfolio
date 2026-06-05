@@ -1457,10 +1457,12 @@
     </style>
 </head>
 
-<body data-bs-spy="scroll" data-bs-target=".navbar" data-bs-offset="100" class="page-loading">
+<body data-bs-spy="scroll" data-bs-target=".navbar" data-bs-offset="100">
     <a class="skip-link" href="#main-content">Skip to main content</a>
+    <!-- Spinner: class 'show' is NOT in HTML so crawlers/bots see real content.
+         The inline script below adds 'show' synchronously for real browsers. -->
     <div id="spinner"
-        class="show bg-white position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center z-index-9999">
+        class="bg-white position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center z-index-9999">
         <div class="spinner-wrapper">
             <div class="spinner-border text-primary spinner-lg" style="width: 4rem; height: 4rem; border-width: 0.4em;"
                 role="status">
@@ -1471,6 +1473,14 @@
             </div>
         </div>
     </div>
+    <script>
+        // Show spinner immediately for real browsers (runs synchronously).
+        // Screenshot bots / crawlers that don't execute inline scripts see page directly.
+        (function () {
+            var s = document.getElementById('spinner');
+            if (s) s.classList.add('show');
+        })();
+    </script>
     <nav class="navbar navbar-expand-lg bg-white navbar-light fixed-top shadow py-lg-0 px-4 px-lg-5 wow fadeIn"
         role="navigation" aria-label="Primary navigation" data-wow-delay="0.1s">
         <a href="index.html" class="navbar-brand d-block d-lg-none">

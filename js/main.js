@@ -59,8 +59,8 @@
         // Start checking images
         setTimeout(checkImages, 100);
         
-        // Fallback: Hide spinner after maximum wait time (3 seconds)
-        setTimeout(hideSpinner, 3000);
+        // Fallback: Hide spinner after maximum wait time (0.8s after window.load)
+        setTimeout(hideSpinner, 800);
     });
     
     // Fallback: If load event doesn't fire, use DOMContentLoaded
