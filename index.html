@@ -161,7 +161,7 @@
             ]
         }
     </script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
     <script>
         (function () {
             try {
@@ -206,7 +206,11 @@
         <div class="container">
             <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbarCollapse"
                 aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation">
-                <span class="navbar-toggler-icon"></span>
+                <span class="nav-toggle-bars" aria-hidden="true">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </span>
             </button>
             <a href="index.html" class="navbar-brand d-block d-lg-none">
                 <img src="images/UTLogo.webp" alt="Telesphore Uwabera logo" height="40" width="40" decoding="async"
@@ -249,17 +253,18 @@
                     <div class="col-lg-7 order-2 order-lg-1">
                         <div class="availability-badge mb-3">
                             <span class="status-dot" aria-hidden="true"></span>
-                            <span>Open to Work &mdash; Full-Stack &amp; DevOps</span>
+                            <span>Available for Hire</span>
                         </div>
-                        <p class="hero-eyebrow">SOFTWARE ENGINEER &middot; KIGALI, RWANDA</p>
+                        <div class="hero-terminal-chip">
+                            <span class="prompt-char">$</span>
+                            <span>whoami &rarr; Kigali, RW &middot; SWE &amp; DevOps</span>
+                        </div>
                         <h1 id="home-heading" class="name-heading">Telesphore<br>Uwabera</h1>
                         <div class="hero-roles">
                             <span id="typed-role" class="hero-role-item">Full-Stack Developer</span>
                         </div>
                         <p class="intro-text">
-                            I architect and ship <strong style="color:var(--accent-cyan);">scalable web platforms</strong>,
-                            cloud-native APIs, and DevOps pipelines &mdash; turning ambitious ideas into
-                            production-grade software for startups and enterprises across East Africa and beyond.
+                            Building <strong style="color:var(--accent-cyan);">scalable web apps</strong>, cloud APIs &amp; automated CI/CD pipelines.
                         </p>
                         <div class="hero-cta-row">
                             <a href="UWABERA Telesphore CV.pdf" class="btn-hero-primary" download>
@@ -318,35 +323,34 @@
         <section class="section-block" id="about" aria-labelledby="about-heading">
             <div class="container">
                 <div class="section-header reveal">
-                    <span class="section-eyebrow">Experience &amp; About</span>
-                    <h2 id="about-heading" class="section-title">Engineering with Precision</h2>
-                    <p class="section-subtitle">Software engineer in Kigali architecting fast, resilient web platforms and cloud infrastructure.</p>
+                    <span class="section-eyebrow">01 // about</span>
+                    <h2 id="about-heading" class="section-title">Engineering Snapshot</h2>
+                    <p class="section-subtitle">Fast, resilient web platforms &amp; cloud infrastructure.</p>
                 </div>
 
                 <!-- Modern Bento Grid -->
                 <div class="row g-4">
                     <div class="col-lg-6 reveal">
-                        <div class="bento-card d-flex flex-column justify-content-between">
+                        <div class="bento-card p-4 h-100 d-flex flex-column justify-content-between">
                             <div>
                                 <div class="d-flex align-items-center justify-content-between mb-3">
                                     <span class="bento-icon-badge mb-0"><i class="fas fa-terminal"></i></span>
                                     <span class="badge rounded-pill"
-                                        style="background: rgba(16,185,129,0.12); color: #34d399; border: 1px solid rgba(16,185,129,0.28); padding: 0.45rem 0.85rem;">
-                                        Full-Stack &amp; DevOps
+                                        style="background: rgba(16,185,129,0.12); color: var(--accent-emerald); border: 1px solid rgba(16,185,129,0.28); padding: 0.45rem 0.85rem;">
+                                        <i class="fas fa-code-branch me-1"></i> Full-Stack &amp; DevOps
                                     </span>
                                 </div>
                                 <div class="d-flex align-items-baseline gap-3 mb-2">
                                     <span class="bento-stat-value" id="years-experience">3+</span>
-                                    <span class="h5 mb-0" style="color: #cbd5e1;">Years Building Production Software</span>
+                                    <span class="h5 mb-0" style="color: var(--text-primary);">Years Production Experience</span>
                                 </div>
-                                <p class="mb-4">Full-stack developer experienced in frontend, backend, cloud systems,
-                                    containerized deployments, and scalable APIs.</p>
+                                <p class="mb-4">Frontend, backend, cloud systems, Docker &amp; scalable APIs.</p>
                             </div>
                             <div class="d-flex flex-wrap gap-2">
-                                <span class="about-check-pill"><i class="fas fa-check-circle"></i> Modern web architecture</span>
-                                <span class="about-check-pill"><i class="fas fa-check-circle"></i> Problem-solving mindset</span>
-                                <span class="about-check-pill"><i class="fas fa-check-circle"></i> Clean, maintainable code</span>
-                                <span class="about-check-pill"><i class="fas fa-check-circle"></i> User-focused design</span>
+                                <span class="about-check-pill"><i class="fas fa-sitemap"></i> Web Architecture</span>
+                                <span class="about-check-pill"><i class="fas fa-server"></i> Cloud &amp; APIs</span>
+                                <span class="about-check-pill"><i class="fas fa-code"></i> Clean Code</span>
+                                <span class="about-check-pill"><i class="fas fa-shield-alt"></i> Security First</span>
                             </div>
                         </div>
                     </div>
@@ -354,28 +358,27 @@
                     <div class="col-lg-6 reveal">
                         <div class="row g-4 h-100">
                             <div class="col-sm-6">
-                                <div class="bento-card">
-                                    <div class="bento-icon-badge"><i class="fas fa-smile"></i></div>
+                                <div class="bento-card p-4 h-100">
+                                    <div class="bento-icon-badge mb-3"><i class="fas fa-users"></i></div>
                                     <div class="bento-stat-value mb-1" data-toggle="counter-up" id="happy-clients">40+</div>
-                                    <h5 class="mb-1">Happy Clients</h5>
-                                    <p class="small mb-0">Delivering quality solutions focused on user experience.</p>
+                                    <h5 class="mb-1">Clients</h5>
+                                    <p class="small mb-0">Startups &amp; enterprises shipped.</p>
                                 </div>
                             </div>
                             <div class="col-sm-6">
-                                <div class="bento-card">
-                                    <div class="bento-icon-badge"><i class="fas fa-rocket"></i></div>
+                                <div class="bento-card p-4 h-100">
+                                    <div class="bento-icon-badge mb-3"><i class="fas fa-rocket"></i></div>
                                     <div class="bento-stat-value mb-1" data-toggle="counter-up" id="projects-completed">65+</div>
-                                    <h5 class="mb-1">Projects Completed</h5>
-                                    <p class="small mb-0">Every build meets high standards of speed and reliability.</p>
+                                    <h5 class="mb-1">Projects</h5>
+                                    <p class="small mb-0">Production apps &amp; platforms.</p>
                                 </div>
                             </div>
                             <div class="col-12">
-                                <div class="bento-card d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-3">
+                                <div class="bento-card p-4 d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-3">
                                     <div>
                                         <div class="bento-stat-value mb-1" data-toggle="counter-up" id="technologies-mastered">18+</div>
-                                        <h5 class="mb-1">Technologies Mastered</h5>
-                                        <p class="small mb-0">Proficient in React, Next.js, TypeScript, Node.js, Python,
-                                            Docker, and modern cloud databases.</p>
+                                        <h5 class="mb-1">Core Stack</h5>
+                                        <p class="small mb-0">React &middot; Next.js &middot; TS &middot; Node &middot; Python &middot; Docker &middot; AWS</p>
                                     </div>
                                     <span class="bento-icon-badge mb-0 flex-shrink-0"><i class="fas fa-layer-group"></i></span>
                                 </div>
@@ -387,25 +390,24 @@
                 <!-- Credentials Bento Row -->
                 <div class="row g-4 mt-1 reveal">
                     <div class="col-lg-4 col-md-6">
-                        <div class="bento-card text-center">
-                            <div class="bento-icon-badge mx-auto"><i class="fas fa-award"></i></div>
-                            <h5 class="mb-2">Certifications</h5>
-                            <p class="small mb-0">Full Stack, UI/UX, and DevOps certified.</p>
+                        <div class="bento-card p-4 h-100 text-center">
+                            <div class="bento-icon-badge mx-auto mb-3"><i class="fas fa-certificate"></i></div>
+                            <h5 class="mb-1">Certifications</h5>
+                            <p class="small mb-0">Full-Stack &middot; UI/UX &middot; DevOps</p>
                         </div>
                     </div>
                     <div class="col-lg-4 col-md-6">
-                        <div class="bento-card text-center">
-                            <div class="bento-icon-badge mx-auto"><i class="fas fa-graduation-cap"></i></div>
-                            <h5 class="mb-2">Education</h5>
-                            <p class="mb-1 small" style="color: #e2e8f0;">African Leadership University</p>
-                            <p class="mb-0 small text-muted">BSc Software Engineering (2022–2026)</p>
+                        <div class="bento-card p-4 h-100 text-center">
+                            <div class="bento-icon-badge mx-auto mb-3"><i class="fas fa-graduation-cap"></i></div>
+                            <h5 class="mb-1">BSc Software Engineering</h5>
+                            <p class="mb-0 small" style="color: var(--text-secondary);">African Leadership University (2022–2026)</p>
                         </div>
                     </div>
                     <div class="col-lg-4 col-md-12">
-                        <div class="bento-card text-center">
-                            <div class="bento-icon-badge mx-auto"><i class="fas fa-users"></i></div>
-                            <h5 class="mb-2">Community</h5>
-                            <p class="small mb-0">Open-source contributor and tech community member.</p>
+                        <div class="bento-card p-4 h-100 text-center">
+                            <div class="bento-icon-badge mx-auto mb-3"><i class="fab fa-osi"></i></div>
+                            <h5 class="mb-1">Open Source</h5>
+                            <p class="small mb-0">Active GitHub contributor</p>
                         </div>
                     </div>
                 </div>
@@ -413,12 +415,10 @@
         </section>
         <section class="section-block" id="skill" aria-labelledby="skills-heading">
             <div class="container">
-                <div class="row">
-                    <div class="col-12 text-center">
-                        <span class="section-eyebrow">Tech Stack</span>
-                        <h2 id="skills-heading" class="h3 mb-2">Technical Skills</h2>
-                        <p class="mb-3">Full-stack development skills organized by specialty.</p>
-                    </div>
+                <div class="section-header reveal">
+                    <span class="section-eyebrow">02 // stack</span>
+                    <h2 id="skills-heading" class="section-title">Tech Stack</h2>
+                    <p class="section-subtitle">Languages, frameworks &amp; cloud tooling.</p>
                 </div>
 
                 <div class="row g-4">
@@ -573,21 +573,21 @@
         <section class="section-block" id="service" aria-labelledby="services-heading">
             <div class="container">
                 <div class="section-header reveal">
-                    <span class="section-eyebrow">Capabilities</span>
+                    <span class="section-eyebrow">03 // services</span>
                     <h2 id="services-heading" class="section-title">What I Build</h2>
-                    <p class="section-subtitle">End-to-end solutions &mdash; from pixel-perfect UIs to hardened cloud infrastructure.</p>
+                    <p class="section-subtitle">End-to-end engineering &amp; cloud delivery.</p>
                 </div>
                 <div class="services-bento-grid">
                     <div class="service-item service-featured reveal">
-                        <div class="service-icon"><i class="fas fa-code"></i></div>
+                        <div class="service-icon"><i class="fas fa-laptop-code"></i></div>
                         <div class="service-content">
-                            <h4>Full-Stack Web Development</h4>
-                            <p>Production-ready web applications built with React, Next.js, TypeScript, Node.js, and Django &mdash; optimised for speed, SEO, and scale.</p>
+                            <h4>Full-Stack Engineering</h4>
+                            <p>Fast, SEO-ready web apps &amp; APIs.</p>
                             <ul class="service-features">
-                                <li><i class="fas fa-check-circle"></i> React / Next.js / TypeScript frontends</li>
-                                <li><i class="fas fa-check-circle"></i> Node.js / Django REST / FastAPI backends</li>
-                                <li><i class="fas fa-check-circle"></i> Performance &amp; Core Web Vitals tuning</li>
-                                <li><i class="fas fa-check-circle"></i> SEO-ready semantic HTML &amp; schema markup</li>
+                                <li><i class="fab fa-react"></i> React / Next.js / TypeScript</li>
+                                <li><i class="fas fa-server"></i> Node.js / Django / FastAPI</li>
+                                <li><i class="fas fa-tachometer-alt"></i> Core Web Vitals &amp; Caching</li>
+                                <li><i class="fas fa-search"></i> Technical SEO &amp; Schema</li>
                             </ul>
                         </div>
                         <div class="service-cta mt-auto pt-3">
@@ -597,24 +597,24 @@
                     <div class="service-item reveal">
                         <div class="service-icon"><i class="fas fa-infinity"></i></div>
                         <div class="service-content">
-                            <h4>DevOps &amp; CI/CD</h4>
-                            <p>Zero-downtime deployments, containerised workloads, and automated pipelines.</p>
+                            <h4>DevOps &amp; Cloud</h4>
+                            <p>Automated CI/CD &amp; zero-downtime deploys.</p>
                             <ul class="service-features">
-                                <li><i class="fas fa-check-circle"></i> Docker &amp; Kubernetes orchestration</li>
-                                <li><i class="fas fa-check-circle"></i> GitHub Actions &amp; CI/CD pipelines</li>
-                                <li><i class="fas fa-check-circle"></i> AWS / VPS cloud infrastructure</li>
+                                <li><i class="fab fa-docker"></i> Docker &amp; Kubernetes</li>
+                                <li><i class="fab fa-github"></i> GitHub Actions CI/CD</li>
+                                <li><i class="fab fa-aws"></i> AWS &amp; Linux VPS</li>
                             </ul>
                         </div>
                     </div>
                     <div class="service-item reveal">
-                        <div class="service-icon"><i class="fas fa-mobile-alt"></i></div>
+                        <div class="service-icon"><i class="fas fa-mobile-screen-button"></i></div>
                         <div class="service-content">
-                            <h4>Mobile Development</h4>
-                            <p>Cross-platform iOS &amp; Android experiences with Flutter and React Native.</p>
+                            <h4>Mobile Apps</h4>
+                            <p>Cross-platform iOS &amp; Android builds.</p>
                             <ul class="service-features">
-                                <li><i class="fas fa-check-circle"></i> Flutter &amp; Dart apps</li>
-                                <li><i class="fas fa-check-circle"></i> React Native &amp; Expo</li>
-                                <li><i class="fas fa-check-circle"></i> Offline-first &amp; push notifications</li>
+                                <li><i class="fas fa-bolt"></i> Flutter &amp; Dart</li>
+                                <li><i class="fab fa-react"></i> React Native &amp; Expo</li>
+                                <li><i class="fas fa-wifi"></i> Offline-first &amp; Push</li>
                             </ul>
                         </div>
                     </div>
@@ -622,35 +622,35 @@
                         <div class="service-icon"><i class="fas fa-database"></i></div>
                         <div class="service-content">
                             <h4>Data &amp; Databases</h4>
-                            <p>Scalable data models, caching layers, and query optimisation at any scale.</p>
+                            <p>High-throughput storage &amp; indexing.</p>
                             <ul class="service-features">
-                                <li><i class="fas fa-check-circle"></i> PostgreSQL, MySQL &amp; MongoDB</li>
-                                <li><i class="fas fa-check-circle"></i> Redis caching &amp; Prisma ORM</li>
-                                <li><i class="fas fa-check-circle"></i> Performance tuning &amp; indexing</li>
+                                <li><i class="fas fa-table"></i> PostgreSQL, MySQL, MongoDB</li>
+                                <li><i class="fas fa-memory"></i> Redis &amp; Prisma ORM</li>
+                                <li><i class="fas fa-chart-line"></i> Query Tuning</li>
                             </ul>
                         </div>
                     </div>
                     <div class="service-item reveal">
-                        <div class="service-icon"><i class="fas fa-paint-brush"></i></div>
+                        <div class="service-icon"><i class="fas fa-pen-ruler"></i></div>
                         <div class="service-content">
-                            <h4>UI/UX Design</h4>
-                            <p>High-fidelity prototypes and design systems that convert visitors into customers.</p>
+                            <h4>UI/UX Systems</h4>
+                            <p>Clean interfaces &amp; design tokens.</p>
                             <ul class="service-features">
-                                <li><i class="fas fa-check-circle"></i> Figma wireframes &amp; prototypes</li>
-                                <li><i class="fas fa-check-circle"></i> Tailwind CSS design systems</li>
-                                <li><i class="fas fa-check-circle"></i> Accessibility (WCAG 2.1 AA)</li>
+                                <li><i class="fab fa-figma"></i> Figma Prototypes</li>
+                                <li><i class="fas fa-palette"></i> Tailwind Design Systems</li>
+                                <li><i class="fas fa-universal-access"></i> WCAG Accessibility</li>
                             </ul>
                         </div>
                     </div>
                     <div class="service-item reveal">
-                        <div class="service-icon"><i class="fas fa-lightbulb"></i></div>
+                        <div class="service-icon"><i class="fas fa-shield-halved"></i></div>
                         <div class="service-content">
-                            <h4>Technical Consulting</h4>
-                            <p>Architecture audits, code reviews, and strategic tech roadmaps for your team.</p>
+                            <h4>Tech Consulting</h4>
+                            <p>Audits, security &amp; architecture.</p>
                             <ul class="service-features">
-                                <li><i class="fas fa-check-circle"></i> System architecture design</li>
-                                <li><i class="fas fa-check-circle"></i> Security &amp; vulnerability reviews</li>
-                                <li><i class="fas fa-check-circle"></i> Team mentoring &amp; best practices</li>
+                                <li><i class="fas fa-sitemap"></i> System Architecture</li>
+                                <li><i class="fas fa-lock"></i> Security &amp; Code Audits</li>
+                                <li><i class="fas fa-users-cog"></i> Engineering Roadmaps</li>
                             </ul>
                         </div>
                     </div>
@@ -661,9 +661,9 @@
             <div class="container" style="overflow: visible;">
                 <div class="row g-4 mb-3 align-items-center">
                     <div class="col-12 section-header reveal">
-                        <span class="section-eyebrow">Portfolio</span>
+                        <span class="section-eyebrow">04 // projects</span>
                         <h2 id="projects-heading" class="section-title">Featured Work</h2>
-                        <p class="section-subtitle">A selection of projects I've built &mdash; from SaaS platforms to real-time APIs.</p>
+                        <p class="section-subtitle">Production platforms, SaaS &amp; APIs.</p>
                     </div>
                 </div>
 
@@ -1095,16 +1095,15 @@
             <div class="container">
                 <div class="row g-4 mb-3 wow fadeInUp" data-wow-delay="0.1s">
                     <div class="col-lg-6 reveal">
-                        <span class="section-eyebrow">Get In Touch</span>
-                        <h2 id="contact-heading" class="section-title">Let's Work Together</h2>
-                        <p class="mb-4">Open to new projects, full-stack consulting, and DevOps opportunities. Let's
-                            connect!</p>
+                        <span class="section-eyebrow">05 // contact</span>
+                        <h2 id="contact-heading" class="section-title">Let's Connect</h2>
+                        <p class="mb-4">Available for freelance, full-time &amp; DevOps consulting.</p>
                         <a href="mailto:telesphore91073@gmail.com" class="contact-info-card">
                             <div class="bento-icon-badge mb-0 flex-shrink-0">
                                 <i class="fas fa-envelope-open"></i>
                             </div>
                             <div>
-                                <h6 class="mb-0" style="color: #f8fafc;">Email Me</h6>
+                                <h6 class="mb-0" style="color: var(--text-primary);">Email</h6>
                                 <p class="mb-0 small">telesphore91073@gmail.com</p>
                             </div>
                         </a>
@@ -1113,7 +1112,7 @@
                                 <i class="fas fa-phone-alt"></i>
                             </div>
                             <div>
-                                <h6 class="mb-0" style="color: #f8fafc;">Call Me</h6>
+                                <h6 class="mb-0" style="color: var(--text-primary);">Phone</h6>
                                 <p class="mb-0 small">+250 785 043 355</p>
                             </div>
                         </a>
@@ -1122,7 +1121,7 @@
                                 <i class="fas fa-map-marker-alt"></i>
                             </div>
                             <div>
-                                <h6 class="mb-0" style="color: #f8fafc;">Location</h6>
+                                <h6 class="mb-0" style="color: var(--text-primary);">Location</h6>
                                 <p class="mb-0 small">Kigali, Rwanda</p>
                             </div>
                         </div>

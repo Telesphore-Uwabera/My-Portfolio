@@ -188,20 +188,48 @@ a {
 }
 
 .navbar-toggler {
-    border: 1px solid var(--border-subtle);
+    border: 1.5px solid var(--border-subtle);
     border-radius: 10px;
-    padding: 0.4rem 0.65rem;
-    color: var(--text-primary);
+    padding: 0.55rem 0.65rem;
     background: var(--bg-pill);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
 }
 .navbar-toggler:focus {
     box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.25);
 }
-[data-theme="dark"] .navbar-toggler-icon {
-    filter: invert(1) brightness(1.8);
+
+/* Crisp Black (Light Mode) / White (Dark Mode) Open-Close Hamburger Icon */
+.nav-toggle-bars {
+    width: 20px;
+    height: 14px;
+    position: relative;
+    display: inline-flex;
+    flex-direction: column;
+    justify-content: space-between;
 }
-[data-theme="light"] .navbar-toggler-icon {
-    filter: none;
+.nav-toggle-bars span {
+    display: block;
+    width: 100%;
+    height: 2px;
+    border-radius: 2px;
+    background-color: #ffffff;
+    transition: transform 0.25s ease, opacity 0.2s ease, background-color 0.25s ease;
+    transform-origin: center;
+}
+[data-theme="light"] .nav-toggle-bars span {
+    background-color: #000000;
+}
+.navbar-toggler[aria-expanded="true"] .nav-toggle-bars span:nth-child(1) {
+    transform: translateY(6px) rotate(45deg);
+}
+.navbar-toggler[aria-expanded="true"] .nav-toggle-bars span:nth-child(2) {
+    opacity: 0;
+}
+.navbar-toggler[aria-expanded="true"] .nav-toggle-bars span:nth-child(3) {
+    transform: translateY(-6px) rotate(-45deg);
 }
 
 @media (min-width: 992px) {
@@ -339,16 +367,34 @@ a {
     display: inline-flex;
     align-items: center;
     gap: 0.45rem;
-    padding: 0.35rem 0.95rem;
+    padding: 0.32rem 0.85rem;
     border-radius: 9999px;
     background: rgba(56, 189, 248, 0.1);
     border: 1px solid rgba(56, 189, 248, 0.25);
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.74rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
     color: var(--accent-cyan);
-    margin-bottom: 0.9rem;
+    margin-bottom: 0.85rem;
+}
+
+.hero-terminal-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.45rem 0.9rem;
+    border-radius: 10px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    margin-bottom: 1.35rem;
+}
+.hero-terminal-chip .prompt-char {
+    color: var(--accent-emerald);
+    font-weight: 700;
 }
 
 .section-title {
