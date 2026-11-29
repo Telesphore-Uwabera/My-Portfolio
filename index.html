@@ -1655,6 +1655,7 @@
             }
         }
     </style>
+    <link href="css/modern.css" rel="stylesheet">
 </head>
 
 <body data-bs-spy="scroll" data-bs-target=".navbar" data-bs-offset="100">
@@ -1813,95 +1814,98 @@
 
         <section class="container-xxl py-6" id="about" aria-labelledby="about-heading">
             <div class="container">
-                <div class="row">
-                    <div class="col-12 text-center mb-3">
+                <div class="row reveal">
+                    <div class="col-12 text-center mb-5">
                         <span class="section-eyebrow">Experience &amp; About</span>
-                        <h2 id="about-heading" class="h3 mb-2">About Me</h2>
-                        <p class="mb-0 text-muted text-center">Software engineer in Kigali building reliable digital
-                            products.</p>
+                        <h2 id="about-heading" class="section-title">Engineering with Precision</h2>
+                        <p class="mb-0 text-muted mx-auto" style="max-width: 580px;">Software engineer in Kigali
+                            architecting fast, resilient web platforms and cloud infrastructure.</p>
                     </div>
                 </div>
+
+                <!-- Modern Bento Grid -->
                 <div class="row g-4">
-                    <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.1s">
-                        <div class="years">
-                            <h1 id="years-experience">3+</h1>
-                            <h5>Years</h5>
-                            <h3>Software Engineer</h3>
-                        </div>
-                        <p class="mb-4 text-center">Full-stack developer experienced in frontend, backend, cloud
-                            systems, and APIs.</p>
-                        <div class="about-features text-center">
-                            <p class="mb-3"><i class="far fa-check-circle"></i> Modern web technologies</p>
-                            <p class="mb-3"><i class="far fa-check-circle"></i> Problem-solving mindset</p>
-                            <p class="mb-3"><i class="far fa-check-circle"></i> Clean, maintainable code</p>
-                            <p class="mb-3"><i class="far fa-check-circle"></i> User-focused design</p>
-                        </div>
-                    </div>
-                    <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.5s">
-                        <div class="stats-container text-center">
-                            <div class="d-flex align-items-center justify-content-center mb-4">
-                                <h5 class="border-end pe-3 me-3 mb-0">Happy Clients</h5>
-                                <h2 class="text-primary fw-bold mb-0" data-toggle="counter-up" id="happy-clients">40+
-                                </h2>
+                    <div class="col-lg-6 reveal">
+                        <div class="bento-card d-flex flex-column justify-content-between">
+                            <div>
+                                <div class="d-flex align-items-center justify-content-between mb-3">
+                                    <span class="bento-icon-badge mb-0"><i class="fas fa-terminal"></i></span>
+                                    <span class="badge rounded-pill"
+                                        style="background: rgba(16,185,129,0.12); color: #34d399; border: 1px solid rgba(16,185,129,0.28); padding: 0.45rem 0.85rem;">
+                                        Full-Stack &amp; DevOps
+                                    </span>
+                                </div>
+                                <div class="d-flex align-items-baseline gap-3 mb-2">
+                                    <span class="bento-stat-value" id="years-experience">3+</span>
+                                    <span class="h5 mb-0" style="color: #cbd5e1;">Years Building Production Software</span>
+                                </div>
+                                <p class="mb-4">Full-stack developer experienced in frontend, backend, cloud systems,
+                                    containerized deployments, and scalable APIs.</p>
                             </div>
-                            <p class="mb-4">Delivering quality solutions with focus on user experience.</p>
-
-                            <div class="d-flex align-items-center justify-content-center mb-4">
-                                <h5 class="border-end pe-3 me-3 mb-0">Projects Completed</h5>
-                                <h2 class="text-primary fw-bold mb-0" data-toggle="counter-up" id="projects-completed">
-                                    65+</h2>
-                            </div>
-                            <p class="mb-4 text-center">Every project meets high standards of quality and performance.
-                            </p>
-
-                            <div class="d-flex align-items-center justify-content-center mb-4">
-                                <h5 class="border-end pe-3 me-3 mb-0">Technologies Mastered</h5>
-                                <h2 class="text-primary fw-bold mb-0" data-toggle="counter-up"
-                                    id="technologies-mastered">18+</h2>
-                            </div>
-                            <p class="mb-0 text-center">Proficient in React, Next.js, TypeScript, Node.js, Python,
-                                Docker, and modern cloud databases.</p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Additional Achievements Section -->
-                <div class="row g-4 mt-3">
-                    <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.1s">
-                        <div class="service-item d-flex flex-column bg-white rounded h-100 p-3 p-lg-4">
-                            <div class="text-center mb-2">
-                                <i class="fas fa-award fa-2x text-primary"></i>
-                            </div>
-                            <div class="text-center">
-                                <h5 class="mb-2">Certifications</h5>
-                                <span>Full Stack, UI/UX, and DevOps certified.</span>
+                            <div class="d-flex flex-wrap gap-2">
+                                <span class="about-check-pill"><i class="fas fa-check-circle"></i> Modern web architecture</span>
+                                <span class="about-check-pill"><i class="fas fa-check-circle"></i> Problem-solving mindset</span>
+                                <span class="about-check-pill"><i class="fas fa-check-circle"></i> Clean, maintainable code</span>
+                                <span class="about-check-pill"><i class="fas fa-check-circle"></i> User-focused design</span>
                             </div>
                         </div>
                     </div>
-                    <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.3s">
-                        <div class="service-item d-flex flex-column bg-white rounded h-100 p-3 p-lg-4">
-                            <div class="text-center mb-2">
-                                <i class="fas fa-graduation-cap fa-2x text-primary"></i>
+
+                    <div class="col-lg-6 reveal">
+                        <div class="row g-4 h-100">
+                            <div class="col-sm-6">
+                                <div class="bento-card">
+                                    <div class="bento-icon-badge"><i class="fas fa-smile"></i></div>
+                                    <div class="bento-stat-value mb-1" data-toggle="counter-up" id="happy-clients">40+</div>
+                                    <h5 class="mb-1">Happy Clients</h5>
+                                    <p class="small mb-0">Delivering quality solutions focused on user experience.</p>
+                                </div>
                             </div>
-                            <div class="text-center">
-                                <h5 class="mb-2">Education</h5>
-                                <div class="education-details text-center">
-                                    <p class="mb-1 small text-center">African Leadership University</p>
-                                    <p class="mb-0 small text-muted text-center">BSc Software Engineering (2022-2026)
-                                    </p>
+                            <div class="col-sm-6">
+                                <div class="bento-card">
+                                    <div class="bento-icon-badge"><i class="fas fa-rocket"></i></div>
+                                    <div class="bento-stat-value mb-1" data-toggle="counter-up" id="projects-completed">65+</div>
+                                    <h5 class="mb-1">Projects Completed</h5>
+                                    <p class="small mb-0">Every build meets high standards of speed and reliability.</p>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="bento-card d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-3">
+                                    <div>
+                                        <div class="bento-stat-value mb-1" data-toggle="counter-up" id="technologies-mastered">18+</div>
+                                        <h5 class="mb-1">Technologies Mastered</h5>
+                                        <p class="small mb-0">Proficient in React, Next.js, TypeScript, Node.js, Python,
+                                            Docker, and modern cloud databases.</p>
+                                    </div>
+                                    <span class="bento-icon-badge mb-0 flex-shrink-0"><i class="fas fa-layer-group"></i></span>
                                 </div>
                             </div>
                         </div>
                     </div>
-                    <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.5s">
-                        <div class="service-item d-flex flex-column bg-white rounded h-100 p-3 p-lg-4">
-                            <div class="text-center mb-2">
-                                <i class="fas fa-users fa-2x text-primary"></i>
-                            </div>
-                            <div class="text-center">
-                                <h5 class="mb-2">Community</h5>
-                                <span>Open-source contributor and tech community member.</span>
-                            </div>
+                </div>
+
+                <!-- Credentials Bento Row -->
+                <div class="row g-4 mt-1 reveal">
+                    <div class="col-lg-4 col-md-6">
+                        <div class="bento-card text-center">
+                            <div class="bento-icon-badge mx-auto"><i class="fas fa-award"></i></div>
+                            <h5 class="mb-2">Certifications</h5>
+                            <p class="small mb-0">Full Stack, UI/UX, and DevOps certified.</p>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-6">
+                        <div class="bento-card text-center">
+                            <div class="bento-icon-badge mx-auto"><i class="fas fa-graduation-cap"></i></div>
+                            <h5 class="mb-2">Education</h5>
+                            <p class="mb-1 small" style="color: #e2e8f0;">African Leadership University</p>
+                            <p class="mb-0 small text-muted">BSc Software Engineering (2022–2026)</p>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-12">
+                        <div class="bento-card text-center">
+                            <div class="bento-icon-badge mx-auto"><i class="fas fa-users"></i></div>
+                            <h5 class="mb-2">Community</h5>
+                            <p class="small mb-0">Open-source contributor and tech community member.</p>
                         </div>
                     </div>
                 </div>
@@ -2202,7 +2206,7 @@
                             </ul>
                         </div>
                         <div class="col-lg-5 wow fadeInUp" data-wow-delay="0.3s">
-                            <div class="bg-white rounded-3 shadow-sm p-4 h-100">
+                            <div class="bento-card p-4 h-100">
                                 <h5 class="mb-2">What Clients Gain</h5>
                                 <p class="mb-3 small">SEO roadmaps, secure deployment, and team training.</p>
                                 <div class="d-flex align-items-center mb-3">
@@ -2672,35 +2676,35 @@
         <section class="container-xxl py-6" id="contact" aria-labelledby="contact-heading">
             <div class="container">
                 <div class="row g-4 mb-3 wow fadeInUp" data-wow-delay="0.1s">
-                    <div class="col-lg-6">
+                    <div class="col-lg-6 reveal">
                         <span class="section-eyebrow">Get In Touch</span>
-                        <h2 id="contact-heading" class="h3 mb-2">Let's Work Together</h2>
-                        <p class="text-primary fs-5 mb-2">Get In Touch</p>
-                        <p class="mb-3">Open to new projects and opportunities. Let's connect!</p>
-                        <div class="d-flex align-items-center mb-3">
-                            <div class="flex-shrink-0 bg-primary rounded-circle p-2">
-                                <i class="fas fa-envelope-open text-white"></i>
+                        <h2 id="contact-heading" class="section-title">Let's Work Together</h2>
+                        <p class="mb-4">Open to new projects, full-stack consulting, and DevOps opportunities. Let's
+                            connect!</p>
+                        <a href="mailto:telesphore91073@gmail.com" class="contact-info-card">
+                            <div class="bento-icon-badge mb-0 flex-shrink-0">
+                                <i class="fas fa-envelope-open"></i>
                             </div>
-                            <div class="ms-3">
-                                <h6 class="text-primary mb-0">Email Me</h6>
+                            <div>
+                                <h6 class="mb-0" style="color: #f8fafc;">Email Me</h6>
                                 <p class="mb-0 small">telesphore91073@gmail.com</p>
                             </div>
-                        </div>
-                        <div class="d-flex align-items-center mb-3">
-                            <div class="flex-shrink-0 bg-primary rounded-circle p-2">
-                                <i class="fas fa-phone-alt text-white"></i>
+                        </a>
+                        <a href="tel:+250785043355" class="contact-info-card">
+                            <div class="bento-icon-badge mb-0 flex-shrink-0">
+                                <i class="fas fa-phone-alt"></i>
                             </div>
-                            <div class="ms-3">
-                                <h6 class="text-primary mb-0">Call Me</h6>
+                            <div>
+                                <h6 class="mb-0" style="color: #f8fafc;">Call Me</h6>
                                 <p class="mb-0 small">+250 785 043 355</p>
                             </div>
-                        </div>
-                        <div class="d-flex align-items-center">
-                            <div class="flex-shrink-0 bg-primary rounded-circle p-2">
-                                <i class="fas fa-map-marker-alt text-white"></i>
+                        </a>
+                        <div class="contact-info-card">
+                            <div class="bento-icon-badge mb-0 flex-shrink-0">
+                                <i class="fas fa-map-marker-alt"></i>
                             </div>
-                            <div class="ms-3">
-                                <h6 class="text-primary mb-0">Location</h6>
+                            <div>
+                                <h6 class="mb-0" style="color: #f8fafc;">Location</h6>
                                 <p class="mb-0 small">Kigali, Rwanda</p>
                             </div>
                         </div>
@@ -3265,6 +3269,28 @@
                     window.addEventListener('scroll', updateScrollProgress, { passive: true });
                     updateScrollProgress();
                 }
+
+                // Mouse-tracking spotlight effect for Bento, Skill & Service cards
+                document.querySelectorAll('.bento-card, .skill-card, .service-item, .spotlight-card').forEach(card => {
+                    card.addEventListener('mousemove', e => {
+                        const rect = card.getBoundingClientRect();
+                        card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+                        card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+                    });
+                });
+
+                // Smooth blur-fade reveal observer for sections & cards
+                const revealEls = document.querySelectorAll('.reveal, .skill-card, .service-item');
+                revealEls.forEach(el => el.classList.add('reveal'));
+                const revealObserver = new IntersectionObserver((entries, obs) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('visible');
+                            obs.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+                revealEls.forEach(el => revealObserver.observe(el));
             });
         })();
     </script>
