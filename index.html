@@ -1664,7 +1664,7 @@
     <!-- Spinner: class 'show' is NOT in HTML so crawlers/bots see real content.
          The inline script below adds 'show' synchronously for real browsers. -->
     <div id="spinner"
-        class="bg-white position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center z-index-9999">
+        class="position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center z-index-9999" style="background:#060913;">
         <div class="spinner-wrapper">
             <div class="spinner-border text-primary spinner-lg" style="width: 4rem; height: 4rem; border-width: 0.4em;"
                 role="status">
@@ -1683,7 +1683,7 @@
             if (s) s.classList.add('show');
         })();
     </script>
-    <nav class="navbar navbar-expand-lg bg-white navbar-light fixed-top shadow-sm py-lg-0 wow fadeIn"
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top py-lg-0 wow fadeIn"
         role="navigation" aria-label="Primary navigation" data-wow-delay="0.1s">
         <div class="container">
             <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbarCollapse"
@@ -1718,96 +1718,78 @@
         </div>
     </nav>
     <main id="main-content" role="main">
-        <section class="container-fluid bg-light" id="home" aria-labelledby="home-heading">
-            <div class="container">
-                <div class="row g-4 align-items-center">
-                    <div class="col-lg-6 text-center">
-                        <div class="availability-badge wow fadeInUp" data-wow-delay="0.05s">
-                            <span class="status-dot" aria-hidden="true"></span>
-                            <span>Available for Full-Stack &amp; DevOps Projects</span>
-                        </div>
-                        <br>
-                        <h2 id="home-heading" class="hello-text wow fadeInUp" data-wow-delay="0.1s">HELLO, I'M</h2>
-                        <h1 class="name-heading wow fadeInUp" data-wow-delay="0.3s">Telesphore Uwabera</h1>
-                        <h2 class="typed-text-static wow fadeInUp" data-wow-delay="0.5s">
-                            <span class="role-item">Software Engineer</span>
-                            <span class="role-separator">&nbsp;•&nbsp;</span>
-                            <span class="role-item">Full-stack Developer</span>
-                            <span class="role-separator">&nbsp;•&nbsp;</span>
-                            <span class="role-item">DevOps Engineer</span>
-                        </h2>
+                <!-- ===================== HERO ===================== -->
+        <section id="home" aria-labelledby="home-heading">
+            <div class="hero-orb hero-orb-1" aria-hidden="true"></div>
+            <div class="hero-orb hero-orb-2" aria-hidden="true"></div>
+            <div class="hero-orb hero-orb-3" aria-hidden="true"></div>
 
-                        <p class="intro-text wow fadeInUp" data-wow-delay="0.7s" style="margin-top: 1.5rem;">
-                            Building scalable web platforms and cloud solutions for startups and enterprises across East
-                            Africa and beyond.
+            <div class="container position-relative" style="z-index:2;">
+                <div class="row g-5 align-items-center hero-min-h py-5">
+                    <!-- Left: Text -->
+                    <div class="col-lg-6 order-2 order-lg-1">
+                        <div class="availability-badge mb-4">
+                            <span class="status-dot" aria-hidden="true"></span>
+                            <span>Open to Work &mdash; Full-Stack &amp; DevOps</span>
+                        </div>
+                        <p class="hero-eyebrow mb-2">SOFTWARE ENGINEER &middot; KIGALI, RWANDA</p>
+                        <h1 id="home-heading" class="name-heading mb-3">Telesphore<br>Uwabera</h1>
+                        <div class="hero-roles mb-4">
+                            <span id="typed-role" class="hero-role-item">Full-Stack Developer</span>
+                        </div>
+                        <p class="intro-text mb-5">
+                            I architect and ship <strong style="color:#38bdf8;">scalable web platforms</strong>,
+                            cloud-native APIs, and DevOps pipelines &mdash; turning ambitious ideas into
+                            production-grade software for startups and enterprises across East Africa and beyond.
                         </p>
-                        <div class="hero-tech-pills wow fadeInUp" data-wow-delay="0.8s" aria-label="Core technologies">
-                            <span class="hero-tech-pill">React &amp; Next.js</span>
-                            <span class="hero-tech-pill">TypeScript</span>
-                            <span class="hero-tech-pill">Node.js</span>
-                            <span class="hero-tech-pill">Python</span>
-                            <span class="hero-tech-pill">Docker &amp; K8s</span>
-                            <span class="hero-tech-pill">AWS</span>
+                        <div class="hero-cta-row mb-5">
+                            <a href="UWABERA Telesphore CV.pdf" class="btn-hero-primary" download>
+                                <i class="fas fa-download"></i> Download CV
+                            </a>
+                            <a href="#contact" class="btn-hero-secondary">
+                                <i class="fas fa-paper-plane"></i> Let's Talk
+                            </a>
+                            <a href="https://github.com/Telesphore-Uwabera" target="_blank" rel="noopener noreferrer" class="btn-hero-ghost" title="GitHub">
+                                <i class="fab fa-github"></i>
+                            </a>
+                            <a href="https://www.linkedin.com/in/telesphoreuwabera/" target="_blank" rel="noopener noreferrer" class="btn-hero-ghost" title="LinkedIn">
+                                <i class="fab fa-linkedin-in"></i>
+                            </a>
+                            <a href="https://x.com/Tecyyyyyy" target="_blank" rel="noopener noreferrer" class="btn-hero-ghost" title="X / Twitter">
+                                <i class="fab fa-x-twitter"></i>
+                            </a>
+                        </div>
+                        <div class="hero-tech-pills" aria-label="Core technologies">
+                            <span class="hero-tech-pill"><i class="fab fa-react"></i> React / Next.js</span>
+                            <span class="hero-tech-pill"><i class="fab fa-node-js"></i> Node.js</span>
+                            <span class="hero-tech-pill"><i class="fab fa-python"></i> Python</span>
+                            <span class="hero-tech-pill"><i class="fab fa-docker"></i> Docker / K8s</span>
+                            <span class="hero-tech-pill"><i class="fab fa-aws"></i> AWS</span>
                         </div>
                     </div>
-                    <div class="col-lg-6">
-                        <div class="profile-image-container text-center">
+                    <!-- Right: Photo + floating cards -->
+                    <div class="col-lg-6 order-1 order-lg-2 text-center">
+                        <div class="hero-photo-wrap">
                             <img src="images/Telesphore.webp"
-                                alt="Telesphore Uwabera - Full Stack Developer & DevOps Engineer"
-                                title="Telesphore Uwabera" class="profile-img mb-4 wow fadeInUp" data-wow-delay="0.9s"
-                                loading="eager" decoding="async" fetchpriority="high">
-                            <div class="skill-cards wow fadeInUp" data-wow-delay="1.1s">
-                                <div class="skill-highlight p-3 mb-3 rounded bg-white shadow-sm">
-                                    <h5 class="mb-1">Software Development</h5>
-                                    <p class="mb-0 small">Full-stack development with modern technologies</p>
-                                </div>
-                                <div class="skill-highlight p-3 rounded bg-white shadow-sm">
-                                    <h5 class="mb-1">DevOps</h5>
-                                    <p class="mb-0 small">CI/CD pipelines, containerization, and cloud infrastructure
-                                    </p>
-                                </div>
+                                alt="Telesphore Uwabera — Full-Stack Developer &amp; DevOps Engineer"
+                                class="hero-photo" loading="eager" decoding="async" fetchpriority="high">
+                            <div class="hero-float-card hero-float-card--tl">
+                                <i class="fas fa-rocket" style="color:#38bdf8;"></i>
+                                <span><strong style="color:#f8fafc;">65+</strong> Projects</span>
+                            </div>
+                            <div class="hero-float-card hero-float-card--br">
+                                <i class="fas fa-smile" style="color:#10b981;"></i>
+                                <span><strong style="color:#f8fafc;">40+</strong> Clients</span>
+                            </div>
+                            <div class="hero-float-card hero-float-card--tr">
+                                <i class="fas fa-award" style="color:#a78bfa;"></i>
+                                <span><strong style="color:#f8fafc;">4+</strong> Yrs Exp</span>
                             </div>
                         </div>
                     </div>
                 </div>
-
-                <!-- Full-width centered buttons and social icons below intro text -->
-                <div class="row">
-                    <div class="col-12 text-center">
-                        <div class="action-buttons mb-4 wow fadeInUp" data-wow-delay="0.9s">
-                            <a href="UWABERA Telesphore CV.pdf" class="btn btn-primary py-3 px-5" download
-                                title="Download Telesphore Uwabera's CV">
-                                <i class="fas fa-download me-2"></i>Download CV
-                            </a>
-                            <a href="#contact" class="btn btn-outline-primary py-3 px-5"
-                                title="Get in touch with Telesphore Uwabera">
-                                <i class="fas fa-envelope me-2"></i>Contact Me
-                            </a>
-                        </div>
-
-                        <div class="social-icons wow fadeInUp" data-wow-delay="1.1s">
-                            <a href="https://github.com/Telesphore-Uwabera" target="_blank" rel="noopener noreferrer"
-                                class="social-icon">
-                                <i class="fab fa-github"></i>
-                            </a>
-                            <a href="https://www.linkedin.com/in/telesphoreuwabera/" target="_blank"
-                                rel="noopener noreferrer" class="social-icon">
-                                <i class="fab fa-linkedin-in"></i>
-                            </a>
-                            <a href="https://x.com/Tecyyyyyy" target="_blank" rel="noopener noreferrer"
-                                class="social-icon">
-                                <i class="fab fa-x-twitter"></i>
-                            </a>
-                            <a href="https://www.instagram.com/uwaberatelesphore/" target="_blank"
-                                rel="noopener noreferrer" class="social-icon">
-                                <i class="fab fa-instagram"></i>
-                            </a>
-                            <a href="https://www.facebook.com/TelesphoreUWABERA/" target="_blank"
-                                rel="noopener noreferrer" class="social-icon">
-                                <i class="fab fa-facebook-f"></i>
-                            </a>
-                        </div>
-                    </div>
+                <div class="hero-scroll-hint" aria-hidden="true">
+                    <span>Scroll</span><div class="scroll-line"></div>
                 </div>
             </div>
         </section>
@@ -2069,183 +2051,101 @@
             </div>
         </section>
 
-        <section class="container-fluid bg-light my-5 py-6" id="service" aria-labelledby="services-heading">
+                <!-- =================== SERVICES =================== -->
+        <section id="service" aria-labelledby="services-heading">
             <div class="container">
-                <div class="row g-4 mb-3 wow fadeInUp" data-wow-delay="0.1s">
-                    <div class="col-12 text-center">
-                        <span class="section-eyebrow">Capabilities</span>
-                        <h2 id="services-heading" class="h3 mb-2">My Services</h2>
-                        <p class="text-muted mb-0">Solutions tailored to your needs</p>
-                    </div>
+                <div class="text-center mb-5 reveal">
+                    <span class="section-eyebrow">Capabilities</span>
+                    <h2 id="services-heading" class="section-title mt-2">What I Build</h2>
+                    <p class="text-secondary mx-auto" style="max-width:520px;">End-to-end solutions &mdash; from pixel-perfect UIs to hardened cloud infrastructure.</p>
                 </div>
-                <div class="row g-4 justify-content-center">
-                    <!-- Web Development -->
-                    <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.1s">
-                        <div class="service-item">
-                            <div class="service-icon">
-                                <i class="fas fa-code fa-2x"></i>
-                            </div>
-                            <div class="service-content">
-                                <h4>Web Development</h4>
-                                <p>Modern, scalable web applications.</p>
-                                <ul class="service-features">
-                                    <li><i class="fas fa-check"></i> Responsive Design</li>
-                                    <li><i class="fas fa-check"></i> Performance Optimization</li>
-                                    <li><i class="fas fa-check"></i> Cross-browser Compatibility</li>
-                                </ul>
-                            </div>
+                <div class="services-bento-grid">
+                    <div class="service-item service-featured reveal">
+                        <div class="service-icon"><i class="fas fa-code"></i></div>
+                        <div class="service-content">
+                            <h4>Full-Stack Web Development</h4>
+                            <p>Production-ready web applications built with React, Next.js, TypeScript, Node.js, and Django &mdash; optimised for speed, SEO, and scale.</p>
+                            <ul class="service-features">
+                                <li><i class="fas fa-check-circle"></i> React / Next.js / TypeScript frontends</li>
+                                <li><i class="fas fa-check-circle"></i> Node.js / Django REST / FastAPI backends</li>
+                                <li><i class="fas fa-check-circle"></i> Performance &amp; Core Web Vitals tuning</li>
+                                <li><i class="fas fa-check-circle"></i> SEO-ready semantic HTML &amp; schema markup</li>
+                            </ul>
+                        </div>
+                        <div class="service-cta mt-auto pt-3">
+                            <a href="#contact" class="btn-service-cta">Start a project <i class="fas fa-arrow-right"></i></a>
                         </div>
                     </div>
-
-                    <!-- DevOps -->
-                    <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.3s">
-                        <div class="service-item">
-                            <div class="service-icon">
-                                <i class="fas fa-cogs fa-2x"></i>
-                            </div>
-                            <div class="service-content">
-                                <h4>DevOps</h4>
-                                <p>Faster, reliable deployments.</p>
-                                <ul class="service-features">
-                                    <li><i class="fas fa-check"></i> CI/CD Pipelines</li>
-                                    <li><i class="fas fa-check"></i> Docker & Kubernetes</li>
-                                    <li><i class="fas fa-check"></i> Cloud Infrastructure</li>
-                                </ul>
-                            </div>
+                    <div class="service-item reveal">
+                        <div class="service-icon"><i class="fas fa-infinity"></i></div>
+                        <div class="service-content">
+                            <h4>DevOps &amp; CI/CD</h4>
+                            <p>Zero-downtime deployments, containerised workloads, and automated pipelines.</p>
+                            <ul class="service-features">
+                                <li><i class="fas fa-check-circle"></i> Docker &amp; Kubernetes orchestration</li>
+                                <li><i class="fas fa-check-circle"></i> GitHub Actions &amp; CI/CD pipelines</li>
+                                <li><i class="fas fa-check-circle"></i> AWS / VPS cloud infrastructure</li>
+                            </ul>
                         </div>
                     </div>
-
-                    <!-- Mobile Development -->
-                    <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.3s">
-                        <div class="service-item">
-                            <div class="service-icon">
-                                <i class="fas fa-mobile-alt fa-2x"></i>
-                            </div>
-                            <div class="service-content">
-                                <h4>Mobile Development</h4>
-                                <p>iOS and Android apps.</p>
-                                <ul class="service-features">
-                                    <li><i class="fas fa-check"></i> Flutter Development</li>
-                                    <li><i class="fas fa-check"></i> React Native</li>
-                                    <li><i class="fas fa-check"></i> UI/UX Design</li>
-                                </ul>
-                            </div>
+                    <div class="service-item reveal">
+                        <div class="service-icon"><i class="fas fa-mobile-alt"></i></div>
+                        <div class="service-content">
+                            <h4>Mobile Development</h4>
+                            <p>Cross-platform iOS &amp; Android experiences with Flutter and React Native.</p>
+                            <ul class="service-features">
+                                <li><i class="fas fa-check-circle"></i> Flutter &amp; Dart apps</li>
+                                <li><i class="fas fa-check-circle"></i> React Native &amp; Expo</li>
+                                <li><i class="fas fa-check-circle"></i> Offline-first &amp; push notifications</li>
+                            </ul>
                         </div>
                     </div>
-
-                    <!-- UI/UX Design -->
-                    <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.5s">
-                        <div class="service-item">
-                            <div class="service-icon">
-                                <i class="fas fa-paint-brush fa-2x"></i>
-                            </div>
-                            <div class="service-content">
-                                <h4>UI/UX Design</h4>
-                                <p>Intuitive interfaces that convert.</p>
-                                <ul class="service-features">
-                                    <li><i class="fas fa-check"></i> Wireframing</li>
-                                    <li><i class="fas fa-check"></i> Prototyping</li>
-                                    <li><i class="fas fa-check"></i> User Testing</li>
-                                </ul>
-                            </div>
+                    <div class="service-item reveal">
+                        <div class="service-icon"><i class="fas fa-database"></i></div>
+                        <div class="service-content">
+                            <h4>Data &amp; Databases</h4>
+                            <p>Scalable data models, caching layers, and query optimisation at any scale.</p>
+                            <ul class="service-features">
+                                <li><i class="fas fa-check-circle"></i> PostgreSQL, MySQL &amp; MongoDB</li>
+                                <li><i class="fas fa-check-circle"></i> Redis caching &amp; Prisma ORM</li>
+                                <li><i class="fas fa-check-circle"></i> Performance tuning &amp; indexing</li>
+                            </ul>
                         </div>
                     </div>
-
-                    <!-- Database Management -->
-                    <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.1s">
-                        <div class="service-item">
-                            <div class="service-icon">
-                                <i class="fas fa-database fa-2x"></i>
-                            </div>
-                            <div class="service-content">
-                                <h4>Database Management</h4>
-                                <p>Optimized database solutions.</p>
-                                <ul class="service-features">
-                                    <li><i class="fas fa-check"></i> SQL & NoSQL</li>
-                                    <li><i class="fas fa-check"></i> Data Modeling</li>
-                                    <li><i class="fas fa-check"></i> Performance Tuning</li>
-                                </ul>
-                            </div>
+                    <div class="service-item reveal">
+                        <div class="service-icon"><i class="fas fa-paint-brush"></i></div>
+                        <div class="service-content">
+                            <h4>UI/UX Design</h4>
+                            <p>High-fidelity prototypes and design systems that convert visitors into customers.</p>
+                            <ul class="service-features">
+                                <li><i class="fas fa-check-circle"></i> Figma wireframes &amp; prototypes</li>
+                                <li><i class="fas fa-check-circle"></i> Tailwind CSS design systems</li>
+                                <li><i class="fas fa-check-circle"></i> Accessibility (WCAG 2.1 AA)</li>
+                            </ul>
                         </div>
                     </div>
-
-                    <!-- Consulting -->
-                    <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.5s">
-                        <div class="service-item">
-                            <div class="service-icon">
-                                <i class="fas fa-lightbulb fa-2x"></i>
-                            </div>
-                            <div class="service-content">
-                                <h4>Technical Consulting</h4>
-                                <p>Expert technical guidance.</p>
-                                <ul class="service-features">
-                                    <li><i class="fas fa-check"></i> Architecture Design</li>
-                                    <li><i class="fas fa-check"></i> Code Review</li>
-                                    <li><i class="fas fa-check"></i> Best Practices</li>
-                                </ul>
-                            </div>
+                    <div class="service-item reveal">
+                        <div class="service-icon"><i class="fas fa-lightbulb"></i></div>
+                        <div class="service-content">
+                            <h4>Technical Consulting</h4>
+                            <p>Architecture audits, code reviews, and strategic tech roadmaps for your team.</p>
+                            <ul class="service-features">
+                                <li><i class="fas fa-check-circle"></i> System architecture design</li>
+                                <li><i class="fas fa-check-circle"></i> Security &amp; vulnerability reviews</li>
+                                <li><i class="fas fa-check-circle"></i> Team mentoring &amp; best practices</li>
+                            </ul>
                         </div>
                     </div>
                 </div>
             </div>
-
-            <section class="container-xxl py-5" id="digital-strategy" aria-labelledby="digital-strategy-heading">
-                <div class="container">
-                    <div class="row g-4 align-items-center">
-                        <div class="col-lg-7 wow fadeInUp" data-wow-delay="0.1s">
-                            <h2 id="digital-strategy-heading" class="h4 mb-2">SEO-Driven Digital Strategy</h2>
-                            <p class="mb-3 text-muted">Technical excellence with user-focused design for better
-                                rankings.</p>
-                            <ul class="seo-highlight-list list-unstyled">
-                                <li><i class="fas fa-search text-primary"></i><span>Technical SEO: Core Web Vitals,
-                                        schema markup, sitemap optimization</span></li>
-                                <li><i class="fas fa-bolt text-primary"></i><span>Performance engineering: responsive
-                                        design, lazy loading, semantic HTML</span></li>
-                                <li><i class="fas fa-chart-line text-primary"></i><span>Keyword-targeted content for
-                                        software, DevOps, and UI/UX services</span></li>
-                            </ul>
-                        </div>
-                        <div class="col-lg-5 wow fadeInUp" data-wow-delay="0.3s">
-                            <div class="bento-card p-4 h-100">
-                                <h5 class="mb-2">What Clients Gain</h5>
-                                <p class="mb-3 small">SEO roadmaps, secure deployment, and team training.</p>
-                                <div class="d-flex align-items-center mb-3">
-                                    <i class="fas fa-globe-africa fa-2x text-primary me-3"></i>
-                                    <div>
-                                        <h5 class="mb-1">Global Reach from Kigali</h5>
-                                        <p class="mb-0 small text-muted">Reach audiences across Africa, Europe, and
-                                            North America.</p>
-                                    </div>
-                                </div>
-                                <div class="d-flex align-items-center mb-3">
-                                    <i class="fas fa-lock fa-2x text-primary me-3"></i>
-                                    <div>
-                                        <h5 class="mb-1">Security-First Mindset</h5>
-                                        <p class="mb-0 small text-muted">Secure coding, vulnerability assessments, and
-                                            monitoring.</p>
-                                    </div>
-                                </div>
-                                <div class="d-flex align-items-center">
-                                    <i class="fas fa-hand-holding-heart fa-2x text-primary me-3"></i>
-                                    <div>
-                                        <h5 class="mb-1">Partnership Approach</h5>
-                                        <p class="mb-0 small text-muted">Seamless integration with your team and
-                                            roadmap.</p>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
         </section>
         <section class="container-xxl py-5" id="project" aria-labelledby="projects-heading">
             <div class="container" style="overflow: visible;">
                 <div class="row g-4 mb-3 align-items-center">
                     <div class="col-12 text-center wow fadeInUp" data-wow-delay="0.1s">
-                        <h2 id="projects-heading" class="h3 mb-2">My Projects</h2>
-                        <p class="text-muted">Recent work and achievements</p>
+                        <span class="section-eyebrow">Portfolio</span>
+                        <h2 id="projects-heading" class="section-title mt-2">Featured Work</h2>
+                        <p class="section-subtitle mt-3">A selection of projects I've built — from SaaS platforms to real-time APIs.</p>
                     </div>
                 </div>
 
@@ -2710,7 +2610,7 @@
                         </div>
                     </div>
                     <div class="col-lg-6">
-                        <div class="contact-form bg-white rounded p-4">
+                        <div class="contact-form rounded p-4">
                             <form name="contact" method="POST" data-netlify="true" data-netlify-recaptcha="true"
                                 id="contact-form" novalidate>
                                 <div class="row g-3">
@@ -2769,43 +2669,37 @@
             </div>
         </section>
     </main>
-    <div class="container-fluid footer py-4">
+        <footer class="container-fluid footer py-5">
         <div class="container">
-            <div class="row align-items-center">
-                <div class="col-md-4 text-center text-md-start mb-3 mb-md-0">
-                    <a href="mailto:telesphore91073@gmail.com" class="text-white-50 text-decoration-none">
-                        <i class="fas fa-envelope me-2"></i>telesphore91073@gmail.com
-                    </a>
+            <div class="row g-4 align-items-center mb-4">
+                <div class="col-md-4">
+                    <div class="d-flex align-items-center gap-3 mb-2">
+                        <img src="images/UTLogo.webp" alt="Telesphore Uwabera logo" height="40" width="40" decoding="async">
+                        <span style="color:#f8fafc;font-weight:700;font-size:1.05rem;">Telesphore Uwabera</span>
+                    </div>
+                    <p class="small mb-0" style="color:#64748b;">Full-Stack Engineer &amp; DevOps specialist<br>based in Kigali, Rwanda.</p>
                 </div>
-                <div class="col-md-4 text-center mb-3 mb-md-0">
-                    <div class="d-flex justify-content-center footer-social">
-                        <a class="btn btn-square" href="https://github.com/Telesphore-Uwabera" target="_blank"
-                            rel="noopener noreferrer"><i class="fab fa-github"></i></a>
-                        <a class="btn btn-square" href="https://www.linkedin.com/in/telesphoreuwabera/" target="_blank"
-                            rel="noopener noreferrer"><i class="fab fa-linkedin-in"></i></a>
-                        <a class="btn btn-square" href="https://x.com/Tecyyyyyy" target="_blank"
-                            rel="noopener noreferrer"><i class="fab fa-x-twitter"></i></a>
-                        <a class="btn btn-square" href="https://www.instagram.com/uwaberatelesphore/" target="_blank"
-                            rel="noopener noreferrer"><i class="fab fa-instagram"></i></a>
-                        <a class="btn btn-square" href="https://www.facebook.com/TelesphoreUWABERA/" target="_blank"
-                            rel="noopener noreferrer"><i class="fab fa-facebook-f"></i></a>
+                <div class="col-md-4 text-center">
+                    <div class="d-flex justify-content-center footer-social gap-2">
+                        <a class="btn btn-square" href="https://github.com/Telesphore-Uwabera" target="_blank" rel="noopener noreferrer" title="GitHub"><i class="fab fa-github"></i></a>
+                        <a class="btn btn-square" href="https://www.linkedin.com/in/telesphoreuwabera/" target="_blank" rel="noopener noreferrer" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a class="btn btn-square" href="https://x.com/Tecyyyyyy" target="_blank" rel="noopener noreferrer" title="X / Twitter"><i class="fab fa-x-twitter"></i></a>
+                        <a class="btn btn-square" href="https://www.instagram.com/uwaberatelesphore/" target="_blank" rel="noopener noreferrer" title="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a class="btn btn-square" href="https://www.facebook.com/TelesphoreUWABERA/" target="_blank" rel="noopener noreferrer" title="Facebook"><i class="fab fa-facebook-f"></i></a>
                     </div>
                 </div>
-                <div class="col-md-4 text-center text-md-end">
-                    <span class="text-white-50">&copy; <span class="copyright-year">2026</span> Telesphore Uwabera</span>
+                <div class="col-md-4 text-md-end">
+                    <a href="mailto:telesphore91073@gmail.com" class="text-white-50 text-decoration-none small">
+                        <i class="fas fa-envelope me-1"></i>telesphore91073@gmail.com
+                    </a>
                 </div>
             </div>
-            <div class="row mt-4">
-                <div class="col-12 text-center copyright">
-                    <!-- Copyright Notice: Unauthorized copying or redistribution of this site’s code, content, and design is prohibited. -->
-                    <p class="mb-0">&copy; <span id="copyright-year" class="copyright-year">2026</span> <a
-                            href="https://www.linkedin.com/in/telesphoreuwabera/">Telesphore
-                            Uwabera</a>. All Rights Reserved.</p>
-                </div>
+            <div class="border-top pt-4 text-center" style="border-color: rgba(148,163,184,0.12) !important;">
+                <p class="mb-0 small" style="color:#475569;">&copy; <span class="copyright-year">2026</span> Telesphore Uwabera. All Rights Reserved. &mdash; Built with &hearts; in Kigali.</p>
             </div>
         </div>
-    </div>
-    <a href="#" class="btn btn-lg btn-primary btn-lg-square back-to-top"><i class="bi bi-arrow-up"></i></a>
+    </footer>
+    <a href="#" class="btn btn-lg btn-primary btn-lg-square back-to-top class="btn btn-lg btn-primary btn-lg-square back-to-top"><i class="bi bi-arrow-up"></i></a>
     <script src="js/jquery-3.4.1.min.js"></script>
     <script src="js/bootstrap.bundle.min.js"></script>
     <script src="js/wow.min.js"></script>
@@ -3293,7 +3187,33 @@
                 revealEls.forEach(el => revealObserver.observe(el));
             });
         })();
-    </script>
+    
+        // ── Role typing animation ──────────────────────────────────────────
+        (function () {
+            const roles = [
+                'Full-Stack Developer',
+                'DevOps Engineer',
+                'Software Engineer',
+                'Cloud Architect',
+                'React / Next.js Expert'
+            ];
+            let idx = 0;
+            const el = document.getElementById('typed-role');
+            if (!el) return;
+            setInterval(function () {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(6px)';
+                setTimeout(function () {
+                    idx = (idx + 1) % roles.length;
+                    el.textContent = roles[idx];
+                    el.style.opacity = '1';
+                    el.style.transform = 'translateY(0)';
+                }, 420);
+            }, 3200);
+            // smooth transition on element
+            el.style.transition = 'opacity 0.4s ease, transform 0.4s ease';
+        })();
+</script>
 </body>
 
 </html>

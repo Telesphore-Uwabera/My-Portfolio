@@ -673,3 +673,928 @@ p, span, li {
     border: none !important;
     box-shadow: 0 10px 25px rgba(56, 189, 248, 0.4) !important;
 }
+
+
+/* =========================================================
+   HERO SECTION
+   ========================================================= */
+
+/* Full-height hero */
+#home {
+    position: relative;
+    overflow: hidden;
+    background: var(--bg-base);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+}
+
+/* Orb backgrounds */
+.hero-orb {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+    will-change: transform;
+}
+.hero-orb-1 {
+    width: 650px;
+    height: 650px;
+    top: -180px;
+    left: -220px;
+    background: radial-gradient(circle, rgba(56,189,248,0.13) 0%, transparent 68%);
+    animation: orbFloat 13s ease-in-out infinite;
+}
+.hero-orb-2 {
+    width: 540px;
+    height: 540px;
+    bottom: -120px;
+    right: -170px;
+    background: radial-gradient(circle, rgba(129,140,248,0.15) 0%, transparent 68%);
+    animation: orbFloat 16s ease-in-out infinite reverse;
+}
+.hero-orb-3 {
+    width: 320px;
+    height: 320px;
+    top: 42%;
+    left: 54%;
+    background: radial-gradient(circle, rgba(16,185,129,0.09) 0%, transparent 68%);
+    animation: orbFloat 11s ease-in-out infinite 3s;
+}
+@keyframes orbFloat {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50%       { transform: translateY(-32px) scale(1.06); }
+}
+
+/* Row min-height helper */
+.hero-min-h {
+    min-height: 90vh;
+}
+
+/* Photo */
+.hero-photo-wrap {
+    position: relative;
+    display: inline-block;
+}
+.hero-photo {
+    width: 320px;
+    height: 320px;
+    object-fit: cover;
+    border-radius: 28px;
+    border: 2px solid rgba(56,189,248,0.4);
+    box-shadow:
+        0 30px 70px -20px rgba(0,0,0,0.85),
+        0 0 50px -15px rgba(56,189,248,0.3);
+    transition: transform 0.5s cubic-bezier(0.16,1,0.3,1), box-shadow 0.5s ease;
+}
+.hero-photo:hover {
+    transform: translateY(-8px) scale(1.025);
+    box-shadow:
+        0 40px 80px -20px rgba(0,0,0,0.9),
+        0 0 65px -10px rgba(56,189,248,0.45);
+}
+
+/* Floating stat cards */
+.hero-float-card {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.65rem 1rem;
+    border-radius: 14px;
+    background: rgba(11,17,32,0.88);
+    border: 1px solid rgba(148,163,184,0.18);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    font-size: 0.84rem;
+    color: #94a3b8;
+    white-space: nowrap;
+    animation: floatCard 6s ease-in-out infinite;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+}
+.hero-float-card i { color: #38bdf8; font-size: 1rem; }
+.hero-float-card--tl { top: -20px; left: -44px; animation-delay: 0s; }
+.hero-float-card--tr { top: 18px; right: -54px; animation-delay: 2s; }
+.hero-float-card--br { bottom: 18px; right: -54px; animation-delay: 4s; }
+@keyframes floatCard {
+    0%, 100% { transform: translateY(0); }
+    50%       { transform: translateY(-9px); }
+}
+
+/* Role typing animation */
+.hero-roles { font-size: 1.15rem; }
+.hero-role-item {
+    display: inline-block;
+    color: #38bdf8;
+    font-weight: 600;
+    border-right: 2px solid #38bdf8;
+    padding-right: 5px;
+    transition: opacity 0.4s ease;
+}
+
+/* CTA row */
+.hero-cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    align-items: center;
+}
+
+.btn-hero-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.75rem;
+    border-radius: 9999px;
+    background: linear-gradient(135deg, #0d6efd, #38bdf8);
+    color: #fff !important;
+    font-weight: 600;
+    text-decoration: none;
+    border: none;
+    box-shadow: 0 10px 25px -5px rgba(56,189,248,0.4);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.btn-hero-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 16px 32px -5px rgba(56,189,248,0.6);
+    color: #fff !important;
+}
+
+.btn-hero-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.75rem;
+    border-radius: 9999px;
+    background: rgba(255,255,255,0.07);
+    color: #f8fafc !important;
+    font-weight: 600;
+    text-decoration: none;
+    border: 1px solid rgba(255,255,255,0.2);
+    backdrop-filter: blur(8px);
+    transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+}
+.btn-hero-secondary:hover {
+    background: rgba(255,255,255,0.14);
+    border-color: rgba(255,255,255,0.4);
+    color: #fff !important;
+    transform: translateY(-2px);
+}
+
+.btn-hero-ghost {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.06);
+    color: #94a3b8 !important;
+    border: 1px solid rgba(148,163,184,0.2);
+    text-decoration: none;
+    font-size: 1rem;
+    transition: background 0.25s, color 0.25s, border-color 0.25s, transform 0.25s;
+}
+.btn-hero-ghost:hover {
+    background: #38bdf8;
+    color: #060913 !important;
+    border-color: #38bdf8;
+    transform: translateY(-3px);
+}
+
+/* Scroll hint */
+.hero-scroll-hint {
+    position: absolute;
+    bottom: 2.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    color: #475569;
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+.scroll-line {
+    width: 1px;
+    height: 42px;
+    background: linear-gradient(to bottom, #38bdf8, transparent);
+    animation: scrollPulse 2.2s ease-in-out infinite;
+}
+@keyframes scrollPulse {
+    0%, 100% { opacity: 0.3; }
+    50%       { opacity: 1; }
+}
+
+/* Mobile hero adjustments */
+@media (max-width: 991.98px) {
+    .hero-float-card--tr,
+    .hero-float-card--br { right: -10px; }
+    .hero-float-card--tl { left: -10px; }
+}
+@media (max-width: 575.98px) {
+    .hero-photo { width: 230px; height: 230px; }
+    .hero-float-card { font-size: 0.75rem; padding: 0.5rem 0.75rem; }
+    .hero-min-h { min-height: auto; }
+}
+
+/* =========================================================
+   SERVICES BENTO GRID
+   ========================================================= */
+
+#service {
+    background: var(--bg-base) !important;
+}
+
+.services-bento-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+}
+
+/* Featured (tall) service card */
+.service-featured {
+    grid-row: span 2;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+@media (max-width: 991.98px) {
+    .services-bento-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+    .service-featured {
+        grid-column: span 2;
+        grid-row: span 1;
+    }
+}
+@media (max-width: 575.98px) {
+    .services-bento-grid {
+        grid-template-columns: 1fr;
+    }
+    .service-featured {
+        grid-column: span 1;
+    }
+}
+
+/* Service CTA */
+.btn-service-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: auto;
+    padding: 0.6rem 1.25rem;
+    border-radius: 9999px;
+    background: rgba(13,110,253,0.15);
+    color: #38bdf8 !important;
+    border: 1px solid rgba(56,189,248,0.3);
+    font-size: 0.88rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.25s, border-color 0.25s, transform 0.25s;
+    align-self: flex-start;
+}
+.btn-service-cta:hover {
+    background: rgba(56,189,248,0.2);
+    border-color: rgba(56,189,248,0.6);
+    color: #38bdf8 !important;
+    transform: translateY(-2px);
+}
+
+/* Service feature list items */
+.service-feature {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    padding: 0.4rem 0;
+    border-bottom: 1px solid rgba(148,163,184,0.08);
+}
+.service-feature:last-child { border-bottom: none; }
+.service-feature i { color: #38bdf8; width: 18px; text-align: center; flex-shrink: 0; }
+
+/* =========================================================
+   PROJECTS SECTION POLISH
+   ========================================================= */
+
+#project {
+    background: var(--bg-base) !important;
+}
+
+/* =========================================================
+   SKILLS SECTION POLISH
+   ========================================================= */
+
+#skills {
+    background: var(--bg-base) !important;
+}
+
+/* Per-skill-card icon gradient accent colours */
+.skill-card:nth-child(1) .skill-header i { color: #38bdf8; }
+.skill-card:nth-child(2) .skill-header i { color: #818cf8; }
+.skill-card:nth-child(3) .skill-header i { color: #34d399; }
+.skill-card:nth-child(4) .skill-header i { color: #fb923c; }
+.skill-card:nth-child(5) .skill-header i { color: #f472b6; }
+.skill-card:nth-child(6) .skill-header i { color: #a78bfa; }
+
+/* =========================================================
+   SECTION-LEVEL BACKGROUND OVERRIDES
+   ========================================================= */
+
+#about,
+#contact {
+    background: var(--bg-base) !important;
+}
+
+/* Ensure section eyebrow visible */
+.section-eyebrow {
+    display: inline-flex !important;
+}
+
+/* =========================================================
+   GLOBAL BODY DARK OVERRIDE
+   ========================================================= */
+
+body {
+    background: var(--bg-base) !important;
+    color: var(--text-primary) !important;
+}
+
+/* Remove old bg-light from any surviving Bootstrap utility classes */
+.bg-light {
+    background: var(--bg-surface) !important;
+}
+
+/* =========================================================
+   HERO EYEBROW + NAME
+   ========================================================= */
+
+.hero-eyebrow {
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #64748b;
+}
+
+.name-heading {
+    font-size: clamp(2.8rem, 6vw, 5rem) !important;
+    font-weight: 800 !important;
+    line-height: 1.08 !important;
+    letter-spacing: -0.03em !important;
+    color: var(--text-primary) !important;
+    background: linear-gradient(135deg, #f8fafc 30%, #94a3b8 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.intro-text {
+    color: var(--text-secondary) !important;
+    font-size: 1.05rem;
+    line-height: 1.75;
+    max-width: 540px;
+}
+
+/* =========================================================
+   AVAILABILITY BADGE
+   ========================================================= */
+
+.availability-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.4rem 1rem;
+    border-radius: 9999px;
+    background: rgba(16,185,129,0.12);
+    border: 1px solid rgba(16,185,129,0.3);
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: #34d399;
+}
+.status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #10b981;
+    animation: pulse 2s ease-in-out infinite;
+    display: inline-block;
+}
+@keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50%       { opacity: 0.5; transform: scale(1.4); }
+}
+
+/* =========================================================
+   HERO TECH PILLS (bottom of hero left col)
+   ========================================================= */
+
+.hero-tech-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+.hero-tech-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.35rem 0.85rem;
+    border-radius: 9999px;
+    background: rgba(15,23,42,0.6);
+    border: 1px solid rgba(148,163,184,0.15);
+    font-size: 0.8rem;
+    color: #94a3b8;
+    backdrop-filter: blur(8px);
+    transition: border-color 0.25s, color 0.25s;
+}
+.hero-tech-pill i { color: #38bdf8; }
+.hero-tech-pill:hover {
+    border-color: rgba(56,189,248,0.4);
+    color: #f8fafc;
+}
+
+
+/* =========================================================
+   HERO DOT-GRID TEXTURE OVERLAY
+   ========================================================= */
+
+#home::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+        radial-gradient(circle, rgba(148,163,184,0.08) 1px, transparent 1px);
+    background-size: 32px 32px;
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* =========================================================
+   NAVBAR — DARK GLASS OVERRIDE
+   ========================================================= */
+
+.navbar {
+    background: rgba(6, 9, 19, 0.82) !important;
+    backdrop-filter: blur(20px) !important;
+    -webkit-backdrop-filter: blur(20px) !important;
+    border-bottom: 1px solid rgba(148,163,184,0.1) !important;
+    box-shadow: none !important;
+    transition: background 0.3s ease;
+}
+
+.navbar-brand img { filter: brightness(1.1); }
+
+.navbar .nav-link {
+    color: #94a3b8 !important;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    transition: color 0.2s;
+}
+.navbar .nav-link:hover,
+.navbar .nav-link.active {
+    color: #38bdf8 !important;
+}
+
+.navbar-toggler {
+    border-color: rgba(148,163,184,0.3) !important;
+    color: #94a3b8 !important;
+}
+
+.navbar-toggler-icon {
+    filter: invert(1) opacity(0.7);
+}
+
+/* =========================================================
+   SECTION HEADINGS — DARK OVERRIDES
+   ========================================================= */
+
+.section-title,
+h2, h3 {
+    color: var(--text-primary) !important;
+}
+
+.section-subtitle,
+p.text-muted,
+.text-muted {
+    color: var(--text-secondary) !important;
+}
+
+/* =========================================================
+   BENTO ABOUT SECTION  — STAT VALUE + LABEL
+   ========================================================= */
+
+.bento-stat-value {
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 800;
+    line-height: 1;
+    background: linear-gradient(135deg, #f8fafc 20%, #38bdf8 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* =========================================================
+   CONTACT SECTION DARK FORM
+   ========================================================= */
+
+.contact-form {
+    background: var(--bg-card) !important;
+    border: 1px solid var(--border-subtle) !important;
+}
+
+/* =========================================================
+   SKILLS PROGRESS BARS — DARK
+   ========================================================= */
+
+.progress {
+    background: rgba(148,163,184,0.1) !important;
+    border-radius: 9999px !important;
+}
+
+.progress-bar {
+    background: linear-gradient(90deg, #0d6efd, #38bdf8) !important;
+    border-radius: 9999px !important;
+}
+
+/* =========================================================
+   MICRO-INTERACTIONS & GLOBAL POLISH
+   ========================================================= */
+
+html {
+    scroll-behavior: smooth;
+}
+
+::selection {
+    background: rgba(56,189,248,0.3);
+    color: #f8fafc;
+}
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #04070f; }
+::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 9999px; }
+::-webkit-scrollbar-thumb:hover { background: #38bdf8; }
+
+:focus-visible {
+    outline: 2px solid #38bdf8;
+    outline-offset: 3px;
+}
+
+#spinner {
+    background: #060913 !important;
+}
+
+/* =========================================================
+   SECTION FADE-IN REVEAL
+   ========================================================= */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.65s cubic-bezier(0.16,1,0.3,1), transform 0.65s cubic-bezier(0.16,1,0.3,1);
+}
+.reveal.visible {
+    opacity: 1;
+    transform: none;
+}
+
+
+/* =========================================================
+   COMPREHENSIVE DARK-MODE OVERRIDES
+   Override all inline <style> white/light rules
+   ========================================================= */
+
+/* ── Portfolio / Project cards ────────────────────────────── */
+.portfolio-img {
+    background: rgba(15, 23, 42, 0.6) !important;
+}
+
+.portfolio-item {
+    background: var(--bg-card) !important;
+    border: 1px solid var(--border-subtle) !important;
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.4) !important;
+}
+
+.portfolio-item:hover {
+    box-shadow: 0 8px 36px rgba(56, 189, 248, 0.15) !important;
+}
+
+.portfolio-content {
+    background: var(--bg-card) !important;
+}
+
+.portfolio-content h6,
+.portfolio-content a,
+.portfolio-content .project-link {
+    color: var(--text-primary) !important;
+}
+
+/* Carousel slide cards — dark */
+.carousel-slide .portfolio-item {
+    background: var(--bg-card) !important;
+    border: 1px solid var(--border-subtle) !important;
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.5) !important;
+}
+
+.carousel-slide .portfolio-item:hover {
+    box-shadow: 0 8px 36px rgba(56, 189, 248, 0.18) !important;
+    border-color: var(--border-hover) !important;
+}
+
+.carousel-slide .portfolio-img {
+    background: rgba(15, 23, 42, 0.5) !important;
+}
+
+.carousel-slide .portfolio-content {
+    background: var(--bg-card) !important;
+}
+
+.carousel-slide .portfolio-content h6 {
+    color: var(--text-primary) !important;
+}
+
+.carousel-slide .project-link {
+    color: var(--text-secondary) !important;
+}
+
+.carousel-slide .project-link:hover {
+    color: var(--accent-cyan) !important;
+}
+
+/* ── Service items (inline style override) ───────────────── */
+.service-item {
+    background: var(--bg-card) !important;
+    border: 1px solid var(--border-subtle) !important;
+}
+
+.service-item h4,
+.service-item p {
+    color: var(--text-primary) !important;
+}
+
+.service-item .service-features li {
+    color: var(--text-secondary) !important;
+}
+
+/* ── Skill cards (inline style override) ─────────────────── */
+.skill-card {
+    background: var(--bg-card) !important;
+    border: 1px solid var(--border-subtle) !important;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3) !important;
+}
+
+.skill-card:hover {
+    box-shadow: 0 8px 32px rgba(56, 189, 248, 0.12) !important;
+    border-color: var(--border-hover) !important;
+}
+
+.skill-card h4,
+.skill-card .card-title {
+    color: var(--text-primary) !important;
+}
+
+.skill-card p,
+.skill-card .card-text {
+    color: var(--text-secondary) !important;
+}
+
+/* ── Navbar collapse (mobile menu) ───────────────────────── */
+@media (max-width: 991.98px) {
+    .navbar-collapse {
+        background: rgba(6, 9, 19, 0.95) !important;
+        backdrop-filter: blur(20px) !important;
+        -webkit-backdrop-filter: blur(20px) !important;
+        border: 1px solid var(--border-subtle) !important;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6) !important;
+        border-radius: 16px !important;
+        padding: 1rem !important;
+        margin-top: 0.75rem !important;
+    }
+
+    .navbar-collapse .nav-link {
+        padding: 0.6rem 1rem !important;
+        border-radius: 8px;
+    }
+
+    .navbar-collapse .nav-link:hover {
+        background: rgba(56, 189, 248, 0.08) !important;
+    }
+}
+
+/* ── About section text overrides ────────────────────────── */
+#about p,
+#about li,
+#about .text-muted {
+    color: var(--text-secondary) !important;
+}
+
+#about h3, #about h4, #about h5 {
+    color: var(--text-primary) !important;
+}
+
+/* ── Bento card children ─────────────────────────────────── */
+.bento-card {
+    background: var(--bg-card) !important;
+    border: 1px solid var(--border-subtle) !important;
+}
+
+.bento-card:hover {
+    border-color: var(--border-hover) !important;
+}
+
+.bento-card h5,
+.bento-card h6,
+.bento-card .fw-semibold {
+    color: var(--text-primary) !important;
+}
+
+.bento-card p,
+.bento-card .text-muted,
+.bento-card small {
+    color: var(--text-secondary) !important;
+}
+
+/* ── Contact section ─────────────────────────────────────── */
+#contact h2, #contact h3, #contact h4, #contact h5 {
+    color: var(--text-primary) !important;
+}
+
+#contact p, #contact .text-muted {
+    color: var(--text-secondary) !important;
+}
+
+.contact-info-card span,
+.contact-info-card div {
+    color: var(--text-secondary) !important;
+}
+
+.contact-info-card i {
+    color: var(--accent-cyan) !important;
+}
+
+/* ── Misc containers that might be bg-light ──────────────── */
+.container-fluid {
+    background: transparent !important;
+}
+
+.container-fluid.bg-light,
+section.bg-light {
+    background: var(--bg-base) !important;
+}
+
+/* ── Experience / Education / Timeline ───────────────────── */
+.timeline-item, .experience-item, .education-item {
+    background: var(--bg-card) !important;
+    border: 1px solid var(--border-subtle) !important;
+}
+
+/* ── Map container ───────────────────────────────────────── */
+.map-container iframe {
+    filter: invert(0.9) hue-rotate(180deg) saturate(0.3) brightness(0.65);
+}
+
+/* ── Lightbox overlay — keep dark ────────────────────────── */
+.lb-outerContainer {
+    background: rgba(6, 9, 19, 0.95) !important;
+}
+
+/* ── Section eyebrow ─────────────────────────────────────── */
+.section-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.35rem 0.9rem;
+    border-radius: 9999px;
+    background: rgba(56, 189, 248, 0.08);
+    border: 1px solid rgba(56, 189, 248, 0.2);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #38bdf8;
+    margin-bottom: 0.75rem;
+}
+
+/* ── Section subtitle ────────────────────────────────────── */
+.section-subtitle {
+    color: var(--text-secondary) !important;
+    font-size: 1rem;
+    max-width: 540px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* ── About check pill ────────────────────────────────────── */
+.about-check-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.3rem 0.75rem;
+    border-radius: 9999px;
+    background: rgba(16, 185, 129, 0.08);
+    border: 1px solid rgba(16, 185, 129, 0.2);
+    font-size: 0.82rem;
+    color: #34d399;
+    font-weight: 500;
+}
+
+.about-check-pill i {
+    color: #10b981;
+    font-size: 0.75rem;
+}
+
+/* ── Bento icon badge ────────────────────────────────────── */
+.bento-icon-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    background: rgba(56, 189, 248, 0.1);
+    color: #38bdf8;
+    font-size: 1.25rem;
+}
+
+/* ── Skill header ────────────────────────────────────────── */
+.skill-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.skill-header i {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: rgba(56, 189, 248, 0.1);
+    color: #38bdf8;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+}
+
+/* ── Skill progress items ────────────────────────────────── */
+.skill-progress-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.4rem 0;
+}
+
+.skill-progress-item span {
+    color: var(--text-secondary);
+    font-size: 0.88rem;
+    white-space: nowrap;
+}
+
+.skill-progress-item .progress {
+    flex: 1;
+    height: 6px !important;
+}
+
+/* ── Scroll progress bar ─────────────────────────────────── */
+#scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #0d6efd, #38bdf8, #818cf8);
+    z-index: 10000;
+    transition: width 0.1s linear;
+    border-radius: 0 2px 2px 0;
+}
+
+/* ── Spotlight card effect ───────────────────────────────── */
+.spotlight-card {
+    position: relative;
+    overflow: hidden;
+}
+
+.spotlight-card::before {
+    content: '';
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(56, 189, 248, 0.08) 0%, transparent 70%);
+    transform: translate(var(--mouse-x, -300px), var(--mouse-y, -300px)) translate(-50%, -50%);
+    pointer-events: none;
+    z-index: 0;
+    transition: opacity 0.3s;
+    opacity: 0;
+}
+
+.spotlight-card:hover::before {
+    opacity: 1;
+}
+
+/* ── COPYRIGHT YEAR ──────────────────────────────────────── */
+.copyright-year {
+    color: var(--text-secondary);
+}
