@@ -1435,6 +1435,28 @@
             box-shadow: 0 6px 20px rgba(13, 110, 253, 0.3);
         }
 
+        @media (min-width: 992px) {
+            .navbar-expand-lg .navbar-collapse {
+                display: grid !important;
+                grid-template-columns: 1fr auto 1fr;
+                align-items: center;
+            }
+
+            .navbar-expand-lg .navbar-collapse .navbar-brand {
+                justify-self: start;
+                margin-left: 0 !important;
+                padding-left: 0 !important;
+            }
+
+            .navbar-expand-lg .navbar-collapse .navbar-nav-links {
+                justify-self: center;
+            }
+
+            .navbar-expand-lg .navbar-collapse .navbar-nav-cta {
+                justify-self: end;
+            }
+        }
+
         @media (max-width: 991.98px) {
             .navbar-collapse {
                 background: #fff;
@@ -1481,34 +1503,37 @@
             if (s) s.classList.add('show');
         })();
     </script>
-    <nav class="navbar navbar-expand-lg bg-white navbar-light fixed-top shadow py-lg-0 px-4 px-lg-5 wow fadeIn"
+    <nav class="navbar navbar-expand-lg bg-white navbar-light fixed-top shadow py-lg-0 wow fadeIn"
         role="navigation" aria-label="Primary navigation" data-wow-delay="0.1s">
-        <a href="index.html" class="navbar-brand d-block d-lg-none">
-            <img src="images/UTLogo.webp" alt="Telesphore Uwabera logo" height="40" width="40" decoding="async"
-                loading="eager">
-        </a>
-        <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
-            <span class="navbar-toggler-icon"></span>
-        </button>
-        <div class="collapse navbar-collapse justify-content-between py-4 py-lg-0" id="navbarCollapse">
-            <a href="index.html" class="navbar-brand py-3 px-4 mx-3 d-none d-lg-block">
-                <img src="images/UTLogo.webp" alt="Telesphore Uwabera logo" height="60" decoding="async"
+        <div class="container">
+            <a href="index.html" class="navbar-brand d-block d-lg-none">
+                <img src="images/UTLogo.webp" alt="Telesphore Uwabera logo" height="40" width="40" decoding="async"
                     loading="eager">
             </a>
-            <div class="navbar-nav ms-auto py-0">
-                <a href="#home" class="nav-item nav-link active">Home</a>
-                <a href="#about" class="nav-item nav-link">About</a>
-                <a href="#skill" class="nav-item nav-link">Skills</a>
-                <a href="#service" class="nav-item nav-link">Services</a>
-                <a href="#project" class="nav-item nav-link">Projects</a>
-                <a href="#contact" class="nav-item nav-link">Contact</a>
-            </div>
-            <div class="navbar-nav me-auto py-0">
-                <a class="btn btn-primary nav-btn"
-                    href="https://api.whatsapp.com/send?phone=250785043355&text=Hi!&source=&data=" target="_blank"
-                    rel="noopener noreferrer" title="Contact Telesphore Uwabera on WhatsApp">
-                    <i class="fab fa-whatsapp me-2"></i>Just Hi!
+            <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbarCollapse"
+                aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse py-4 py-lg-0" id="navbarCollapse">
+                <a href="index.html" class="navbar-brand py-3 pe-4 me-3 d-none d-lg-block">
+                    <img src="images/UTLogo.webp" alt="Telesphore Uwabera logo" height="60" decoding="async"
+                        loading="eager">
                 </a>
+                <div class="navbar-nav navbar-nav-links py-0">
+                    <a href="#home" class="nav-item nav-link active">Home</a>
+                    <a href="#about" class="nav-item nav-link">About</a>
+                    <a href="#skill" class="nav-item nav-link">Skills</a>
+                    <a href="#service" class="nav-item nav-link">Services</a>
+                    <a href="#project" class="nav-item nav-link">Projects</a>
+                    <a href="#contact" class="nav-item nav-link">Contact</a>
+                </div>
+                <div class="navbar-nav navbar-nav-cta py-0">
+                    <a class="btn btn-primary nav-btn"
+                        href="https://api.whatsapp.com/send?phone=250785043355&text=Hi!&source=&data=" target="_blank"
+                        rel="noopener noreferrer" title="Contact Telesphore Uwabera on WhatsApp">
+                        <i class="fab fa-whatsapp me-2"></i>Just Hi!
+                    </a>
+                </div>
             </div>
         </div>
     </nav>
@@ -1639,10 +1664,10 @@
                             <div class="d-flex align-items-center justify-content-center mb-4">
                                 <h5 class="border-end pe-3 me-3 mb-0">Technologies Mastered</h5>
                                 <h2 class="text-primary fw-bold mb-0" data-toggle="counter-up"
-                                    id="technologies-mastered">12+</h2>
+                                    id="technologies-mastered">18+</h2>
                             </div>
-                            <p class="mb-0 text-center">Proficient in React, Node.js, Python, Django, and various
-                                databases.</p>
+                            <p class="mb-0 text-center">Proficient in React, Next.js, TypeScript, Node.js, Python,
+                                Docker, and modern cloud databases.</p>
                         </div>
                     </div>
                 </div>
@@ -1708,64 +1733,88 @@
                             </div>
                             <div class="skill-content">
                                 <div class="skill-item">
-                                    <span class="skill-name">HTML5 & CSS3</span>
-                                    <p class="skill-description">Responsive, accessible interfaces</p>
+                                    <span class="skill-name">React.js &amp; Next.js</span>
+                                    <p class="skill-description">SSR, SSG &amp; modern web apps</p>
                                 </div>
                                 <div class="skill-item">
-                                    <span class="skill-name">JavaScript (ES6+)</span>
-                                    <p class="skill-description">Modern JS features & frameworks</p>
+                                    <span class="skill-name">TypeScript &amp; JavaScript (ES6+)</span>
+                                    <p class="skill-description">Type-safe, scalable frontend code</p>
                                 </div>
                                 <div class="skill-item">
-                                    <span class="skill-name">React.js and TypeScript</span>
-                                    <p class="skill-description">Complex web applications</p>
+                                    <span class="skill-name">Tailwind CSS &amp; HTML5/CSS3</span>
+                                    <p class="skill-description">Responsive, accessible UI systems</p>
                                 </div>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Backend Development -->
+                    <!-- Backend & APIs -->
                     <div class="col-lg-4 col-md-6">
                         <div class="skill-card">
                             <div class="skill-header">
                                 <i class="fas fa-server"></i>
-                                <h5>Backend Development</h5>
+                                <h5>Backend &amp; APIs</h5>
                             </div>
                             <div class="skill-content">
                                 <div class="skill-item">
-                                    <span class="skill-name">Python & Django</span>
-                                    <p class="skill-description">Scalable web apps & APIs</p>
+                                    <span class="skill-name">Node.js, Express &amp; NestJS</span>
+                                    <p class="skill-description">Scalable server-side architectures</p>
                                 </div>
                                 <div class="skill-item">
-                                    <span class="skill-name">Node.js</span>
-                                    <p class="skill-description">Server-side development</p>
+                                    <span class="skill-name">Python, Django &amp; FastAPI</span>
+                                    <p class="skill-description">High-performance backends &amp; APIs</p>
                                 </div>
                                 <div class="skill-item">
-                                    <span class="skill-name">RESTful APIs</span>
-                                    <p class="skill-description">RESTful service design</p>
+                                    <span class="skill-name">RESTful &amp; GraphQL APIs</span>
+                                    <p class="skill-description">Secure, well-documented services</p>
                                 </div>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Database Management -->
+                    <!-- Databases & Caching -->
                     <div class="col-lg-4 col-md-6">
                         <div class="skill-card">
                             <div class="skill-header">
                                 <i class="fas fa-database"></i>
-                                <h5>Database Management</h5>
+                                <h5>Databases &amp; Caching</h5>
                             </div>
                             <div class="skill-content">
                                 <div class="skill-item">
-                                    <span class="skill-name">MySQL</span>
-                                    <p class="skill-description">Database design & optimization</p>
-                                </div>
-                                <div class="skill-item">
-                                    <span class="skill-name">PostgreSQL</span>
-                                    <p class="skill-description">Advanced features & tuning</p>
+                                    <span class="skill-name">PostgreSQL &amp; MySQL</span>
+                                    <p class="skill-description">Relational design, indexing &amp; tuning</p>
                                 </div>
                                 <div class="skill-item">
                                     <span class="skill-name">MongoDB</span>
-                                    <p class="skill-description">NoSQL design & implementation</p>
+                                    <p class="skill-description">NoSQL modeling &amp; aggregation</p>
+                                </div>
+                                <div class="skill-item">
+                                    <span class="skill-name">Redis &amp; Prisma ORM</span>
+                                    <p class="skill-description">Caching, sessions &amp; type-safe queries</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- DevOps & Cloud -->
+                    <div class="col-lg-4 col-md-6">
+                        <div class="skill-card">
+                            <div class="skill-header">
+                                <i class="fas fa-cloud"></i>
+                                <h5>DevOps &amp; Cloud</h5>
+                            </div>
+                            <div class="skill-content">
+                                <div class="skill-item">
+                                    <span class="skill-name">Docker &amp; Kubernetes</span>
+                                    <p class="skill-description">Containerization &amp; orchestration</p>
+                                </div>
+                                <div class="skill-item">
+                                    <span class="skill-name">GitHub Actions &amp; CI/CD</span>
+                                    <p class="skill-description">Automated testing &amp; deployments</p>
+                                </div>
+                                <div class="skill-item">
+                                    <span class="skill-name">AWS, Linux &amp; Nginx</span>
+                                    <p class="skill-description">Cloud infrastructure &amp; server ops</p>
                                 </div>
                             </div>
                         </div>
@@ -1780,64 +1829,40 @@
                             </div>
                             <div class="skill-content">
                                 <div class="skill-item">
-                                    <span class="skill-name">Flutter</span>
-                                    <p class="skill-description">Cross-platform mobile apps</p>
+                                    <span class="skill-name">Flutter &amp; Dart</span>
+                                    <p class="skill-description">Cross-platform iOS &amp; Android apps</p>
                                 </div>
                                 <div class="skill-item">
-                                    <span class="skill-name">React Native</span>
-                                    <p class="skill-description">Native mobile applications</p>
+                                    <span class="skill-name">React Native &amp; Expo</span>
+                                    <p class="skill-description">Native-feeling mobile experiences</p>
                                 </div>
                                 <div class="skill-item">
-                                    <span class="skill-name">Mobile UI/UX</span>
-                                    <p class="skill-description">Intuitive mobile interfaces</p>
+                                    <span class="skill-name">Mobile UI/UX &amp; Offline Sync</span>
+                                    <p class="skill-description">Intuitive, resilient mobile interfaces</p>
                                 </div>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Frameworks & Libraries -->
-                    <div class="col-lg-4 col-md-6">
-                        <div class="skill-card">
-                            <div class="skill-header">
-                                <i class="fas fa-cubes"></i>
-                                <h5>Frameworks & Libraries</h5>
-                            </div>
-                            <div class="skill-content">
-                                <div class="skill-item">
-                                    <span class="skill-name">Bootstrap</span>
-                                    <p class="skill-description">Responsive web design</p>
-                                </div>
-                                <div class="skill-item">
-                                    <span class="skill-name">jQuery</span>
-                                    <p class="skill-description">DOM manipulation & events</p>
-                                </div>
-                                <div class="skill-item">
-                                    <span class="skill-name">Node.js</span>
-                                    <p class="skill-description">Server-side JavaScript</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Design & UI/UX -->
+                    <!-- AI, Design & Tooling -->
                     <div class="col-lg-4 col-md-6">
                         <div class="skill-card">
                             <div class="skill-header">
                                 <i class="fas fa-paint-brush"></i>
-                                <h5>Design & UI/UX</h5>
+                                <h5>AI, Design &amp; Tooling</h5>
                             </div>
                             <div class="skill-content">
                                 <div class="skill-item">
-                                    <span class="skill-name">Figma</span>
-                                    <p class="skill-description">Prototypes & design systems</p>
+                                    <span class="skill-name">Figma &amp; Design Systems</span>
+                                    <p class="skill-description">Wireframes, prototypes &amp; UI tokens</p>
                                 </div>
                                 <div class="skill-item">
-                                    <span class="skill-name">Canva</span>
-                                    <p class="skill-description">Marketing graphics</p>
+                                    <span class="skill-name">AI &amp; LLM Integrations</span>
+                                    <p class="skill-description">OpenAI/Gemini APIs &amp; RAG workflows</p>
                                 </div>
                                 <div class="skill-item">
-                                    <span class="skill-name">Photoshop</span>
-                                    <p class="skill-description">Image editing & retouching</p>
+                                    <span class="skill-name">Git, Vite &amp; Automated Testing</span>
+                                    <p class="skill-description">Modern build tools &amp; QA workflows</p>
                                 </div>
                             </div>
                         </div>
@@ -2823,7 +2848,7 @@
                     yearsExperience: 0, // Will be calculated from startDate
                     happyClients: 16,   // Base in 2022: 16 + (3 years × 8) = 40 now
                     projectsCompleted: 32, // Base in 2022: 32 + (3 years × 6) = 50 now
-                    technologiesMastered: 12 // Static value
+                    technologiesMastered: 18 // Static value
                 },
                 yearlyGrowth: {
                     happyClients: 8,      // Add 8 clients per year
