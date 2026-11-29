@@ -163,7 +163,18 @@
         }
     </script>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700;800;900&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=Poppins:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700;800;900&display=swap');
+
+        body {
+            font-family: 'Inter', 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: #0f172a;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Plus Jakarta Sans', 'Montserrat', sans-serif;
+            letter-spacing: -0.02em;
+        }
 
         .skip-link {
             position: absolute;
@@ -205,37 +216,36 @@
         }
 
         .name-heading {
-            font-family: 'Montserrat', sans-serif;
-            font-size: 2.5rem !important;
+            font-family: 'Plus Jakarta Sans', 'Montserrat', sans-serif;
+            font-size: clamp(2.1rem, 4vw, 3rem) !important;
             font-weight: 800;
-            background: linear-gradient(135deg, #00ffff 0%, #00ff88 50%, #ffff00 100%);
+            background: linear-gradient(135deg, #ffffff 0%, #bae6fd 55%, #38bdf8 100%);
             -webkit-background-clip: text;
             background-clip: text;
             -webkit-text-fill-color: transparent;
             margin-bottom: 1rem;
             animation: fadeInUp 0.8s ease;
-            letter-spacing: 1px;
-            line-height: 1.2;
-            filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.9)) drop-shadow(0 0 15px rgba(255, 255, 255, 0.7)) drop-shadow(0 0 25px rgba(255, 255, 255, 0.5));
+            letter-spacing: -0.03em;
+            line-height: 1.15;
+            filter: drop-shadow(0 4px 16px rgba(15, 23, 42, 0.35));
         }
 
         .typed-text-output {
-            font-family: 'Poppins', sans-serif;
+            font-family: 'Inter', 'Poppins', sans-serif;
             font-size: 1.2rem;
-            color: #e91e63;
+            color: #38bdf8;
             margin-bottom: 1.5rem;
             font-weight: 500;
-            animation: colorPulse 2s ease-in-out infinite alternate;
         }
 
         .typed-text-static {
-            font-family: 'Poppins', sans-serif;
-            font-size: 1.4rem;
-            color: #ffffff;
+            font-family: 'Plus Jakarta Sans', 'Poppins', sans-serif;
+            font-size: 1.25rem;
+            color: #cbd5e1;
             margin-bottom: 1.5rem;
             font-weight: 600;
-            text-shadow: 0 0 8px rgba(255, 255, 255, 0.9), 0 0 15px rgba(255, 255, 255, 0.7), 0 0 25px rgba(255, 255, 255, 0.5), 0 0 35px rgba(255, 255, 255, 0.3);
-            letter-spacing: 0.5px;
+            text-shadow: 0 2px 10px rgba(15, 23, 42, 0.35);
+            letter-spacing: 0.01em;
         }
 
         .role-item {
@@ -530,7 +540,7 @@
 
         /* Enhanced Section Backgrounds with Visual Appeal */
         #home {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f8f9fa 100%);
+            background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #0f172a 100%);
             position: relative;
             overflow: hidden;
             min-height: 100vh;
@@ -544,9 +554,79 @@
             width: 100%;
             height: 100%;
             background:
-                radial-gradient(circle at 20% 50%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
-                radial-gradient(circle at 80% 80%, rgba(255, 255, 255, 0.1) 0%, transparent 50%);
+                radial-gradient(circle at 20% 35%, rgba(56, 189, 248, 0.18) 0%, transparent 48%),
+                radial-gradient(circle at 80% 75%, rgba(99, 102, 241, 0.22) 0%, transparent 50%);
             pointer-events: none;
+        }
+
+        #home .action-buttons .btn {
+            border-radius: 9999px;
+            font-weight: 600;
+            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, background 0.25s ease;
+        }
+
+        #home .action-buttons .btn-primary {
+            background: linear-gradient(135deg, #0d6efd 0%, #0ea5e9 100%);
+            border: none;
+            box-shadow: 0 10px 25px -5px rgba(14, 165, 233, 0.45);
+        }
+
+        #home .action-buttons .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 14px 30px -5px rgba(14, 165, 233, 0.6);
+        }
+
+        #home .action-buttons .btn-outline-primary {
+            color: #ffffff;
+            border-color: rgba(255, 255, 255, 0.35);
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(8px);
+        }
+
+        #home .action-buttons .btn-outline-primary:hover {
+            background: rgba(255, 255, 255, 0.18);
+            border-color: rgba(255, 255, 255, 0.6);
+            color: #ffffff;
+            transform: translateY(-2px);
+        }
+
+        #home .social-icon {
+            background: rgba(255, 255, 255, 0.1);
+            color: #f8fafc;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            backdrop-filter: blur(8px);
+            transition: transform 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+        }
+
+        #home .social-icon:hover {
+            background: #0ea5e9;
+            border-color: #0ea5e9;
+            color: #ffffff;
+            transform: translateY(-3px);
+        }
+
+        /* Modern Card & UI Polish */
+        .skill-card,
+        .service-item,
+        .portfolio-item,
+        .contact-form {
+            border-radius: 16px !important;
+            border: 1px solid rgba(15, 23, 42, 0.07);
+            box-shadow: 0 10px 30px -12px rgba(15, 23, 42, 0.1);
+            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+        }
+
+        .skill-card:hover,
+        .service-item:hover,
+        .portfolio-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px -15px rgba(15, 23, 42, 0.16);
+        }
+
+        .skill-highlight {
+            border-radius: 14px !important;
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(10px);
         }
 
         #home .container {
@@ -1503,17 +1583,17 @@
             if (s) s.classList.add('show');
         })();
     </script>
-    <nav class="navbar navbar-expand-lg bg-white navbar-light fixed-top shadow py-lg-0 wow fadeIn"
+    <nav class="navbar navbar-expand-lg bg-white navbar-light fixed-top shadow-sm py-lg-0 wow fadeIn"
         role="navigation" aria-label="Primary navigation" data-wow-delay="0.1s">
         <div class="container">
-            <a href="index.html" class="navbar-brand d-block d-lg-none">
-                <img src="images/UTLogo.webp" alt="Telesphore Uwabera logo" height="40" width="40" decoding="async"
-                    loading="eager">
-            </a>
             <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbarCollapse"
                 aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
             </button>
+            <a href="index.html" class="navbar-brand d-block d-lg-none">
+                <img src="images/UTLogo.webp" alt="Telesphore Uwabera logo" height="40" width="40" decoding="async"
+                    loading="eager">
+            </a>
             <div class="collapse navbar-collapse py-4 py-lg-0" id="navbarCollapse">
                 <a href="index.html" class="navbar-brand py-3 pe-4 me-3 d-none d-lg-block">
                     <img src="images/UTLogo.webp" alt="Telesphore Uwabera logo" height="60" decoding="async"
@@ -2592,13 +2672,13 @@
                     </div>
                 </div>
                 <div class="col-md-4 text-center text-md-end">
-                    <span class="text-white-50">&copy; <span id="copyright-year">2025</span> Telesphore Uwabera</span>
+                    <span class="text-white-50">&copy; <span class="copyright-year">2026</span> Telesphore Uwabera</span>
                 </div>
             </div>
             <div class="row mt-4">
                 <div class="col-12 text-center copyright">
                     <!-- Copyright Notice: Unauthorized copying or redistribution of this site’s code, content, and design is prohibited. -->
-                    <p class="mb-0">&copy; <span id="copyright-year">2025</span> <a
+                    <p class="mb-0">&copy; <span id="copyright-year" class="copyright-year">2026</span> <a
                             href="https://www.linkedin.com/in/telesphoreuwabera/">Telesphore
                             Uwabera</a>. All Rights Reserved.</p>
                 </div>
