@@ -538,12 +538,108 @@
             transform: scale(1.08);
         }
 
+        /* Scroll Progress Bar */
+        #scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 3px;
+            background: linear-gradient(90deg, #0d6efd 0%, #38bdf8 50%, #818cf8 100%);
+            z-index: 1050;
+            transition: width 0.08s linear;
+            pointer-events: none;
+        }
+
+        /* Availability Badge & Hero Tech Pills */
+        .availability-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.4rem 0.95rem;
+            margin-bottom: 1.15rem;
+            border-radius: 9999px;
+            background: rgba(16, 185, 129, 0.12);
+            border: 1px solid rgba(16, 185, 129, 0.35);
+            color: #a7f3d0;
+            font-size: 0.82rem;
+            font-weight: 600;
+            letter-spacing: 0.01em;
+            backdrop-filter: blur(8px);
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #10b981;
+            box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+            animation: statusPulse 2s infinite;
+        }
+
+        @keyframes statusPulse {
+            0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+            70% { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+        }
+
+        .hero-tech-pills {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-top: 1.25rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-tech-pill {
+            padding: 0.35rem 0.85rem;
+            border-radius: 9999px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: #e2e8f0;
+            background: rgba(255, 255, 255, 0.07);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            backdrop-filter: blur(8px);
+            transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+        }
+
+        .hero-tech-pill:hover {
+            transform: translateY(-2px);
+            background: rgba(56, 189, 248, 0.16);
+            border-color: rgba(56, 189, 248, 0.45);
+            color: #ffffff;
+        }
+
+        /* Section Eyebrow Pills */
+        .section-eyebrow {
+            display: inline-block;
+            padding: 0.3rem 0.85rem;
+            margin-bottom: 0.65rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: #0d6efd;
+            background: rgba(13, 110, 253, 0.08);
+            border: 1px solid rgba(13, 110, 253, 0.16);
+        }
+
         /* Enhanced Section Backgrounds with Visual Appeal */
         #home {
-            background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #0f172a 100%);
+            background:
+                radial-gradient(rgba(148, 163, 184, 0.14) 1px, transparent 1px),
+                linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #0f172a 100%);
+            background-size: 28px 28px, 100% 100%;
             position: relative;
             overflow: hidden;
             min-height: 100vh;
+        }
+
+        #home .profile-img {
+            border: 3px solid rgba(56, 189, 248, 0.35);
+            box-shadow: 0 20px 50px -15px rgba(14, 165, 233, 0.35);
         }
 
         #home::before {
@@ -1260,9 +1356,11 @@
         /* Continuous Scroll Animation - controlled by JS RAF loop */
         .projects-carousel {
             overflow: hidden;
-            border-radius: 15px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
             position: relative;
+            -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 4%, #000 96%, transparent 100%);
+            mask-image: linear-gradient(to right, transparent 0%, #000 4%, #000 96%, transparent 100%);
         }
 
         .carousel-track {
@@ -1560,6 +1658,7 @@
 </head>
 
 <body data-bs-spy="scroll" data-bs-target=".navbar" data-bs-offset="100">
+    <div id="scroll-progress" aria-hidden="true"></div>
     <a class="skip-link" href="#main-content">Skip to main content</a>
     <!-- Spinner: class 'show' is NOT in HTML so crawlers/bots see real content.
          The inline script below adds 'show' synchronously for real browsers. -->
@@ -1622,6 +1721,11 @@
             <div class="container">
                 <div class="row g-4 align-items-center">
                     <div class="col-lg-6 text-center">
+                        <div class="availability-badge wow fadeInUp" data-wow-delay="0.05s">
+                            <span class="status-dot" aria-hidden="true"></span>
+                            <span>Available for Full-Stack &amp; DevOps Projects</span>
+                        </div>
+                        <br>
                         <h2 id="home-heading" class="hello-text wow fadeInUp" data-wow-delay="0.1s">HELLO, I'M</h2>
                         <h1 class="name-heading wow fadeInUp" data-wow-delay="0.3s">Telesphore Uwabera</h1>
                         <h2 class="typed-text-static wow fadeInUp" data-wow-delay="0.5s">
@@ -1636,6 +1740,14 @@
                             Building scalable web platforms and cloud solutions for startups and enterprises across East
                             Africa and beyond.
                         </p>
+                        <div class="hero-tech-pills wow fadeInUp" data-wow-delay="0.8s" aria-label="Core technologies">
+                            <span class="hero-tech-pill">React &amp; Next.js</span>
+                            <span class="hero-tech-pill">TypeScript</span>
+                            <span class="hero-tech-pill">Node.js</span>
+                            <span class="hero-tech-pill">Python</span>
+                            <span class="hero-tech-pill">Docker &amp; K8s</span>
+                            <span class="hero-tech-pill">AWS</span>
+                        </div>
                     </div>
                     <div class="col-lg-6">
                         <div class="profile-image-container text-center">
@@ -1703,6 +1815,7 @@
             <div class="container">
                 <div class="row">
                     <div class="col-12 text-center mb-3">
+                        <span class="section-eyebrow">Experience &amp; About</span>
                         <h2 id="about-heading" class="h3 mb-2">About Me</h2>
                         <p class="mb-0 text-muted text-center">Software engineer in Kigali building reliable digital
                             products.</p>
@@ -1798,6 +1911,7 @@
             <div class="container">
                 <div class="row">
                     <div class="col-12 text-center">
+                        <span class="section-eyebrow">Tech Stack</span>
                         <h2 id="skills-heading" class="h3 mb-2">Technical Skills</h2>
                         <p class="mb-3">Full-stack development skills organized by specialty.</p>
                     </div>
@@ -1955,6 +2069,7 @@
             <div class="container">
                 <div class="row g-4 mb-3 wow fadeInUp" data-wow-delay="0.1s">
                     <div class="col-12 text-center">
+                        <span class="section-eyebrow">Capabilities</span>
                         <h2 id="services-heading" class="h3 mb-2">My Services</h2>
                         <p class="text-muted mb-0">Solutions tailored to your needs</p>
                     </div>
@@ -2558,6 +2673,7 @@
             <div class="container">
                 <div class="row g-4 mb-3 wow fadeInUp" data-wow-delay="0.1s">
                     <div class="col-lg-6">
+                        <span class="section-eyebrow">Get In Touch</span>
                         <h2 id="contact-heading" class="h3 mb-2">Let's Work Together</h2>
                         <p class="text-primary fs-5 mb-2">Get In Touch</p>
                         <p class="mb-3">Open to new projects and opportunities. Let's connect!</p>
@@ -3135,6 +3251,19 @@
                             }
                         });
                     });
+                }
+
+                // Top scroll progress bar
+                const scrollProgress = document.getElementById('scroll-progress');
+                if (scrollProgress) {
+                    const updateScrollProgress = () => {
+                        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+                        const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+                        const pct = docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
+                        scrollProgress.style.width = pct + '%';
+                    };
+                    window.addEventListener('scroll', updateScrollProgress, { passive: true });
+                    updateScrollProgress();
                 }
             });
         })();
