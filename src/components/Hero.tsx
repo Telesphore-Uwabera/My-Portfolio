@@ -136,7 +136,7 @@ export default function Hero() {
                 <img
                   src="/images/Telesphore.webp"
                   alt="Telesphore Uwabera — Full-Stack Developer & DevOps Engineer"
-                  className="w-full aspect-[4/5] object-cover"
+                  className="w-full aspect-[4/5] object-cover grayscale"
                   loading="eager"
                 />
               </div>

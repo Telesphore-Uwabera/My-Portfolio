@@ -26,7 +26,7 @@ export default function Projects() {
                   src={p.image}
                   alt={p.name}
                   loading="lazy"
-                  className="h-full w-full object-contain p-6 transition-transform duration-500 group-hover:scale-105"
+                  className="h-full w-full object-contain p-6 grayscale transition-all duration-500 group-hover:grayscale-0 group-hover:scale-105"
                 />
                 <div className="absolute inset-0 bg-fg/0 group-hover:bg-fg/5 transition-colors" />
                 <span className="absolute top-3 right-3 h-9 w-9 inline-flex items-center justify-center rounded-full bg-bg/80 backdrop-blur border border-border opacity-0 group-hover:opacity-100 transition-opacity">
