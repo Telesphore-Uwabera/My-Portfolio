@@ -4,7 +4,7 @@ import XLogo from './XLogo'
 
 export default function Hero() {
   return (
-    <section id="home" className="relative min-h-screen flex flex-col justify-center pt-24 pb-12 overflow-hidden">
+    <section id="home" className="relative min-h-screen flex flex-col justify-center pt-12 pb-12 overflow-hidden">
       <div className="container-x">
         <motion.h1
           initial={{ opacity: 0, y: 40 }}

@@ -6,7 +6,6 @@ import Hero from './components/Hero'
 import TechMarquee from './components/TechMarquee'
 import About from './components/About'
 import Approach from './components/Approach'
-import Awards from './components/Awards'
 import Process from './components/Process'
 import Projects from './components/Projects'
 import Testimonials from './components/Testimonials'
@@ -28,7 +27,6 @@ export default function App() {
         <Approach />
         <Projects />
         <Testimonials />
-        <Awards />
         <Contact />
       </main>
       <Footer />

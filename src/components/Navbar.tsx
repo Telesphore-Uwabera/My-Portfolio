@@ -11,19 +11,12 @@ const links = [
 ]
 
 export default function Navbar() {
-  const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
   const [active, setActive] = useState('')
   const [theme, setTheme] = useState<'light' | 'dark'>(() => {
     if (typeof document === 'undefined') return 'light'
     return (document.documentElement.getAttribute('data-theme') as 'light' | 'dark') || 'light'
   })
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24)
-    window.addEventListener('scroll', onScroll)
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [])
 
   useEffect(() => {
     const ids = links.map((l) => l.href.replace('#', ''))
@@ -51,11 +44,9 @@ export default function Navbar() {
 
   return (
     <header
-      className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
-        scrolled ? 'backdrop-blur-md bg-bg/80 border-b border-border' : 'bg-transparent'
-      }`}
+      className="sticky top-0 z-50 bg-transparent"
     >
-      <div className="container-x flex items-center justify-between h-16 md:h-20">
+      <div className="container-x flex items-center justify-between h-[100px]">
         <a href="#home" className="font-display font-bold text-lg tracking-tight">
           UT
         </a>
