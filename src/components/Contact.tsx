@@ -4,12 +4,12 @@ import SectionHeader from './SectionHeader'
 
 export default function Contact() {
   return (
-    <section id="contact" className="section">
+    <section id="contact" className="section min-h-screen flex items-center">
       <div className="container-x">
         <SectionHeader eyebrow="07 // contact" title="Let's Connect" subtitle="Available for freelance, full-time & DevOps consulting." />
 
-        <div className="grid lg:grid-cols-2 gap-8 mt-12">
-          <div>
+        <div className="grid lg:grid-cols-2 gap-8 items-center w-full">
+          <div className="lg:sticky lg:top-24">
             <div className="space-y-4">
               <a href="mailto:telesphore91073@gmail.com" className="card p-5 flex items-center gap-4 hover:border-border-strong">
                 <span className="h-10 w-10 inline-flex items-center justify-center rounded-xl bg-bg-soft border border-border shrink-0">
@@ -62,7 +62,7 @@ export default function Contact() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="card p-6 pb-2 space-y-4 self-start"
+            className="card p-6 pb-2 space-y-4 self-start flex flex-col justify-center"
           >
             <input type="hidden" name="form-name" value="contact" />
             <div className="grid sm:grid-cols-2 gap-4">
@@ -70,7 +70,7 @@ export default function Contact() {
               <input name="email" type="email" required placeholder="Your Email" className="input" />
             </div>
             <input name="subject" required placeholder="Subject" className="input" />
-            <textarea name="message" required placeholder="Message" rows={5} className="input resize-none" />
+            <textarea name="message" required placeholder="Message" rows={8} className="input resize-none flex-1 min-h-[140px]" />
             <div data-netlify-recaptcha="true" />
             <button type="submit" className="btn btn-primary w-full justify-center">
               <Send size={16} /> Send Message
