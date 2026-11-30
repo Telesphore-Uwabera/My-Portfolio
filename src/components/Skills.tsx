@@ -27,7 +27,7 @@ export default function Skills() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.6, delay: (i % 3) * 0.1 }}
-                card h-full p-6
+                className="card h-full p-6"
               >
                 <div className="flex items-center gap-3 mb-5">
                   <span className="h-10 w-10 inline-flex items-center justify-center rounded-xl bg-bg border border-border">

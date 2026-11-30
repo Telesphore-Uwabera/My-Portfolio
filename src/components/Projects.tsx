@@ -21,7 +21,7 @@ export default function Projects() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: (i % 3) * 0.08 }}
-              card h-full group overflow-hidden block
+              className="card h-full group overflow-hidden block"
             >
               <div className="relative aspect-[4/3] overflow-hidden">
                 <img
