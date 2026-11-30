@@ -149,7 +149,6 @@ export default function ProjectCard({
       href={project.url}
       target="_blank"
       rel="noopener noreferrer"
-      data-view="true"
       className={`group block ${className ?? ''}`}
     >
       <div
