@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion'
 import { Terminal, Users, Rocket, Layers, Award, GraduationCap, GitBranch, Globe, Server, Code, Shield } from 'lucide-react'
 import SectionHeader from './SectionHeader'
+import CountUp from './CountUp'
 
 const stats = [
   { icon: Users, value: '40+', label: 'Clients', desc: 'Startups & enterprises shipped.' },
@@ -38,7 +39,7 @@ export default function About() {
                 </span>
               </div>
               <div className="flex items-baseline gap-4 mb-3">
-                <span className="display text-6xl">3+</span>
+                <span className="display text-6xl"><CountUp value="3+" /></span>
                 <span className="text-xl font-medium">Years Production Experience</span>
               </div>
               <p className="text-fg-soft mb-6">Frontend, backend, cloud systems, Docker &amp; scalable APIs.</p>
@@ -70,7 +71,7 @@ export default function About() {
                 <span className="h-10 w-10 inline-flex items-center justify-center rounded-xl bg-bg-soft border border-border mb-4">
                   <s.icon size={18} />
                 </span>
-                <div className="display text-4xl mb-1">{s.value}</div>
+                <div className="display text-4xl mb-1"><CountUp value={s.value} /></div>
                 <h4 className="font-medium mb-1">{s.label}</h4>
                 <p className="text-sm text-fg-soft">{s.desc}</p>
               </motion.div>

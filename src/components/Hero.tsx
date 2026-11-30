@@ -1,11 +1,14 @@
-import { motion } from 'framer-motion'
+import { motion, useScroll, useTransform } from 'framer-motion'
 import { useEffect, useState } from 'react'
+import CountUp from './CountUp'
 import { ArrowDownRight, Download, Github, Linkedin, Twitter } from 'lucide-react'
 
 const roles = ['Full-Stack Developer', 'DevOps Engineer', 'Cloud Architect', 'UI/UX Designer']
 
 export default function Hero() {
   const [roleIdx, setRoleIdx] = useState(0)
+  const { scrollY } = useScroll()
+  const photoY = useTransform(scrollY, [0, 500], [0, 60])
   useEffect(() => {
     const id = setInterval(() => setRoleIdx((i) => (i + 1) % roles.length), 2200)
     return () => clearInterval(id)
@@ -130,6 +133,7 @@ export default function Hero() {
               initial={{ opacity: 0, scale: 0.96 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.8, delay: 0.3 }}
+              style={{ y: photoY }}
               className="relative"
             >
               <div className="card overflow-hidden">
@@ -147,7 +151,7 @@ export default function Hero() {
                   { v: '48+', l: 'Clients' },
                 ].map((s) => (
                   <div key={s.l} className="text-center">
-                    <div className="font-display font-bold text-xl">{s.v}</div>
+                    <div className="font-display font-bold text-xl"><CountUp value={s.v} /></div>
                     <div className="text-[10px] font-mono text-fg-muted uppercase tracking-wider">{s.l}</div>
                   </div>
                 ))}

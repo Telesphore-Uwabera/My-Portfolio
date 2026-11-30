@@ -121,7 +121,7 @@ body {
   border-radius: 16px;
   transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
 }
-.card:hover { border-color: var(--border-strong); }
+.card:hover { border-color: var(--border-strong); transform: translateY(-3px); box-shadow: var(--shadow); }
 
 .btn {
   display: inline-flex; align-items: center; gap: 0.5rem;

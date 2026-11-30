@@ -12,6 +12,7 @@ const links = [
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
+  const [active, setActive] = useState('')
   const [theme, setTheme] = useState<'light' | 'dark'>(() => {
     if (typeof document === 'undefined') return 'light'
     return (document.documentElement.getAttribute('data-theme') as 'light' | 'dark') || 'light'
@@ -21,6 +22,23 @@ export default function Navbar() {
     const onScroll = () => setScrolled(window.scrollY > 24)
     window.addEventListener('scroll', onScroll)
     return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+
+  useEffect(() => {
+    const ids = links.map((l) => l.href.replace('#', ''))
+    const obs = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) setActive(e.target.id)
+        })
+      },
+      { rootMargin: '-40% 0px -55% 0px' }
+    )
+    ids.forEach((id) => {
+      const el = document.getElementById(id)
+      if (el) obs.observe(el)
+    })
+    return () => obs.disconnect()
   }, [])
 
   const toggleTheme = () => {
@@ -44,7 +62,7 @@ export default function Navbar() {
 
         <nav className="hidden md:flex items-center gap-8">
           {links.map((l) => (
-            <a key={l.href} href={l.href} className="text-sm text-fg-soft hover:text-fg transition-colors">
+            <a key={l.href} href={l.href} className={`text-sm transition-colors ${active === l.href.replace("#","") ? "text-fg font-medium" : "text-fg-soft hover:text-fg"}`}>
               {l.label}
             </a>
           ))}
