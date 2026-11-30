@@ -41,7 +41,6 @@ export default function Footer() {
         </div>
         <div className="mt-8 pt-6 border-t border-border flex flex-col md:flex-row items-center justify-between gap-3 text-xs text-fg-muted font-mono">
           <span>© 2026 Telesphore Uwabera. All Rights Reserved.</span>
-          <span>Built with ♥ in Kigali.</span>
         </div>
       </div>
     </footer>
