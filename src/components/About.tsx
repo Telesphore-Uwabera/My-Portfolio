@@ -2,6 +2,7 @@ import { motion, useScroll, useTransform } from 'framer-motion'
 import { useRef } from 'react'
 import { ArrowUpRight } from 'lucide-react'
 import SectionHeader from './SectionHeader'
+import StickyNote from './StickyNote'
 
 export default function About() {
   const ref = useRef<HTMLElement>(null)
@@ -35,15 +36,8 @@ export default function About() {
               More about me <ArrowUpRight size={14} />
             </motion.a>
           </div>
-          <motion.div
-            initial={{ opacity: 0, scale: 0.96 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.52, ease: [0.22, 0.61, 0.36, 1] }}
-            style={{ y }}
-            className="card overflow-hidden aspect-[4/5]"
-          >
-            <img src="/images/Telesphore.webp" alt="Telesphore" className="h-full w-full object-cover grayscale" />
+          <motion.div style={{ y }} className="flex items-center justify-center">
+            <StickyNote index={0} rotate={-4} />
           </motion.div>
         </div>
       </div>

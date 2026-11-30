@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import SectionHeader from './SectionHeader'
+import StickyNote from './StickyNote'
 
 const items = [
   {
@@ -68,13 +69,13 @@ export default function Approach() {
             <AnimatePresence mode="wait">
               <motion.div
                 key={active}
-                initial={{ opacity: 0, scale: 0.98 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.98 }}
-                transition={{ duration: 0.4 }}
-                className="card overflow-hidden aspect-[4/3]"
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -12 }}
+                transition={{ duration: 0.52, ease: [0.22, 0.61, 0.36, 1] }}
+                className="flex items-center justify-center"
               >
-                <img src={items[active].img} alt={items[active].t} className="h-full w-full object-cover grayscale" />
+                <StickyNote index={active} rotate={active % 2 === 0 ? -3 : 4} />
               </motion.div>
             </AnimatePresence>
           </div>

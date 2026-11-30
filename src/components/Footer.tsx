@@ -12,7 +12,10 @@ export default function Footer() {
   return (
     <footer className="border-t border-border py-12">
       <div className="container-x flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-        <div className="font-display font-bold text-lg">UT</div>
+        <div className="flex items-center gap-3">
+          <span className="font-display font-bold text-lg">UT</span>
+          <span className="font-mono text-xs text-fg-muted">$ whoami → Kigali, RW</span>
+        </div>
         <div className="flex items-center gap-4">
           {socials.map((s) => (
             <a
@@ -28,7 +31,12 @@ export default function Footer() {
           ))}
         </div>
       </div>
-      <div className="container-x mt-8 pt-6 border-t border-border flex flex-col md:flex-row items-center justify-between gap-3 text-xs text-fg-muted font-mono">
+      <div className="container-x mt-6 flex flex-wrap gap-2">
+        {['React','Next.js','Node.js','Python','Docker','AWS'].map((t) => (
+          <span key={t} className="tag">{t}</span>
+        ))}
+      </div>
+      <div className="container-x mt-6 pt-6 border-t border-border flex flex-col md:flex-row items-center justify-between gap-3 text-xs text-fg-muted font-mono">
         <span>© 2026 UT</span>
         <a href="mailto:telesphore91073@gmail.com" className="hover:text-fg transition-colors">telesphore91073@gmail.com</a>
       </div>

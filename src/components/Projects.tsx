@@ -7,6 +7,9 @@ export default function Projects() {
   return (
     <section id="work" className="section">
       <div className="container-x">
+        <div className="flex items-center gap-3 mb-6">
+          <span className="font-mono text-xs text-fg-muted">$ ls ./work</span>
+        </div>
         <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-12">
           <SectionHeader eyebrow="04 / selected work" title="Selected work" subtitle="Selected projects / 01 to 11" />
           <a href="#work" className="font-mono text-xs text-fg-muted hover:text-fg uppercase tracking-wider">

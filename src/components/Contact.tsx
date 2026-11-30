@@ -11,6 +11,13 @@ export default function Contact() {
   return (
     <section id="contact" ref={ref} className="section min-h-screen flex items-center relative overflow-hidden">
       <div className="container-x w-full">
+        <div className="flex items-center gap-3 mb-6">
+          <span className="inline-flex items-center gap-2 font-mono text-xs px-3 py-1.5 rounded-full border border-border bg-bg-soft">
+            <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
+            Available for hire
+          </span>
+          <span className="font-mono text-xs text-fg-muted">$ contact --open</span>
+        </div>
         <SectionHeader eyebrow="07 / contact" title="Have something in mind?" subtitle="Tell me about your project and what you need help with." />
         <a href="mailto:telesphore91073@gmail.com" className="block font-display text-3xl md:text-5xl mt-8 hover:italic hover:font-serif transition-all">telesphore91073@gmail.com</a>
 
