@@ -27,10 +27,11 @@
   --bg-card: #ffffff;
   --fg: #101114;
   --fg-soft: #3c4148;
-  --fg-muted: #6d727a;
+  --fg-muted: #565c64;
   --border: rgba(0, 0, 0, 0.08);
   --border-strong: rgba(0, 0, 0, 0.28);
   --accent: #0c477f;
+  --cyan: #0c477f;
   --menu: #f5f5f2;
   --hair: rgba(0, 0, 0, 0.08);
   --ring: rgba(12, 71, 127, 0.35);
@@ -118,7 +119,10 @@ body {
     linear-gradient(to bottom, #000 10%, #000 42%, transparent 88%);
   mask-composite: intersect;
 }
-[data-theme="light"] .hero-glow { opacity: 0.55; }
+[data-theme="light"] .hero-glow {
+  opacity: 0.55;
+  background: linear-gradient(239deg, #e7eef6 8%, #c5d9ee 48%, #9ec4e6 100%);
+}
 
 .story-light {
   background: radial-gradient(45% 50% at 50% 42%, rgba(23, 193, 254, 0.28), rgba(12, 71, 127, 0.12) 46%, transparent 72%);
@@ -235,7 +239,7 @@ body {
   color: #141414;
 }
 .btn-blue {
-  background: linear-gradient(197deg, #0c477f 0%, #17c1fe 100%);
+  background: linear-gradient(197deg, #0c477f 0%, #0f78a8 100%);
   color: #fff;
 }
 .btn-blue:hover {
@@ -468,7 +472,7 @@ body {
   left: 0;
   right: 0;
   height: 16.7%;
-  background: #080d14;
+  background: var(--menu);
   transform-origin: right center;
 }
 

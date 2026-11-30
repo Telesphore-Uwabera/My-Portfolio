@@ -94,7 +94,7 @@ export default function Approach() {
                     className="group flex w-full items-baseline gap-5 border-b border-border py-4 text-left"
                   >
                     <span className={`w-8 shrink-0 text-sm ${selected ? 'text-cyan' : 'text-fg-muted'}`}>{item.n}</span>
-                    <span className={`display text-[clamp(1.8rem,3vw,2.6rem)] ${selected ? 'text-fg' : 'text-fg/45'}`}>
+                    <span className={`display text-[clamp(1.8rem,3vw,2.6rem)] ${selected ? 'text-fg' : 'text-fg-muted'}`}>
                       {item.t} <em><RollText text={item.em} /></em>
                     </span>
                   </button>
