@@ -11,7 +11,8 @@ export default function Contact() {
   return (
     <section id="contact" ref={ref} className="section min-h-screen flex items-center relative overflow-hidden">
       <div className="container-x w-full">
-        <SectionHeader eyebrow="07 // contact" title="Let's Connect" subtitle="Available for freelance, full-time & DevOps consulting." />
+        <SectionHeader eyebrow="07 / contact" title="Have something in mind?" subtitle="Tell me about your project and what you need help with." />
+        <a href="mailto:telesphore91073@gmail.com" className="block font-display text-3xl md:text-5xl mt-8 hover:italic transition-all">telesphore91073@gmail.com</a>
 
         <div className="grid lg:grid-cols-2 gap-8 items-center mt-12">
           <motion.div style={{ y: leftY }} className="space-y-4">

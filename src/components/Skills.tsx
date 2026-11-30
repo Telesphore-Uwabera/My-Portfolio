@@ -16,7 +16,7 @@ export default function Skills() {
   return (
     <section id="skills" className="section bg-bg-soft">
       <div className="container-x">
-        <SectionHeader eyebrow="02 // stack" title="Tech Stack" subtitle="Languages, frameworks & cloud tooling." />
+        <SectionHeader eyebrow="05 / stack" title="Tech stack." subtitle="Languages, frameworks & cloud tooling." />
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mt-12">
           {skillGroups.map((g, i) => {
             const Icon = iconMap[g.icon]

@@ -2,18 +2,18 @@ import { motion } from 'framer-motion'
 import SectionHeader from './SectionHeader'
 
 const steps = [
-  { n: '01', t: 'Discover', d: '≈ 1 week', desc: 'We meet the people who will use the product and choose the result that matters.' },
-  { n: '02', t: 'Plan', d: '≈ 1 week', desc: 'You receive the scope, cost and schedule, with a recommendation on what to build first.' },
-  { n: '03', t: 'Build', d: '2–4 weeks', desc: 'Try working software in your browser each week. Your feedback guides the next round.' },
-  { n: '04', t: 'Launch', d: '≈ 1 week', desc: 'We test the customer journey, train your team and agree how to measure the result.' },
+  { n: '01', t: 'It starts with', em: 'the brief.', d: 'I start with the brief: who is it for, what needs to change and what do we need to make?' },
+  { n: '02', t: 'A point', em: 'of view.', d: 'I explore type, colour and composition, then develop the chosen direction into an identity.' },
+  { n: '03', t: 'Made for', em: 'people.', d: 'I map out the journey, design the screens and connect them in a working prototype.' },
+  { n: '04', t: 'Ideas into', em: 'experiences.', d: 'Here’s what that looks like in my work.' },
 ]
 
 export default function Process() {
   return (
-    <section id="process" className="section">
+    <section id="process" className="section bg-bg-soft">
       <div className="container-x">
-        <SectionHeader eyebrow="05 // process" title="From first call to launch." subtitle="You agree the scope before development and try the work in your browser each week." />
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mt-12">
+        <SectionHeader eyebrow="03 / approach" title="What I do. How I work." />
+        <div className="grid md:grid-cols-2 gap-8 mt-12">
           {steps.map((s, i) => (
             <motion.div
               key={s.n}
@@ -21,14 +21,13 @@ export default function Process() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: i * 0.1 }}
-              className="card p-6 h-full"
+              className="card p-8 h-full"
             >
-              <div className="flex items-center justify-between mb-4">
-                <span className="font-mono text-xs text-fg-muted">{s.n}</span>
-                <span className="font-mono text-[10px] text-fg-muted uppercase tracking-wider">{s.d}</span>
-              </div>
-              <h3 className="font-display font-semibold text-2xl mb-3">{s.t}</h3>
-              <p className="text-sm text-fg-soft">{s.desc}</p>
+              <span className="font-mono text-xs text-fg-muted">{s.n}</span>
+              <h3 className="font-display font-semibold text-3xl md:text-4xl mt-3 mb-4">
+                {s.t} <span className="italic">{s.em}</span>
+              </h3>
+              <p className="text-fg-soft leading-relaxed">{s.d}</p>
             </motion.div>
           ))}
         </div>

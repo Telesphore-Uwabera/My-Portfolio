@@ -1,53 +1,78 @@
-import { motion } from 'framer-motion'
-import { ExternalLink } from 'lucide-react'
+import { useState } from 'react'
+import { motion, AnimatePresence } from 'framer-motion'
+import { ArrowUpRight } from 'lucide-react'
 import SectionHeader from './SectionHeader'
-import Tilt from './Tilt'
 import { projects } from '../data/projects'
 
 export default function Projects() {
-  const doubled = [...projects, ...projects]
-  return (
-    <section id="work" className="section bg-bg-soft">
-      <div className="container-x">
-        <SectionHeader eyebrow="04 // work" title="Featured Work" subtitle="Production platforms, SaaS & APIs." />
-      </div>
+  const [hovered, setHovered] = useState<number | null>(null)
 
-      <div className="mt-12 relative overflow-hidden group">
-        <div className="flex gap-6 w-max animate-[marquee_45s_linear_infinite] group-hover:[animation-play-state:paused]">
-          {doubled.map((p, i) => (
-            <Tilt key={`${p.name}-${i}`} className="shrink-0 w-[280px] sm:w-[320px]">
-              <motion.a
-                href={p.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: (i % projects.length) * 0.05 }}
-                className="card group/card overflow-hidden block h-full"
-              >
-                <div className="relative aspect-[4/3] overflow-hidden">
-                  <img
-                    src={p.image}
-                    alt={p.name}
-                    loading="lazy"
-                    className="h-full w-full object-contain p-6 grayscale transition-all duration-500 group-hover/card:grayscale-0 group-hover/card:scale-105"
-                  />
-                  <span className="absolute top-3 right-3 h-9 w-9 inline-flex items-center justify-center rounded-full bg-bg/80 backdrop-blur border border-border opacity-0 group-hover/card:opacity-100 transition-opacity">
-                    <ExternalLink size={14} />
-                  </span>
-                </div>
-                <div className="p-4 border-t border-border">
-                  <h4 className="font-medium text-sm">{p.name}</h4>
-                </div>
-              </motion.a>
-            </Tilt>
-          ))}
+  return (
+    <section id="work" className="section">
+      <div className="container-x">
+        <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-12">
+          <SectionHeader eyebrow="04 // work" title="Selected work" subtitle="Selected projects / 01 to 08" />
+          <a href="#work" className="font-mono text-xs text-fg-muted hover:text-fg uppercase tracking-wider">
+            View all work →
+          </a>
         </div>
 
-        {/* Edge fades */}
-        <div className="pointer-events-none absolute inset-y-0 left-0 w-24 bg-gradient-to-r from-bg-soft to-transparent" />
-        <div className="pointer-events-none absolute inset-y-0 right-0 w-24 bg-gradient-to-l from-bg-soft to-transparent" />
+        <div className="grid lg:grid-cols-2 gap-10 items-start">
+          <ul className="divide-y divide-border border-y border-border">
+            {projects.map((p, i) => (
+              <li key={p.name}>
+                <a
+                  href={p.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onMouseEnter={() => setHovered(i)}
+                  onMouseLeave={() => setHovered(null)}
+                  className="group flex items-center justify-between gap-6 py-6 transition-colors hover:bg-bg-soft px-2 -mx-2"
+                >
+                  <div className="flex items-baseline gap-6">
+                    <span className="font-mono text-xs text-fg-muted w-8">0{i + 1}</span>
+                    <div>
+                      <h3 className="font-display font-semibold text-xl md:text-2xl group-hover:italic transition-all">
+                        {p.name}
+                      </h3>
+                      <div className="flex flex-wrap gap-2 mt-2">
+                        <span className="tag">Web</span>
+                        <span className="tag">UX/UI</span>
+                      </div>
+                    </div>
+                  </div>
+                  <ArrowUpRight size={20} className="text-fg-muted group-hover:text-fg group-hover:rotate-45 transition-all shrink-0" />
+                </a>
+              </li>
+            ))}
+          </ul>
+
+          <div className="hidden lg:block sticky top-24 h-[420px]">
+            <AnimatePresence mode="wait">
+              {hovered !== null && (
+                <motion.div
+                  key={hovered}
+                  initial={{ opacity: 0, scale: 0.98 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.98 }}
+                  transition={{ duration: 0.3 }}
+                  className="h-full w-full flex items-center justify-center"
+                >
+                  <img
+                    src={projects[hovered].image}
+                    alt={projects[hovered].name}
+                    className="max-h-full max-w-full object-contain grayscale"
+                  />
+                </motion.div>
+              )}
+            </AnimatePresence>
+            {hovered === null && (
+              <div className="h-full w-full flex items-center justify-center text-fg-muted font-mono text-xs uppercase tracking-wider">
+                Hover a project
+              </div>
+            )}
+          </div>
+        </div>
       </div>
     </section>
   )
