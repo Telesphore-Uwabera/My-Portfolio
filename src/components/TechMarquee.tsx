@@ -1,21 +1,44 @@
-import { projects } from '../data/projects'
+const clients = [
+  'MediConnect',
+  'Kigali Safety OSH Training Center',
+  'Ark Design',
+  'SYPE Ministry',
+  'VESCO Water Materials Supply',
+  'TeleTech Solutions Ltd',
+  'Muhizi Construction & Design',
+  'House of Genius',
+  'Mpano Courier & Relocation Services',
+  'e-Cunga Portal',
+  'T&W Quantus LTD',
+  'FitMed',
+]
 
-export default function TechMarquee() {
-  const doubled = [...projects, ...projects]
+export default function LogoMarquee() {
+  const row = [...clients, ...clients]
   return (
-    <section className="border-y border-border py-8 overflow-hidden bg-bg">
-      <div className="flex whitespace-nowrap items-center w-max" style={{ animation: 'clients-scroll 45.5s linear infinite' }}>
-        {doubled.map((p, i) => (
-          <img
-            key={i}
-            src={p.image}
-            alt={p.name}
-            className="h-8 w-auto object-contain grayscale opacity-60 hover:opacity-100 hover:grayscale-0 transition-all"
-            style={{ margin: '0 35px' }}
-            loading="lazy"
-          />
-        ))}
+    <div className="border-t border-border py-9">
+      <div className="marquee-mask overflow-hidden">
+        <div
+          className="flex w-max items-center whitespace-nowrap"
+          style={{ animation: 'clients-scroll 55s linear infinite' }}
+        >
+          {row.map((name, i) => (
+            <span
+              key={`${name}-${i}`}
+              aria-hidden={i >= clients.length}
+              className={`mx-[35px] shrink-0 text-lg text-fg opacity-40 transition-opacity duration-300 hover:opacity-100 md:text-xl ${
+                i % 3 === 0
+                  ? 'font-serif italic tracking-tight'
+                  : i % 3 === 1
+                    ? 'font-display font-semibold uppercase tracking-tight'
+                    : 'font-display font-medium uppercase tracking-[0.12em]'
+              }`}
+            >
+              {name}
+            </span>
+          ))}
+        </div>
       </div>
-    </section>
+    </div>
   )
 }

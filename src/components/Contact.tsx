@@ -1,69 +1,88 @@
-import { useRef } from 'react'
-import { motion, useScroll, useTransform } from 'framer-motion'
-import { Mail, Phone, MapPin, Send } from 'lucide-react'
-import SectionHeader from './SectionHeader'
+import { motion } from 'framer-motion'
+import { ArrowUpRight, Send } from 'lucide-react'
+
+const details = [
+  { label: 'Email', value: 'telesphore91073@gmail.com', href: 'mailto:telesphore91073@gmail.com' },
+  { label: 'Phone', value: '+250 785 043 355', href: 'tel:+250785043355' },
+  { label: 'Location', value: 'Kigali, Rwanda' },
+  { label: 'Response', value: 'Within 24 hours' },
+]
 
 export default function Contact() {
-  const ref = useRef<HTMLElement>(null)
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] })
-  const leftY = useTransform(scrollYProgress, [0, 1], [-60, 60])
-
   return (
-    <section id="contact" ref={ref} className="section min-h-screen flex items-center relative overflow-hidden">
-      <div className="container-x w-full">
-        <div className="flex items-center gap-3 mb-6">
-          <span className="inline-flex items-center gap-2 font-mono text-xs px-3 py-1.5 rounded-full border border-border bg-bg-soft">
-            <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
-            Available for hire
-          </span>
-          <span className="font-mono text-xs text-fg-muted">$ contact --open</span>
+    <section id="contact" className="relative overflow-hidden border-t border-border">
+      <div className="container-x pb-20 pt-20 md:pb-28 md:pt-24">
+        <div className="mb-10 flex flex-wrap items-center gap-3">
+          <span className="font-mono text-[9px] uppercase tracking-[0.16em] text-fg-muted">$ contact --open</span>
         </div>
-        <SectionHeader eyebrow="07 / contact" title="Have something in mind?" subtitle="Tell me about your project and what you need help with." />
-        <a href="mailto:telesphore91073@gmail.com" className="block font-display text-3xl md:text-5xl mt-8 hover:italic hover:font-serif transition-all">telesphore91073@gmail.com</a>
 
-        <div className="grid lg:grid-cols-2 gap-8 items-center mt-12">
-          <motion.div style={{ y: leftY }} className="space-y-4">
-            <a href="mailto:telesphore91073@gmail.com" className="card p-5 flex items-center gap-4 hover:border-border-strong">
-              <span className="h-10 w-10 inline-flex items-center justify-center rounded-xl bg-bg-soft border border-border shrink-0">
-                <Mail size={18} />
-              </span>
-              <div>
-                <div className="text-xs font-mono text-fg-muted uppercase tracking-wider">Email</div>
-                <div className="font-medium">telesphore91073@gmail.com</div>
-              </div>
-            </a>
-            <a href="tel:+250785043355" className="card p-5 flex items-center gap-4 hover:border-border-strong">
-              <span className="h-10 w-10 inline-flex items-center justify-center rounded-xl bg-bg-soft border border-border shrink-0">
-                <Phone size={18} />
-              </span>
-              <div>
-                <div className="text-xs font-mono text-fg-muted uppercase tracking-wider">Phone</div>
-                <div className="font-medium">+250 785 043 355</div>
-              </div>
-            </a>
-            <div className="card p-5 flex items-center gap-4">
-              <span className="h-10 w-10 inline-flex items-center justify-center rounded-xl bg-bg-soft border border-border shrink-0">
-                <MapPin size={18} />
-              </span>
-              <div>
-                <div className="text-xs font-mono text-fg-muted uppercase tracking-wider">Location</div>
-                <div className="font-medium">Kigali, Rwanda</div>
-              </div>
-            </div>
-
-            <div className="card overflow-hidden">
-              <iframe
-                src="https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d4729.91392973596!2d30.165275574967044!3d-1.9710710980110935!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMcKwNTgnMTUuOSJTIDMwwrAxMCcwNC4zIkU!5e1!3m2!1sen!2srw!4v1761172180217!5m2!1sen!2srw"
-                width="100%"
-                height="220"
-                style={{ border: 0 }}
-                loading="lazy"
-                title="Kigali, Rwanda"
-              />
-            </div>
+        <div className="grid items-end gap-10 lg:grid-cols-12">
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, ease: [0.22, 0.61, 0.36, 1] }}
+            className="lg:col-span-9"
+          >
+            <h2 className="display text-[clamp(2.35rem,7.4vw,6.4rem)] leading-[0.95]">
+              Have something
+              <br />
+              <em>in mind?</em>
+            </h2>
+            <p className="mt-6 max-w-md leading-relaxed text-fg-soft">
+              Tell me about your project and what you need help with. I read every message
+              myself and reply with a clear next step.
+            </p>
           </motion.div>
 
-          <div className="lg:sticky lg:top-24">
+          <div className="flex lg:col-span-3 lg:justify-end">
+            <a
+              href="mailto:telesphore91073@gmail.com"
+              aria-label="Email Telesphore"
+              className="group inline-flex h-24 w-24 items-center justify-center border border-border-strong transition-colors duration-500 hover:border-fg hover:bg-fg hover:text-bg md:h-28 md:w-28"
+            >
+              <ArrowUpRight size={38} strokeWidth={1} className="transition-transform duration-500 group-hover:rotate-45" />
+            </a>
+          </div>
+        </div>
+
+        <motion.a
+          href="mailto:telesphore91073@gmail.com"
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.55, delay: 0.15, ease: [0.22, 0.61, 0.36, 1] }}
+          className="mt-10 inline-block border-b border-fg pb-1 text-xl tracking-tight transition-colors duration-300 hover:text-fg-soft md:text-3xl"
+        >
+          telesphore91073@gmail.com
+        </motion.a>
+
+        <div className="mt-16 grid gap-14 border-t border-border pt-12 lg:grid-cols-12 lg:gap-10">
+          <div className="lg:col-span-5">
+            <p className="eyebrow">Details</p>
+            <dl className="mt-6">
+              {details.map((d) => (
+                <div key={d.label} className="flex items-baseline justify-between gap-6 border-b border-border py-4">
+                  <dt className="font-mono text-[10px] uppercase tracking-[0.16em] text-fg-muted">{d.label}</dt>
+                  <dd className="text-sm text-fg-soft">
+                    {d.href ? (
+                      <a href={d.href} className="transition-colors hover:text-fg">{d.value}</a>
+                    ) : (
+                      d.value
+                    )}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+            <p className="mt-8 font-mono text-[10px] leading-relaxed text-fg-muted">
+              $ contact --open
+              <br />
+              → reply within 24h · Kigali (CAT)
+            </p>
+          </div>
+
+          <div className="lg:col-span-7">
+            <p className="eyebrow">Project form</p>
             <motion.form
               name="contact"
               method="POST"
@@ -73,19 +92,19 @@ export default function Contact() {
               initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.52, ease: [0.22, 0.61, 0.36, 1] }}
-              className="card p-6 pb-2 space-y-4 flex flex-col justify-center min-h-[420px]"
+              transition={{ duration: 0.55, ease: [0.22, 0.61, 0.36, 1] }}
+              className="mt-6"
             >
               <input type="hidden" name="form-name" value="contact" />
-              <div className="grid sm:grid-cols-2 gap-4">
-                <input name="name" required placeholder="Your Name" className="input" />
-                <input name="email" type="email" required placeholder="Your Email" className="input" />
+              <div className="grid gap-x-8 sm:grid-cols-2">
+                <input name="name" required placeholder="Your name" className="input" />
+                <input name="email" type="email" required placeholder="Your email" className="input" />
               </div>
-              <input name="subject" required placeholder="Subject" className="input" />
-              <textarea name="message" required placeholder="Message" className="input resize-none flex-1 min-h-[160px]" />
+              <input name="subject" required placeholder="Subject" className="input mt-2" />
+              <textarea name="message" required placeholder="Tell me about the project" className="input mt-2 min-h-[140px] resize-none" />
               <div data-netlify-recaptcha="true" />
-              <button type="submit" className="btn btn-primary w-full justify-center">
-                <Send size={16} /> Send Message
+              <button type="submit" className="btn btn-primary mt-8">
+                Send message <Send size={13} />
               </button>
             </motion.form>
           </div>

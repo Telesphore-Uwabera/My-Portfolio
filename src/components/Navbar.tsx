@@ -1,7 +1,5 @@
 import { useEffect, useState } from 'react'
 import { Menu, X, Sun, Moon, ArrowUpRight } from 'lucide-react'
-import { Github, Linkedin } from 'lucide-react'
-import XLogo from './XLogo'
 
 const links = [
   { href: '#work', label: 'Work' },
@@ -14,8 +12,8 @@ export default function Navbar() {
   const [open, setOpen] = useState(false)
   const [active, setActive] = useState('')
   const [theme, setTheme] = useState<'light' | 'dark'>(() => {
-    if (typeof document === 'undefined') return 'light'
-    return (document.documentElement.getAttribute('data-theme') as 'light' | 'dark') || 'light'
+    if (typeof document === 'undefined') return 'dark'
+    return (document.documentElement.getAttribute('data-theme') as 'light' | 'dark') || 'dark'
   })
 
   useEffect(() => {
@@ -43,41 +41,42 @@ export default function Navbar() {
   }
 
   return (
-    <header
-      className="sticky top-0 z-50 bg-transparent"
-    >
-      <div className="container-x flex items-center justify-between h-[100px]">
-        <a href="#home" className="font-display font-bold text-lg tracking-tight">
-          UT
+    <header className="sticky top-0 z-50 bg-transparent">
+      <div className="container-x relative flex h-[88px] items-center justify-between md:h-[100px]">
+        <a href="#home" className="font-display text-lg font-bold tracking-tight" aria-label="Telesphore Uwabera, home">
+          UT<span className="font-serif italic">.</span>
         </a>
 
-        <nav className="hidden md:flex items-center gap-8">
-          {links.map((l) => (
-            <a key={l.href} href={l.href} className={`relative text-sm transition-colors group ${active === l.href.replace('#', '') ? 'text-fg font-medium' : 'text-fg-soft hover:text-fg'}`}>
-              {l.label}
-              <span className={`absolute -bottom-1 left-0 h-px bg-fg transition-all duration-300 ${active === l.href.replace('#', '') ? 'w-full' : 'w-0 group-hover:w-full'}`} />
-            </a>
-          ))}
+        <nav className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-1 border border-border bg-bg/50 px-1.5 py-1.5 backdrop-blur-md md:flex">
+          {links.map((l) => {
+            const isActive = active === l.href.replace('#', '')
+            return (
+              <a
+                key={l.href}
+                href={l.href}
+                className={`px-3.5 py-2 font-mono text-[10px] uppercase tracking-[0.16em] transition-colors duration-300 ${
+                  isActive ? 'text-fg' : 'text-fg-soft hover:text-fg'
+                }`}
+              >
+                {l.label}
+              </a>
+            )
+          })}
         </nav>
 
-        <div className="flex items-center gap-3">
-          <div className="hidden md:flex items-center gap-2 text-fg-soft">
-            <a href="https://github.com/Telesphore-Uwabera" target="_blank" rel="noopener noreferrer" aria-label="GitHub" className="hover:text-fg transition-colors"><Github size={16} /></a>
-            <a href="https://www.linkedin.com/in/telesphoreuwabera/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="hover:text-fg transition-colors"><Linkedin size={16} /></a>
-            <a href="https://x.com/Tecyyyyyy" target="_blank" rel="noopener noreferrer" aria-label="X" className="hover:text-fg transition-colors"><XLogo size={16} /></a>
-          </div>
+        <div className="flex items-center gap-2">
           <button
             onClick={toggleTheme}
             aria-label="Toggle theme"
-            className="h-9 w-9 inline-flex items-center justify-center rounded-full border border-border hover:bg-bg-soft transition-colors"
+            className="inline-flex h-10 w-10 items-center justify-center border border-border text-fg-soft transition-colors hover:border-fg hover:text-fg"
           >
-            {theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}
+            {theme === 'dark' ? <Sun size={15} /> : <Moon size={15} />}
           </button>
-          <a href="#contact" className="hidden md:inline-flex btn btn-primary text-sm !py-2 !px-4">
-            Start a project <ArrowUpRight size={14} />
+          <a href="#contact" className="btn btn-primary hidden md:inline-flex">
+            Start a project <ArrowUpRight size={13} />
           </a>
           <button
-            className="md:hidden h-9 w-9 inline-flex items-center justify-center rounded-full border border-border"
+            className="inline-flex h-10 w-10 items-center justify-center border border-border md:hidden"
             onClick={() => setOpen((v) => !v)}
             aria-label="Menu"
           >
@@ -87,20 +86,20 @@ export default function Navbar() {
       </div>
 
       {open && (
-        <div className="md:hidden border-t border-border bg-bg">
-          <div className="container-x py-4 flex flex-col gap-3">
+        <div className="border-y border-border bg-bg md:hidden">
+          <div className="container-x flex flex-col py-4">
             {links.map((l) => (
               <a
                 key={l.href}
                 href={l.href}
                 onClick={() => setOpen(false)}
-                className="text-base text-fg-soft hover:text-fg py-1"
+                className="border-b border-border py-3 font-mono text-xs uppercase tracking-[0.16em] text-fg-soft hover:text-fg"
               >
                 {l.label}
               </a>
             ))}
-            <a href="#contact" onClick={() => setOpen(false)} className="btn btn-primary w-fit mt-2">
-              Start a project
+            <a href="#contact" onClick={() => setOpen(false)} className="btn btn-primary mt-4 w-fit">
+              Start a project <ArrowUpRight size={13} />
             </a>
           </div>
         </div>

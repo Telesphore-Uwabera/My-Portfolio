@@ -1,64 +1,68 @@
 import { motion } from 'framer-motion'
-import { ArrowUpRight, Download, Github, Linkedin } from 'lucide-react'
-import XLogo from './XLogo'
+import { ArrowUpRight } from 'lucide-react'
+import LogoMarquee from './TechMarquee'
 
 export default function Hero() {
   return (
-    <section id="home" className="relative min-h-screen flex flex-col justify-center pt-12 pb-12 overflow-hidden">
-      <div className="container-x">
-        <motion.h1
-          initial={{ opacity: 0, y: 40 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-          className="display text-[clamp(2.5rem,5vw,4.5rem)] mb-6"
-        >
-          I’m Telesphore.
-        </motion.h1>
-
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.52, delay: 0.2, ease: [0.22, 0.61, 0.36, 1] }}
-          className="text-lg md:text-2xl text-fg-soft max-w-2xl mb-8 leading-relaxed"
-        >
-          Full-Stack Developer &amp; DevOps Engineer. Based in Kigali, working worldwide.
-          I build websites, apps and cloud platforms.
-        </motion.p>
-
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.52, delay: 0.3, ease: [0.22, 0.61, 0.36, 1] }}
-          className="flex flex-wrap items-center gap-3 mb-10"
-        >
-          <a href="#contact" className="btn btn-primary">
-            Start a project <ArrowUpRight size={16} />
-          </a>
-          <a href="/UWABERA Telesphore CV.pdf" download className="btn btn-ghost">
-            <Download size={16} /> Download CV
-          </a>
-          <div className="flex items-center gap-2 ml-2">
-            {[
-              { href: 'https://github.com/Telesphore-Uwabera', icon: Github, label: 'GitHub' },
-              { href: 'https://www.linkedin.com/in/telesphoreuwabera/', icon: Linkedin, label: 'LinkedIn' },
-              { href: 'https://x.com/Tecyyyyyy', icon: XLogo, label: 'X' },
-            ].map((s) => (
-              <a
-                key={s.label}
-                href={s.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={s.label}
-                className="h-10 w-10 inline-flex items-center justify-center rounded-full border border-border hover:bg-bg-soft transition-colors"
+    <section id="home" className="relative flex min-h-[calc(100svh-100px)] flex-col overflow-hidden">
+      <div className="flex flex-1 items-center justify-center px-6 py-16">
+        <div className="w-full max-w-4xl text-center">
+          <h1 className="display text-[clamp(2.35rem,7vw,5.6rem)]">
+            <span className="block overflow-hidden pb-1">
+              <motion.span
+                className="block"
+                initial={{ y: '115%' }}
+                animate={{ y: 0 }}
+                transition={{ duration: 0.95, ease: [0.22, 1, 0.36, 1] }}
               >
-                <s.icon size={16} />
-              </a>
-            ))}
-          </div>
-        </motion.div>
+                I’m Telesphore,
+              </motion.span>
+            </span>
+            <span className="block overflow-hidden pb-2">
+              <motion.span
+                className="block"
+                initial={{ y: '115%' }}
+                animate={{ y: 0 }}
+                transition={{ duration: 0.95, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+              >
+                aka <em>UT.</em>
+              </motion.span>
+            </span>
+          </h1>
 
+          <motion.p
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.5, ease: [0.22, 0.61, 0.36, 1] }}
+            className="mx-auto mt-7 max-w-xl text-base leading-relaxed text-fg-soft md:text-lg"
+          >
+            Full-Stack Developer &amp; DevOps Engineer. Based in Kigali, working worldwide.
+            I build websites, apps and cloud platforms.
+          </motion.p>
 
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.65, ease: [0.22, 0.61, 0.36, 1] }}
+            className="mt-9 flex flex-wrap items-center justify-center gap-3"
+          >
+            <a href="#contact" className="btn btn-primary">
+              Start a project <ArrowUpRight size={13} />
+            </a>
+            <a href="/UWABERA Telesphore CV.pdf" download className="btn btn-ghost">
+              Download CV
+            </a>
+          </motion.div>
+        </div>
       </div>
+
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.8, delay: 0.9 }}
+      >
+        <LogoMarquee />
+      </motion.div>
     </section>
   )
 }
