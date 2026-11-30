@@ -57,7 +57,6 @@ export default function Navbar() {
       <div className="container-x flex items-center justify-between h-16 md:h-20">
         <a href="#home" className="flex items-center gap-2 font-display font-bold text-lg tracking-tight">
           <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-fg text-bg text-xs font-mono">UT</span>
-          <span className="hidden sm:inline">Telesphore Uwabera</span>
         </a>
 
         <nav className="hidden md:flex items-center gap-8">
