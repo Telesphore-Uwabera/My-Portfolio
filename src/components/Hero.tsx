@@ -156,16 +156,6 @@ export default function Hero() {
           </div>
         </div>
 
-        {/* Rotating roles hint */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1.2 }}
-          className="mt-16 flex items-center gap-2 text-xs font-mono text-fg-muted"
-        >
-          <span className="h-px w-8 bg-border-strong" />
-          scroll to explore
-        </motion.div>
       </div>
 
       {/* hidden roles for screen readers */}
