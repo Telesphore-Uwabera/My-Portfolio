@@ -25,17 +25,17 @@ export default function Projects() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: (i % 3) * 0.08 }}
-              className="card group overflow-hidden block"
+              className="group block"
             >
               <div className="relative aspect-[4/3] overflow-hidden">
                 <img
                   src={p.image}
                   alt={p.name}
                   loading="lazy"
-                  className="h-full w-full object-contain p-6 grayscale transition-all duration-500 group-hover:grayscale-0 group-hover:scale-105"
+                  className="h-full w-full object-cover grayscale transition-all duration-700 group-hover:grayscale-0 group-hover:scale-105"
                 />
               </div>
-              <div className="p-4 border-t border-border">
+              <div className="pt-5">
                 <div className="flex flex-wrap gap-2 mb-3">
                   {p.tags.map((t) => (
                     <span key={t} className="tag">{t}</span>
