@@ -62,7 +62,7 @@ export default function Contact() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="card p-6 space-y-4 self-start"
+            className="card p-6 pb-4 space-y-4 self-start"
           >
             <input type="hidden" name="form-name" value="contact" />
             <div className="grid sm:grid-cols-2 gap-4">
