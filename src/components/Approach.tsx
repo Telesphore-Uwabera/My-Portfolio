@@ -7,7 +7,7 @@ const items = [
     n: '01',
     t: 'UX/UI design',
     d: 'I organise content and user journeys, then design the screens in Figma. Interactive prototypes show how navigation, content and actions fit together before development begins.',
-    img: '/images/Telesphore.webp',
+    img: '/images/vesco-logo.webp',
   },
   {
     n: '02',

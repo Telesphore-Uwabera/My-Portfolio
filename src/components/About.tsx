@@ -1,10 +1,14 @@
-import { motion } from 'framer-motion'
+import { motion, useScroll, useTransform } from 'framer-motion'
+import { useRef } from 'react'
 import { ArrowUpRight } from 'lucide-react'
 import SectionHeader from './SectionHeader'
 
 export default function About() {
+  const ref = useRef<HTMLElement>(null)
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] })
+  const y = useTransform(scrollYProgress, [0, 1], [40, -40])
   return (
-    <section id="about" className="section">
+    <section id="about" ref={ref} className="section">
       <div className="container-x">
         <div className="grid lg:grid-cols-2 gap-12 items-center">
           <div>
@@ -36,6 +40,7 @@ export default function About() {
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
+            style={{ y }}
             className="card overflow-hidden aspect-[4/5]"
           >
             <img src="/images/Telesphore.webp" alt="Telesphore" className="h-full w-full object-cover grayscale" />

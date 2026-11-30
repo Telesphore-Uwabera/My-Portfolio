@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { motion, AnimatePresence } from 'framer-motion'
 import SectionHeader from './SectionHeader'
 
@@ -39,15 +40,13 @@ export default function Testimonials() {
               <div className="font-medium">{reviews[i].author}</div>
               <div className="text-sm text-fg-soft">{reviews[i].role}</div>
             </div>
-            <div className="flex gap-2">
-              {reviews.map((_, idx) => (
-                <button
-                  key={idx}
-                  onClick={() => setI(idx)}
-                  aria-label={`Review ${idx + 1}`}
-                  className={`h-2 w-8 rounded-full transition-colors ${idx === i ? 'bg-fg' : 'bg-border-strong'}`}
-                />
-              ))}
+            <div className="flex items-center gap-3">
+              <button onClick={() => setI((i - 1 + reviews.length) % reviews.length)} aria-label="Previous review" className="h-9 w-9 inline-flex items-center justify-center rounded-full border border-border hover:bg-bg-soft transition-colors">
+                <ChevronLeft size={16} />
+              </button>
+              <button onClick={() => setI((i + 1) % reviews.length)} aria-label="Next review" className="h-9 w-9 inline-flex items-center justify-center rounded-full border border-border hover:bg-bg-soft transition-colors">
+                <ChevronRight size={16} />
+              </button>
             </div>
           </div>
         </div>
