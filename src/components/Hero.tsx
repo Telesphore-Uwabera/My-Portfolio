@@ -10,7 +10,7 @@ export default function Hero() {
           initial={{ opacity: 0, y: 40 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-          className="display text-[12vw] sm:text-[9vw] lg:text-[7rem] mb-6"
+          className="display text-[clamp(2.5rem,5vw,4.5rem)] mb-6"
         >
           I’m Telesphore.
         </motion.h1>
