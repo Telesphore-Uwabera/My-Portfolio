@@ -22,9 +22,7 @@ export default function Hero() {
           transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
           className="display text-[12vw] sm:text-[9vw] lg:text-[7rem] mb-6"
         >
-          I’m Telesphore,
-          <br />
-          aka <span className="italic">UT.</span>
+          I’m Telesphore.
         </motion.h1>
 
         <motion.p
