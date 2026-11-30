@@ -1,7 +1,7 @@
 export type Project = { name: string; image: string; imageDark?: string; url: string; year: string; tags: string[] }
 
 export const projects: Project[] = [
-  { name: 'MediConnect', image: '/images/logos/clean/mediconnect-dark.webp', url: 'https://mediconnect.rw/', year: '2026', tags: ['Web', 'Mobile', 'Health'] },
+  { name: 'MediConnect', image: '/images/logos/clean/mediconnect-dark.webp', url: 'https://mediconnectnow.com/', year: '2026', tags: ['Web', 'Mobile', 'Health'] },
   { name: 'Kigali Safety OSH Training Center', image: '/images/logos/clean/ksoshtc.webp', url: 'https://www.kigalisafetytraining.com/', year: '2025', tags: ['Web', 'UX/UI'] },
   { name: 'Ark Design', image: '/images/logos/clean/ark-black.webp', imageDark: '/images/logos/clean/ark-white.webp', url: 'https://inyubako.com/', year: '2025', tags: ['Web', 'UX/UI'] },
   { name: 'SYPE Ministry', image: '/images/logos/clean/sype.webp', url: 'https://www.sypeministry.org/', year: '2025', tags: ['Web', 'UX/UI'] },
