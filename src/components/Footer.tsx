@@ -16,7 +16,6 @@ export default function Footer() {
           <div>
             <div className="flex items-center gap-2 font-display font-bold text-lg">
               <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-fg text-bg text-xs font-mono">UT</span>
-              Telesphore Uwabera
             </div>
             <p className="text-sm text-fg-soft mt-2 max-w-md">
               Full-Stack Engineer &amp; DevOps specialist based in Kigali, Rwanda.
