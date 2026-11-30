@@ -2,7 +2,6 @@ import Navbar from './components/Navbar'
 import PageBackdrop from './components/PageBackdrop'
 import PageTransition from './components/PageTransition'
 import SmoothScroll from './components/SmoothScroll'
-import ViewCursor from './components/ViewCursor'
 import SocialRail from './components/SocialRail'
 import Hero from './components/Hero'
 import About from './components/About'
@@ -18,7 +17,6 @@ export default function App() {
       <div className="relative min-h-screen bg-bg text-fg">
         <PageBackdrop />
         <SmoothScroll />
-        <ViewCursor />
         <div className="relative z-10">
           <Navbar />
           <SocialRail />

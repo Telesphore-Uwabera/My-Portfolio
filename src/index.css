@@ -329,40 +329,6 @@ body {
 [data-theme="light"] .tile-mask span { background: var(--bg); }
 .tile-mask.is-on span { opacity: 0; }
 
-.view-cursor {
-  position: fixed;
-  top: 0;
-  left: 0;
-  z-index: 70;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  pointer-events: none;
-  opacity: 0;
-  will-change: transform;
-}
-.view-cursor-arrow {
-  display: grid;
-  place-items: center;
-  width: 38px;
-  height: 38px;
-  background: #17c1fe;
-  color: #04131c;
-}
-.view-cursor-label {
-  display: grid;
-  place-items: center;
-  height: 38px;
-  padding: 0 14px;
-  background: #f5f5f2;
-  color: #141414;
-  font-size: 15px;
-  font-weight: 500;
-}
-@media (hover: hover) and (pointer: fine) {
-  [data-view] { cursor: none; }
-}
-
 .page-transition {
   position: fixed;
   inset: 0;
