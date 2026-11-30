@@ -61,8 +61,9 @@ export default function Navbar() {
 
         <nav className="hidden md:flex items-center gap-8">
           {links.map((l) => (
-            <a key={l.href} href={l.href} className={`text-sm transition-colors ${active === l.href.replace("#","") ? "text-fg font-medium" : "text-fg-soft hover:text-fg"}`}>
+            <a key={l.href} href={l.href} className={`relative text-sm transition-colors group ${active === l.href.replace("#","") ? "text-fg font-medium" : "text-fg-soft hover:text-fg"}`}>
               {l.label}
+              <span className={`absolute -bottom-1 left-0 h-px bg-fg transition-all duration-300 ${active === l.href.replace("#","") ? "w-full" : "w-0 group-hover:w-full"}`} />
             </a>
           ))}
         </nav>

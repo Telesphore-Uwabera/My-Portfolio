@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion'
 import { ExternalLink } from 'lucide-react'
 import SectionHeader from './SectionHeader'
+import Tilt from './Tilt'
 import { projects } from '../data/projects'
 
 export default function Projects() {
@@ -10,6 +11,7 @@ export default function Projects() {
         <SectionHeader eyebrow="04 // work" title="Featured Work" subtitle="Production platforms, SaaS & APIs." />
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-12">
           {projects.map((p, i) => (
+            <Tilt key={p.name}>
             <motion.a
               key={p.name}
               href={p.url}
@@ -37,6 +39,7 @@ export default function Projects() {
                 <h4 className="font-medium text-sm">{p.name}</h4>
               </div>
             </motion.a>
+            </Tilt>
           ))}
         </div>
       </div>

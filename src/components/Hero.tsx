@@ -52,14 +52,20 @@ export default function Hero() {
             </motion.div>
 
             <motion.h1
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.15 }}
               className="display text-[14vw] sm:text-[10vw] lg:text-[7.5rem] mb-4"
             >
-              Telesphore
-              <br />
-              Uwabera
+              {['Telesphore', 'Uwabera'].map((word, wi) => (
+                <motion.span
+                  key={word}
+                  initial={{ opacity: 0, y: 40 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.8, delay: 0.15 + wi * 0.15, ease: [0.22, 1, 0.36, 1] }}
+                  className="inline-block"
+                >
+                  {word}
+                  {wi === 0 && <br />}
+                </motion.span>
+              ))}
             </motion.h1>
 
             <motion.div
