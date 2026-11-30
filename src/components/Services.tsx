@@ -37,14 +37,9 @@ export default function Services() {
                 </div>
                 <h3 className="font-display font-semibold text-xl mb-2">{s.title}</h3>
                 <p className="text-sm text-fg-soft mb-4">{s.desc}</p>
-                <ul className="space-y-2 mt-auto">
-                  {s.items.map((it) => (
-                    <li key={it} className="flex items-center gap-2 text-sm text-fg-soft">
-                      <span className="h-1 w-1 rounded-full bg-fg-muted" />
-                      {it}
-                    </li>
-                  ))}
-                </ul>
+                <div className="mt-auto pt-4 border-t border-border">
+                  <span className="font-mono text-[10px] text-fg-muted uppercase tracking-wider">Outcome-driven delivery</span>
+                </div>
                 {s.featured && (
                   <a href="#contact" className="btn btn-primary mt-6 w-fit text-sm !py-2 !px-4">
                     Start a project <ArrowRight size={14} />

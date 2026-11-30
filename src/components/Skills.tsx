@@ -35,14 +35,11 @@ export default function Skills() {
                   </span>
                   <h3 className="font-display font-semibold text-lg">{g.title}</h3>
                 </div>
-                <ul className="space-y-4">
+                <div className="flex flex-wrap gap-2">
                   {g.items.map((it) => (
-                    <li key={it.name} className="border-t border-border pt-3 first:border-t-0 first:pt-0">
-                      <div className="font-medium text-sm">{it.name}</div>
-                      <div className="text-xs text-fg-soft mt-0.5">{it.desc}</div>
-                    </li>
+                    <span key={it.name} className="tag" title={it.desc}>{it.name}</span>
                   ))}
-                </ul>
+                </div>
               </motion.div>
             )
           })}
