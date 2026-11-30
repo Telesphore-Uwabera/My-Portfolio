@@ -66,7 +66,7 @@ export default function Contact() {
               initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
+              transition={{ duration: 0.52, ease: [0.22, 0.61, 0.36, 1] }}
               className="card p-6 pb-2 space-y-4 flex flex-col justify-center min-h-[420px]"
             >
               <input type="hidden" name="form-name" value="contact" />

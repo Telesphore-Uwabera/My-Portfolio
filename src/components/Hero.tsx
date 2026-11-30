@@ -18,7 +18,7 @@ export default function Hero() {
         <motion.p
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.2 }}
+          transition={{ duration: 0.52, delay: 0.2, ease: [0.22, 0.61, 0.36, 1] }}
           className="text-lg md:text-2xl text-fg-soft max-w-2xl mb-8 leading-relaxed"
         >
           Full-Stack Developer &amp; DevOps Engineer. Based in Kigali, working worldwide.
@@ -28,7 +28,7 @@ export default function Hero() {
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.3 }}
+          transition={{ duration: 0.52, delay: 0.3, ease: [0.22, 0.61, 0.36, 1] }}
           className="flex flex-wrap items-center gap-3 mb-10"
         >
           <a href="#contact" className="btn btn-primary">

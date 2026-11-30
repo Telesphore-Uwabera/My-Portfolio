@@ -17,7 +17,7 @@ export default function About() {
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.7 }}
+              transition={{ duration: 0.52, ease: [0.22, 0.61, 0.36, 1] }}
               className="text-lg text-fg-soft leading-relaxed mt-6"
             >
               At sixteen, I wanted to build something of my own. I opened a code editor and
@@ -29,7 +29,7 @@ export default function About() {
               initial={{ opacity: 0, y: 12 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: 0.2 }}
+              transition={{ duration: 0.52, delay: 0.2, ease: [0.22, 0.61, 0.36, 1] }}
               className="inline-flex items-center gap-2 mt-6 font-mono text-xs uppercase tracking-wider hover:gap-3 transition-all"
             >
               More about me <ArrowUpRight size={14} />
@@ -39,7 +39,7 @@ export default function About() {
             initial={{ opacity: 0, scale: 0.96 }}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
+            transition={{ duration: 0.52, ease: [0.22, 0.61, 0.36, 1] }}
             style={{ y }}
             className="card overflow-hidden aspect-[4/5]"
           >

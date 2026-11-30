@@ -16,7 +16,7 @@ export default function SectionHeader({ eyebrow, title, subtitle }: { eyebrow: s
         initial={{ opacity: 0, y: 24 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
-        transition={{ duration: 0.7, delay: 0.1 }}
+        transition={{ duration: 0.52, delay: 0.1, ease: [0.22, 0.61, 0.36, 1] }}
         className="display text-4xl md:text-6xl mb-4"
       >
         {title}
@@ -26,7 +26,7 @@ export default function SectionHeader({ eyebrow, title, subtitle }: { eyebrow: s
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.2 }}
+          transition={{ duration: 0.52, delay: 0.2, ease: [0.22, 0.61, 0.36, 1] }}
           className="text-lg text-fg-soft"
         >
           {subtitle}

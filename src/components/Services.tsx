@@ -26,7 +26,7 @@ export default function Services() {
                 initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: (i % 3) * 0.1 }}
+                transition={{ duration: 0.52, delay: (i % 3) * 0.1, ease: [0.22, 0.61, 0.36, 1] }}
                 className={`card p-6 h-full flex flex-col ${s.featured ? 'md:col-span-2 lg:col-span-1' : ''}`}
               >
                 <div className="flex items-center justify-between mb-5">

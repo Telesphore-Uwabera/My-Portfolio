@@ -18,7 +18,7 @@ export default function Process() {
               initial={{ opacity: 0, y: 32 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.7, delay: i * 0.05 }}
+              transition={{ duration: 0.52, delay: i * 0.05, ease: [0.22, 0.61, 0.36, 1] }}
               className="grid md:grid-cols-12 gap-6 items-start"
             >
               <span className="md:col-span-2 font-mono text-xs text-fg-muted pt-2">{s.n}</span>

@@ -24,7 +24,7 @@ export default function Projects() {
               initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: (i % 3) * 0.08 }}
+              transition={{ duration: 0.52, delay: (i % 3) * 0.08, ease: [0.22, 0.61, 0.36, 1] }}
               className="group block"
             >
               <div className="relative aspect-[4/3] overflow-hidden">
