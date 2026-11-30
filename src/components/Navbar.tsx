@@ -69,6 +69,10 @@ export default function Navbar() {
 
   const follow = (href: string) => {
     setOpen(false)
+    // The open menu stops Lenis. scrollTo is ignored while it is stopped, and
+    // start() resets any scroll already in progress, so resume before navigating.
+    document.body.style.overflow = ''
+    window.__lenis?.start()
     go(href)
   }
 
