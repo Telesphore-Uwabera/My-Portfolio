@@ -1,4 +1,4 @@
-import { Github, Linkedin, Instagram, Facebook } from 'lucide-react'
+import { Facebook, Github, Instagram, Linkedin } from 'lucide-react'
 import XLogo from './XLogo'
 
 const socials = [
@@ -11,7 +11,7 @@ const socials = [
 
 export default function SocialRail() {
   return (
-    <aside className="fixed left-5 top-1/2 z-40 hidden -translate-y-1/2 flex-col items-center gap-2 lg:flex">
+    <aside className="fixed left-[clamp(12px,1.4vw,22px)] top-1/2 z-40 hidden -translate-y-1/2 flex-col gap-3.5 lg:flex">
       {socials.map((s) => (
         <a
           key={s.label}
@@ -19,15 +19,11 @@ export default function SocialRail() {
           target="_blank"
           rel="noopener noreferrer"
           aria-label={s.label}
-          className="inline-flex h-10 w-10 items-center justify-center border border-border bg-bg/40 text-fg-soft backdrop-blur-sm transition-colors duration-300 hover:border-fg hover:text-fg"
+          className="inline-flex h-[52px] w-[52px] items-center justify-center border border-white/30 bg-white/[0.04] text-fg backdrop-blur-md transition-all duration-300 hover:translate-x-1 hover:border-cyan hover:text-cyan"
         >
-          <s.icon size={15} />
+          <s.icon size={16} />
         </a>
       ))}
-      <span className="mt-3 h-16 w-px bg-border" aria-hidden="true" />
-      <span className="vertical-rl font-mono text-[9px] uppercase tracking-[0.28em] text-fg-muted">
-        Kigali · RW
-      </span>
     </aside>
   )
 }

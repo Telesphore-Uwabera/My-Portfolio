@@ -1,8 +1,8 @@
-import { motion, useScroll, useTransform } from 'framer-motion'
-import { useRef } from 'react'
+import { motion } from 'framer-motion'
 import { ArrowUpRight } from 'lucide-react'
+import RollText from './RollText'
 import SectionHeader from './SectionHeader'
-import { NoteStack } from './StickyNote'
+import { EASE_OUT } from '../lib/motion'
 
 const facts = [
   ['Based in', 'Kigali, Rwanda'],
@@ -12,57 +12,49 @@ const facts = [
 ]
 
 export default function About() {
-  const ref = useRef<HTMLElement>(null)
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] })
-  const y = useTransform(scrollYProgress, [0, 1], [36, -36])
-
   return (
-    <section id="about" ref={ref} className="section border-t border-border">
+    <section id="about" className="section scroll-mt-24 border-t border-border">
       <div className="container-x">
-        <div className="grid items-center gap-16 lg:grid-cols-12 lg:gap-10">
-          <div className="lg:col-span-6">
+        <div className="grid gap-10 lg:grid-cols-12">
+          <p className="eyebrow lg:col-span-3">02 / behind</p>
+          <div className="lg:col-span-8 lg:col-start-4">
             <SectionHeader
-              eyebrow="02 / behind"
-              title={<>It started with a <em>line of code.</em></>}
+              eyebrow=""
+              title={<>It started with<br /><em>a line of code.</em></>}
             />
             <motion.p
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 26 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.52, ease: [0.22, 0.61, 0.36, 1] }}
-              className="mt-6 text-lg leading-relaxed text-fg-soft"
+              viewport={{ once: true, margin: '0px 0px -8% 0px' }}
+              transition={{ duration: 0.9, ease: EASE_OUT }}
+              className="mt-8 max-w-[780px] text-lg leading-[1.45] text-fg-muted md:text-[21px]"
             >
               At sixteen, I wanted to build something of my own. I opened a code editor and
               never really closed it. Today, I work on interfaces, APIs and cloud platforms
               under the same curiosity that started it all.
             </motion.p>
-
-            <dl className="mt-10 border-t border-border">
-              {facts.map(([label, value]) => (
-                <div key={label} className="flex items-baseline justify-between gap-6 border-b border-border py-3.5">
-                  <dt className="font-mono text-[10px] uppercase tracking-[0.18em] text-fg-muted">{label}</dt>
-                  <dd className="text-sm text-fg-soft">{value}</dd>
-                </div>
-              ))}
-            </dl>
-
             <motion.a
               href="https://www.linkedin.com/in/telesphoreuwabera/"
               target="_blank"
               rel="noopener noreferrer"
-              initial={{ opacity: 0, y: 12 }}
+              initial={{ opacity: 0, y: 18 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.52, delay: 0.2, ease: [0.22, 0.61, 0.36, 1] }}
-              className="mt-8 inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] transition-all hover:gap-3"
+              transition={{ duration: 0.8, delay: 0.1, ease: EASE_OUT }}
+              className="btn btn-blue mt-8"
             >
-              More about me <ArrowUpRight size={14} />
+              <RollText text="More about me" /> <ArrowUpRight size={16} />
             </motion.a>
-          </div>
 
-          <motion.div style={{ y }} className="lg:col-span-6">
-            <NoteStack />
-          </motion.div>
+            <dl className="mt-12 grid gap-x-10 sm:grid-cols-2">
+              {facts.map(([label, value]) => (
+                <div key={label} className="flex items-baseline justify-between gap-6 border-b border-border py-3.5">
+                  <dt className="eyebrow">{label}</dt>
+                  <dd className="text-sm text-fg-soft">{value}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
         </div>
       </div>
     </section>

@@ -1,42 +1,51 @@
 import { motion } from 'framer-motion'
 import type { ReactNode } from 'react'
+import { EASE_OUT } from '../lib/motion'
 
 export default function SectionHeader({
   eyebrow,
   title,
   subtitle,
+  size = 'md',
 }: {
   eyebrow: string
   title: ReactNode
   subtitle?: ReactNode
+  size?: 'md' | 'lg'
 }) {
+  const titleClass = size === 'lg'
+    ? 'text-[clamp(2.6rem,5.4vw,4.85rem)]'
+    : 'text-[clamp(2.4rem,4.4vw,3.6rem)]'
+
   return (
-    <div className="max-w-3xl">
-      <motion.div
-        initial={{ opacity: 0, y: 12 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.52, ease: [0.22, 0.61, 0.36, 1] }}
-        className="eyebrow mb-4"
-      >
-        {eyebrow}
-      </motion.div>
+    <div>
+      {eyebrow ? (
+        <motion.p
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '0px 0px -8% 0px' }}
+          transition={{ duration: 0.9, ease: EASE_OUT }}
+          className="eyebrow"
+        >
+          {eyebrow}
+        </motion.p>
+      ) : null}
       <motion.h2
         initial={{ opacity: 0, y: 26 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.62, delay: 0.08, ease: [0.22, 0.61, 0.36, 1] }}
-        className="display text-[clamp(2.4rem,5.5vw,4.4rem)]"
+        viewport={{ once: true, margin: '0px 0px -8% 0px' }}
+        transition={{ duration: 0.9, delay: 0.06, ease: EASE_OUT }}
+        className={`display mt-4 ${titleClass}`}
       >
         {title}
       </motion.h2>
       {subtitle && (
         <motion.p
-          initial={{ opacity: 0, y: 16 }}
+          initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.52, delay: 0.18, ease: [0.22, 0.61, 0.36, 1] }}
-          className="mt-5 max-w-xl text-base leading-relaxed text-fg-soft md:text-lg"
+          viewport={{ once: true, margin: '0px 0px -8% 0px' }}
+          transition={{ duration: 0.9, delay: 0.12, ease: EASE_OUT }}
+          className="mt-5 max-w-xl text-base leading-[1.45] text-fg-soft md:text-lg"
         >
           {subtitle}
         </motion.p>

@@ -1,8 +1,11 @@
-import { useState } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
+import { useEffect, useRef, useState } from 'react'
+import { motion, useScroll, useTransform } from 'framer-motion'
 import { ArrowUpRight } from 'lucide-react'
-import SectionHeader from './SectionHeader'
-import StickyNote, { workNotes } from './StickyNote'
+import { projects } from '../data/projects'
+import ProjectCard from './ProjectCard'
+import RollText from './RollText'
+import { EASE_OUT } from '../lib/motion'
+import { useSiteNav } from './PageTransition'
 
 const items = [
   {
@@ -10,100 +13,117 @@ const items = [
     t: 'UX/UI',
     em: 'design',
     d: 'I organise content and user journeys, then design the screens in Figma. Interactive prototypes show how navigation, content and actions fit together before development begins.',
-    tags: ['Figma', 'Prototyping', 'Design systems'],
-    note: workNotes[0],
+    project: projects[0],
   },
   {
     n: '02',
     t: 'Art',
     em: 'direction',
     d: 'I explore type, colour and composition, then develop the chosen direction into a visual identity that feels considered across every screen.',
-    tags: ['Identity', 'Type', 'Composition'],
-    note: workNotes[1],
+    project: projects[2],
   },
   {
     n: '03',
     t: 'Web',
     em: 'development',
     d: 'I build the website with modern tooling, focused on performance and maintainability — then ship it with a clean release process.',
-    tags: ['React', 'TypeScript', 'DevOps'],
-    note: workNotes[2],
+    project: projects[5],
   },
 ]
 
 export default function Approach() {
   const [active, setActive] = useState(0)
+  const buttons = useRef<Array<HTMLButtonElement | null>>([])
+  const ref = useRef<HTMLElement>(null)
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] })
+  const glowY = useTransform(scrollYProgress, [0, 1], [40, -70])
+  const current = items[active]
+  const { go } = useSiteNav()
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (!buttons.current.some((button) => button === document.activeElement)) return
+      if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return
+      e.preventDefault()
+      const next = e.key === 'ArrowDown' ? (active + 1) % items.length : (active + items.length - 1) % items.length
+      setActive(next)
+      buttons.current[next]?.focus()
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [active])
+
   return (
-    <section id="approach" className="section border-t border-border">
-      <div className="container-x">
-        <SectionHeader
-          eyebrow="04 / my approach"
-          title={<>What I do. <em>How I work.</em></>}
-          subtitle="I design interfaces and visual identities. Depending on the project, I can work on the Figma designs, the art direction or build the website too."
-        />
+    <section id="approach" ref={ref} className="section relative scroll-mt-24 overflow-hidden border-t border-border">
+      <motion.div aria-hidden="true" className="section-glow pointer-events-none absolute inset-0" style={{ y: glowY }} />
+      <div className="container-x relative">
+        <div className="grid gap-10 lg:grid-cols-12 lg:gap-x-10">
+          <div className="lg:col-span-6">
+            <p className="eyebrow">03 / my approach</p>
+            <h2 className="display mt-4 text-[clamp(2.7rem,5.6vw,4.9rem)]">
+              What I do.
+              <br />
+              <em>How I work.</em>
+            </h2>
+          </div>
+          <p className="max-w-md text-lg leading-relaxed text-fg-soft lg:col-span-5 lg:col-start-8 lg:pt-14">
+            I design interfaces and visual identities. Depending on the project, I can work on the Figma designs, the art direction or build the website too.
+          </p>
 
-        <div className="mt-14 grid gap-14 lg:grid-cols-12 lg:gap-10">
-          <div className="lg:col-span-7">
-            <div role="tablist" aria-label="Design disciplines" className="border-t border-border">
-              {items.map((it, i) => (
-                <button
-                  key={it.n}
-                  role="tab"
-                  aria-selected={active === i}
-                  onClick={() => setActive(i)}
-                  className="group flex w-full items-center justify-between gap-6 border-b border-border py-5 text-left"
-                >
-                  <span className="flex items-baseline gap-4 sm:gap-6">
-                    <span className="font-mono text-[10px] tracking-[0.16em] text-fg-muted">/{it.n}</span>
-                    <span
-                      className={`display text-[clamp(1.7rem,3.4vw,2.7rem)] transition-colors duration-300 ${
-                        active === i ? 'text-fg' : 'text-fg-muted group-hover:text-fg-soft'
-                      }`}
-                    >
-                      {it.t} <em>{it.em}</em>
-                    </span>
-                  </span>
-                  <ArrowUpRight
-                    size={18}
-                    className={`shrink-0 transition-all duration-300 ${
-                      active === i ? 'rotate-0 text-fg' : 'rotate-45 text-fg-muted'
-                    }`}
-                  />
-                </button>
-              ))}
-            </div>
-
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={active}
-                initial={{ opacity: 0, y: 14 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -14 }}
-                transition={{ duration: 0.45, ease: [0.22, 0.61, 0.36, 1] }}
-                className="mt-8"
-              >
-                <p className="max-w-xl leading-relaxed text-fg-soft">{items[active].d}</p>
-                <div className="mt-5 flex flex-wrap gap-2">
-                  {items[active].tags.map((t) => (
-                    <span key={t} className="tag">{t}</span>
-                  ))}
-                </div>
-              </motion.div>
-            </AnimatePresence>
+          <div className="lg:col-span-6 lg:row-start-2">
+            <ProjectCard project={current.project} index={active} />
           </div>
 
-          <div className="flex items-center justify-center lg:col-span-5 lg:sticky lg:top-28 lg:h-fit">
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={active}
-                initial={{ opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -16 }}
-                transition={{ duration: 0.5, ease: [0.22, 0.61, 0.36, 1] }}
+          <div className="lg:col-span-5 lg:col-start-8 lg:row-start-2">
+            <div role="tablist" aria-label="Disciplines" className="border-t border-border">
+              {items.map((item, i) => {
+                const selected = active === i
+                return (
+                  <button
+                    key={item.n}
+                    ref={(node) => { buttons.current[i] = node }}
+                    role="tab"
+                    type="button"
+                    id={`approach-tab-${i}`}
+                    aria-selected={selected}
+                    aria-controls="approach-panel"
+                    tabIndex={selected ? 0 : -1}
+                    onMouseEnter={() => setActive(i)}
+                    onFocus={() => setActive(i)}
+                    onClick={() => setActive(i)}
+                    className="group flex w-full items-baseline gap-5 border-b border-border py-4 text-left"
+                  >
+                    <span className={`w-8 shrink-0 text-sm ${selected ? 'text-cyan' : 'text-fg-muted'}`}>{item.n}</span>
+                    <span className={`display text-[clamp(1.8rem,3vw,2.6rem)] ${selected ? 'text-fg' : 'text-fg/45'}`}>
+                      {item.t} <em><RollText text={item.em} /></em>
+                    </span>
+                  </button>
+                )
+              })}
+            </div>
+
+            <motion.div
+              id="approach-panel"
+              role="tabpanel"
+              aria-labelledby={`approach-tab-${active}`}
+              key={active}
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.45, ease: EASE_OUT }}
+              className="mt-8"
+            >
+              <p className="max-w-md leading-relaxed text-fg-soft">{current.d}</p>
+              <a
+                href="#work"
+                onClick={(e) => {
+                  e.preventDefault()
+                  go('#work')
+                }}
+                className="btn btn-blue mt-8"
               >
-                <StickyNote note={items[active].note} rotate={active % 2 === 0 ? -3 : 4} />
-              </motion.div>
-            </AnimatePresence>
+                <RollText text="Explore my approach" /> <ArrowUpRight size={16} />
+              </a>
+            </motion.div>
           </div>
         </div>
       </div>
