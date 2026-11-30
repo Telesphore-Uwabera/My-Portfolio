@@ -1,7 +1,8 @@
 import { motion, useScroll, useTransform } from 'framer-motion'
 import { useEffect, useState } from 'react'
 import CountUp from './CountUp'
-import { ArrowDownRight, Download, Github, Linkedin, Twitter } from 'lucide-react'
+import { ArrowDownRight, Download, Github, Linkedin } from 'lucide-react'
+import XLogo from './XLogo'
 
 const roles = ['Full-Stack Developer', 'DevOps Engineer', 'Cloud Architect', 'UI/UX Designer']
 
@@ -100,7 +101,7 @@ export default function Hero() {
                 {[
                   { href: 'https://github.com/Telesphore-Uwabera', icon: Github, label: 'GitHub' },
                   { href: 'https://www.linkedin.com/in/telesphoreuwabera/', icon: Linkedin, label: 'LinkedIn' },
-                  { href: 'https://x.com/Tecyyyyyy', icon: Twitter, label: 'X' },
+                  { href: 'https://x.com/Tecyyyyyy', icon: XLogo, label: 'X' },
                 ].map((s) => (
                   <a
                     key={s.label}
@@ -146,7 +147,7 @@ export default function Hero() {
               </div>
               <div className="absolute -bottom-4 -left-4 card bg-bg px-4 py-3 flex gap-6">
                 {[
-                  { v: '4+', l: 'Years' },
+                  { v: '3+', l: 'Years' },
                   { v: '56+', l: 'Projects' },
                   { v: '48+', l: 'Clients' },
                 ].map((s) => (

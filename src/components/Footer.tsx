@@ -1,10 +1,11 @@
-import { Github, Linkedin, Twitter, Instagram, Facebook, Mail } from 'lucide-react'
+import { Github, Linkedin, Instagram, Facebook, Mail } from 'lucide-react'
+import XLogo from './XLogo'
 
 export default function Footer() {
   const socials = [
     { href: 'https://github.com/Telesphore-Uwabera', icon: Github, label: 'GitHub' },
     { href: 'https://www.linkedin.com/in/telesphoreuwabera/', icon: Linkedin, label: 'LinkedIn' },
-    { href: 'https://x.com/Tecyyyyyy', icon: Twitter, label: 'X' },
+    { href: 'https://x.com/Tecyyyyyy', icon: XLogo, label: 'X' },
     { href: 'https://www.instagram.com/uwaberatelesphore/', icon: Instagram, label: 'Instagram' },
     { href: 'https://www.facebook.com/TelesphoreUWABERA/', icon: Facebook, label: 'Facebook' },
   ]
