@@ -21,7 +21,7 @@ export default function Projects() {
               transition={{ duration: 0.6, delay: (i % 3) * 0.08 }}
               className="card group overflow-hidden block"
             >
-              <div className="relative aspect-[4/3] overflow-hidden bg-bg">
+              <div className="relative aspect-[4/3] overflow-hidden">
                 <img
                   src={p.image}
                   alt={p.name}
