@@ -6,15 +6,6 @@ export default function Hero() {
   return (
     <section id="home" className="relative min-h-screen flex flex-col justify-center pt-24 pb-12 overflow-hidden">
       <div className="container-x">
-        <motion.p
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="font-mono text-xs text-fg-muted mb-8 tracking-wider uppercase"
-        >
-          Portfolio — 2026
-        </motion.p>
-
         <motion.h1
           initial={{ opacity: 0, y: 40 }}
           animate={{ opacity: 1, y: 0 }}

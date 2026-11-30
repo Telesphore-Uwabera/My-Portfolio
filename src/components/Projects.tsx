@@ -30,7 +30,7 @@ export default function Projects() {
                   className="group flex items-center justify-between gap-6 py-6 transition-colors hover:bg-bg-soft px-2 -mx-2"
                 >
                   <div className="flex items-baseline gap-6">
-                    <span className="font-mono text-xs text-fg-muted w-8">0{i + 1}</span>
+                    <span className="font-mono text-xs text-fg-muted w-8">{String(i + 1).padStart(2, '0')}</span>
                     <div>
                       <h3 className="font-display font-semibold text-xl md:text-2xl group-hover:italic transition-all">
                         {p.name}

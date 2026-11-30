@@ -1,5 +1,4 @@
 import { motion } from 'framer-motion'
-import SectionHeader from './SectionHeader'
 
 const steps = [
   { n: '01', t: 'It starts with', em: 'curiosity.', d: 'I start with the brief: who is it for, what needs to change and what do we need to make?' },
@@ -12,8 +11,7 @@ export default function Process() {
   return (
     <section id="process" className="section bg-bg-soft">
       <div className="container-x">
-        <SectionHeader eyebrow="03 / approach" title="What I do. How I work." />
-        <div className="mt-12 space-y-16">
+        <div className="mt-4 space-y-16">
           {steps.map((s, i) => (
             <motion.div
               key={s.n}
