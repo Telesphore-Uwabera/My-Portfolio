@@ -1,50 +1,83 @@
-import { motion } from 'framer-motion'
+import { useState } from 'react'
+import { motion, AnimatePresence } from 'framer-motion'
 import SectionHeader from './SectionHeader'
 
 const items = [
-  { n: '01', t: 'UX/UI design', d: 'I organise content and user journeys, then design the screens in Figma. Interactive prototypes show how navigation, content and actions fit together before development begins.' },
-  { n: '02', t: 'Art direction', d: 'I explore type, colour and composition, then develop the chosen direction into a visual identity.' },
-  { n: '03', t: 'Web development', d: 'I build the website with modern tooling, focused on performance and maintainability.' },
+  {
+    n: '01',
+    t: 'UX/UI design',
+    d: 'I organise content and user journeys, then design the screens in Figma. Interactive prototypes show how navigation, content and actions fit together before development begins.',
+    img: '/images/Telesphore.webp',
+  },
+  {
+    n: '02',
+    t: 'Art direction',
+    d: 'I explore type, colour and composition, then develop the chosen direction into a visual identity.',
+    img: '/images/ArkDesign.webp',
+  },
+  {
+    n: '03',
+    t: 'Web development',
+    d: 'I build the website with modern tooling, focused on performance and maintainability.',
+    img: '/images/e-Cunga-logo.webp',
+  },
 ]
 
 export default function Approach() {
+  const [active, setActive] = useState(0)
   return (
     <section id="approach" className="section">
       <div className="container-x">
-        <SectionHeader eyebrow="03 / approach" title="What I do. How I work." />
+        <SectionHeader eyebrow="03 / my approach" title="What I do. How I work." subtitle="I design interfaces and visual identities. Depending on the project, I can work on the Figma designs, the art direction or build the website too." />
         <div className="grid lg:grid-cols-2 gap-10 items-start mt-12">
-          <div className="space-y-10">
-            {items.map((it, i) => (
-              <motion.div
-                key={it.n}
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: i * 0.1 }}
-                className="border-t border-border pt-6"
-              >
-                <div className="flex items-baseline gap-4 mb-3">
+          <div>
+            <div role="tablist" aria-label="Design disciplines" className="flex flex-col gap-2">
+              {items.map((it, i) => (
+                <button
+                  key={it.n}
+                  role="tab"
+                  aria-selected={active === i}
+                  onClick={() => setActive(i)}
+                  className={`text-left px-4 py-4 border-b border-border transition-colors flex items-baseline gap-4 ${
+                    active === i ? 'text-fg' : 'text-fg-soft hover:text-fg'
+                  }`}
+                >
                   <span className="font-mono text-xs text-fg-muted">{it.n}</span>
-                  <h3 className="font-display font-semibold text-2xl italic">{it.t}</h3>
-                </div>
-                <p className="text-fg-soft leading-relaxed pl-8">{it.d}</p>
-              </motion.div>
-            ))}
+                  <span className="font-display font-semibold text-2xl italic">{it.t}</span>
+                </button>
+              ))}
+            </div>
+            <AnimatePresence mode="wait">
+              <motion.p
+                key={active}
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -12 }}
+                transition={{ duration: 0.4 }}
+                className="text-fg-soft leading-relaxed mt-8 pl-4"
+              >
+                {items[active].d}
+              </motion.p>
+            </AnimatePresence>
+            <a href="#approach" className="inline-flex items-center gap-2 mt-6 font-mono text-xs uppercase tracking-wider hover:gap-3 transition-all">
+              Explore my approach →
+            </a>
           </div>
-          <motion.div
-            initial={{ opacity: 0, scale: 0.96 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
-            className="grid grid-cols-2 gap-4 sticky top-24"
-          >
-            <div className="card overflow-hidden aspect-[3/4]">
-              <img src="/images/Telesphore.webp" alt="" className="h-full w-full object-cover grayscale" />
-            </div>
-            <div className="card overflow-hidden aspect-[3/4] mt-8">
-              <img src="/images/ArkDesign.webp" alt="" className="h-full w-full object-cover grayscale" />
-            </div>
-          </motion.div>
+
+          <div className="sticky top-24">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={active}
+                initial={{ opacity: 0, scale: 0.98 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.98 }}
+                transition={{ duration: 0.4 }}
+                className="card overflow-hidden aspect-[4/3]"
+              >
+                <img src={items[active].img} alt={items[active].t} className="h-full w-full object-cover grayscale" />
+              </motion.div>
+            </AnimatePresence>
+          </div>
         </div>
       </div>
     </section>
