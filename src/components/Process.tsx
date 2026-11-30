@@ -23,7 +23,7 @@ export default function Process() {
             >
               <span className="md:col-span-2 font-mono text-xs text-fg-muted pt-2">{s.n}</span>
               <h3 className="md:col-span-4 font-display font-semibold text-3xl md:text-5xl leading-tight">
-                {s.t} <span className="italic">{s.em}</span>
+                {s.t} <span className="italic font-serif">{s.em}</span>
               </h3>
               <p className="md:col-span-6 text-fg-soft leading-relaxed md:pt-2">{s.d}</p>
             </motion.div>

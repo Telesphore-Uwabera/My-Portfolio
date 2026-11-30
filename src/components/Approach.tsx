@@ -43,7 +43,7 @@ export default function Approach() {
                   }`}
                 >
                   <span className="font-mono text-xs text-fg-muted">{it.n}</span>
-                  <span className="font-display font-semibold text-2xl italic">{it.t}</span>
+                  <span className="font-display font-semibold text-2xl italic font-serif">{it.t}</span>
                 </button>
               ))}
             </div>

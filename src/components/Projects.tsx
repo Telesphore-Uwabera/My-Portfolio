@@ -42,7 +42,7 @@ export default function Projects() {
                   ))}
                 </div>
                 <div className="flex items-center justify-between gap-4">
-                  <h3 className="font-display font-semibold text-lg group-hover:italic transition-all">{p.name}</h3>
+                  <h3 className="font-display font-semibold text-lg group-hover:italic group-hover:font-serif transition-all">{p.name}</h3>
                   <div className="flex items-center gap-2 shrink-0">
                     <span className="font-mono text-xs text-fg-muted">{p.year}</span>
                     <ArrowUpRight size={16} className="text-fg-muted group-hover:text-fg group-hover:rotate-45 transition-all" />
