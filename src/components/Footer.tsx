@@ -42,7 +42,7 @@ export default function Footer() {
       <div className="container-edge relative pb-8 pt-10">
         <p className="wordmark">UWABERA</p>
 
-        <div className="mt-10 grid gap-8 border-t border-[#303238] pt-6 text-sm text-fg-muted md:grid-cols-3 md:items-center">
+        <div className="mt-10 grid gap-8 border-t border-border-strong pt-6 text-sm text-fg-muted md:grid-cols-3 md:items-center">
           <p>© {new Date().getFullYear()} Telesphore Uwabera</p>
           <ul className="flex flex-wrap gap-x-5 gap-y-2 md:justify-center">
             {socials.map(([label, href]) => (

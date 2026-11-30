@@ -41,7 +41,7 @@ export default function Contact() {
           </div>
         </div>
 
-        <p className="mt-8 max-w-md text-[#bbc5cd]">
+        <p className="mt-8 max-w-md text-fg-soft">
           Tell me about your project and what you need help with. I read every message
           myself and reply with a clear next step.
         </p>

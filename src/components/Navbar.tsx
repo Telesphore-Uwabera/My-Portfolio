@@ -91,7 +91,7 @@ export default function Navbar() {
           />
         </a>
 
-        <nav className="absolute left-1/2 hidden h-[50px] -translate-x-1/2 items-center gap-1 border border-white/30 bg-white/[0.02] px-2 backdrop-blur-[10px] md:flex">
+        <nav className="absolute left-1/2 hidden h-[50px] -translate-x-1/2 items-center gap-1 border border-border-strong bg-bg/50 px-2 backdrop-blur-[10px] md:flex">
           {links.map((l) => {
             const isActive = active === l.href.replace('#', '')
             return (
@@ -170,7 +170,7 @@ export default function Navbar() {
                     initial={{ opacity: 0, y: 12 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.18 + i * 0.05, duration: 0.4, ease: EASE_OUT }}
-                    className="border-b border-white/10 py-4 text-[clamp(2rem,8vw,2.6rem)] font-medium uppercase tracking-tight"
+                    className="border-b border-border py-4 text-[clamp(2rem,8vw,2.6rem)] font-medium uppercase tracking-tight text-fg transition-colors hover:text-cyan"
                   >
                     {l.label}
                   </motion.a>
@@ -183,12 +183,12 @@ export default function Navbar() {
                     href={href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex h-12 min-w-12 items-center justify-center border border-white/30 px-3 text-sm"
+                    className="inline-flex h-12 min-w-12 items-center justify-center border border-border-strong px-3 text-sm text-fg transition-colors hover:border-cyan hover:text-cyan"
                   >
                     {label}
                   </a>
                 ))}
-                <button type="button" onClick={toggleTheme} className="inline-flex h-12 items-center border border-white/30 px-3 text-sm">
+                <button type="button" onClick={toggleTheme} className="inline-flex h-12 items-center border border-border-strong px-3 text-sm text-fg transition-colors hover:border-cyan hover:text-cyan">
                   {theme === 'dark' ? 'Light' : 'Dark'}
                 </button>
               </div>

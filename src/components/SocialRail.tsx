@@ -19,7 +19,7 @@ export default function SocialRail() {
           target="_blank"
           rel="noopener noreferrer"
           aria-label={s.label}
-          className="inline-flex h-[52px] w-[52px] items-center justify-center border border-white/30 bg-white/[0.04] text-fg backdrop-blur-md transition-all duration-300 hover:translate-x-1 hover:border-cyan hover:text-cyan"
+          className="inline-flex h-[52px] w-[52px] items-center justify-center border border-border-strong bg-bg/70 text-fg backdrop-blur-md transition-all duration-300 hover:translate-x-1 hover:border-cyan hover:text-cyan"
         >
           <s.icon size={16} />
         </a>
