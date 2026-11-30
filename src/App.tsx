@@ -5,7 +5,8 @@ import BackToTop from './components/BackToTop'
 import Hero from './components/Hero'
 import TechMarquee from './components/TechMarquee'
 import About from './components/About'
-import Skills from './components/Skills'
+import Approach from './components/Approach'
+import Awards from './components/Awards'
 import Process from './components/Process'
 import Projects from './components/Projects'
 import Testimonials from './components/Testimonials'
@@ -14,7 +15,7 @@ import Footer from './components/Footer'
 
 export default function App() {
   return (
-    <div className="min-h-screen bg-bg text-fg noise">
+    <div className="min-h-screen bg-bg text-fg">
       <ScrollProgress />
       <Cursor />
       <Navbar />
@@ -24,9 +25,10 @@ export default function App() {
         <TechMarquee />
         <About />
         <Process />
-        <Skills />
+        <Approach />
         <Projects />
         <Testimonials />
+        <Awards />
         <Contact />
       </main>
       <Footer />

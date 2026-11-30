@@ -1,6 +1,5 @@
 import { motion } from 'framer-motion'
 import { ArrowUpRight, Download, Github, Linkedin } from 'lucide-react'
-import CountUp from './CountUp'
 import XLogo from './XLogo'
 
 export default function Hero() {
@@ -67,23 +66,7 @@ export default function Hero() {
           </div>
         </motion.div>
 
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.5 }}
-          className="flex flex-wrap gap-6 text-sm text-fg-muted font-mono"
-        >
-          {[
-            { v: '3+', l: 'Years' },
-            { v: '56+', l: 'Projects' },
-            { v: '48+', l: 'Clients' },
-          ].map((s) => (
-            <div key={s.l} className="flex items-baseline gap-2">
-              <span className="text-fg font-display font-bold text-2xl"><CountUp value={s.v} /></span>
-              <span className="uppercase tracking-wider text-xs">{s.l}</span>
-            </div>
-          ))}
-        </motion.div>
+
       </div>
     </section>
   )

@@ -1,11 +1,12 @@
 import { useEffect, useState } from 'react'
-import { Menu, X, Sun, Moon } from 'lucide-react'
+import { Menu, X, Sun, Moon, ArrowUpRight } from 'lucide-react'
+import { Github, Linkedin } from 'lucide-react'
+import XLogo from './XLogo'
 
 const links = [
-  { href: '#about', label: 'About' },
-  { href: '#skills', label: 'Stack' },
-  { href: '#services', label: 'Services' },
   { href: '#work', label: 'Work' },
+  { href: '#about', label: 'About' },
+  { href: '#approach', label: 'Approach' },
   { href: '#contact', label: 'Contact' },
 ]
 
@@ -55,20 +56,25 @@ export default function Navbar() {
       }`}
     >
       <div className="container-x flex items-center justify-between h-16 md:h-20">
-        <a href="#home" className="flex items-center gap-2 font-display font-bold text-lg tracking-tight">
-          <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-fg text-bg text-xs font-mono">UT</span>
+        <a href="#home" className="font-display font-bold text-lg tracking-tight">
+          UT
         </a>
 
         <nav className="hidden md:flex items-center gap-8">
           {links.map((l) => (
-            <a key={l.href} href={l.href} className={`relative text-sm transition-colors group ${active === l.href.replace("#","") ? "text-fg font-medium" : "text-fg-soft hover:text-fg"}`}>
+            <a key={l.href} href={l.href} className={`relative text-sm transition-colors group ${active === l.href.replace('#', '') ? 'text-fg font-medium' : 'text-fg-soft hover:text-fg'}`}>
               {l.label}
-              <span className={`absolute -bottom-1 left-0 h-px bg-fg transition-all duration-300 ${active === l.href.replace("#","") ? "w-full" : "w-0 group-hover:w-full"}`} />
+              <span className={`absolute -bottom-1 left-0 h-px bg-fg transition-all duration-300 ${active === l.href.replace('#', '') ? 'w-full' : 'w-0 group-hover:w-full'}`} />
             </a>
           ))}
         </nav>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-3">
+          <div className="hidden md:flex items-center gap-2 text-fg-soft">
+            <a href="https://github.com/Telesphore-Uwabera" target="_blank" rel="noopener noreferrer" aria-label="GitHub" className="hover:text-fg transition-colors"><Github size={16} /></a>
+            <a href="https://www.linkedin.com/in/telesphoreuwabera/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="hover:text-fg transition-colors"><Linkedin size={16} /></a>
+            <a href="https://x.com/Tecyyyyyy" target="_blank" rel="noopener noreferrer" aria-label="X" className="hover:text-fg transition-colors"><XLogo size={16} /></a>
+          </div>
           <button
             onClick={toggleTheme}
             aria-label="Toggle theme"
@@ -77,7 +83,7 @@ export default function Navbar() {
             {theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}
           </button>
           <a href="#contact" className="hidden md:inline-flex btn btn-primary text-sm !py-2 !px-4">
-            Let's Talk
+            Start a project <ArrowUpRight size={14} />
           </a>
           <button
             className="md:hidden h-9 w-9 inline-flex items-center justify-center rounded-full border border-border"
@@ -103,7 +109,7 @@ export default function Navbar() {
               </a>
             ))}
             <a href="#contact" onClick={() => setOpen(false)} className="btn btn-primary w-fit mt-2">
-              Let's Talk
+              Start a project
             </a>
           </div>
         </div>

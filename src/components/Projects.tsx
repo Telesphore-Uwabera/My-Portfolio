@@ -36,11 +36,11 @@ export default function Projects() {
                         {p.name}
                       </h3>
                       <div className="flex flex-wrap gap-2 mt-2">
-                        <span className="tag">Web</span>
-                        <span className="tag">UX/UI</span>
+                        {p.tags.map((t) => <span key={t} className="tag">{t}</span>)}
                       </div>
                     </div>
                   </div>
+                  <span className="font-mono text-xs text-fg-muted shrink-0">{p.year}</span>
                   <ArrowUpRight size={20} className="text-fg-muted group-hover:text-fg group-hover:rotate-45 transition-all shrink-0" />
                 </a>
               </li>
