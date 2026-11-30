@@ -21,7 +21,7 @@ export default function Process() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: i * 0.1 }}
-              className="card p-6"
+              className="card p-6 h-full"
             >
               <div className="flex items-center justify-between mb-4">
                 <span className="font-mono text-xs text-fg-muted">{s.n}</span>

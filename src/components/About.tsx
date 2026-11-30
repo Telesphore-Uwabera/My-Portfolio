@@ -27,7 +27,7 @@ export default function About() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="card p-8 flex flex-col justify-between"
+            card h-full p-8 flex flex-col justify-between
           >
             <div>
               <div className="flex items-center justify-between mb-6">
@@ -66,7 +66,7 @@ export default function About() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.6, delay: i * 0.1 }}
-                className="card p-6"
+                card h-full p-6
               >
                 <span className="h-10 w-10 inline-flex items-center justify-center rounded-xl bg-bg-soft border border-border mb-4">
                   <s.icon size={18} />
@@ -81,7 +81,7 @@ export default function About() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: 0.2 }}
-              className="card p-6 col-span-2 flex items-center justify-between gap-4"
+              card h-full p-6 col-span-2 flex items-center justify-between gap-4
             >
               <div>
                 <div className="display text-4xl mb-1">{stats[2].value}</div>
@@ -103,7 +103,7 @@ export default function About() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: i * 0.1 }}
-              className="card p-6 text-center"
+              card h-full p-6 text-center
             >
               <span className="h-10 w-10 inline-flex items-center justify-center rounded-xl bg-bg-soft border border-border mx-auto mb-4">
                 <c.icon size={18} />
