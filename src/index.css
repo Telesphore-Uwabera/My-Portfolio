@@ -442,8 +442,16 @@ body {
 }
 .mark3d-fallback.is-hidden { opacity: 0; }
 
-.brand-mark { filter: brightness(0) invert(1); }
-[data-theme="light"] .brand-mark { filter: none; }
+.brand-mark,
+.brand-mark:hover,
+.brand-mark:focus-visible {
+  filter: brightness(0) invert(1);
+}
+[data-theme="light"] .brand-mark,
+[data-theme="light"] .brand-mark:hover,
+[data-theme="light"] .brand-mark:focus-visible {
+  filter: brightness(0);
+}
 
 .card-wash { background: linear-gradient(155deg, #07131c 0%, #0c477f 100%); }
 .wash-b { background: linear-gradient(160deg, #10141c 0%, #16324f 100%); }
