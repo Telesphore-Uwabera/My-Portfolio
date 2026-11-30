@@ -1,24 +1,25 @@
 import { useEffect, useState } from 'react'
 import { ArrowUpRight } from 'lucide-react'
+import RollText from './RollText'
+import { useSiteNav } from './PageTransition'
 
 const nav = [
   ['Work', '#work'],
   ['About', '#about'],
   ['Approach', '#approach'],
   ['Contact', '#contact'],
-]
+] as const
 
 const socials = [
   ['GitHub', 'https://github.com/Telesphore-Uwabera'],
   ['LinkedIn', 'https://www.linkedin.com/in/telesphoreuwabera/'],
-  ['X', 'https://x.com/Tecyyyyyy'],
   ['Instagram', 'https://www.instagram.com/uwaberatelesphore/'],
+  ['X', 'https://x.com/Tecyyyyyy'],
   ['Facebook', 'https://www.facebook.com/TelesphoreUWABERA/'],
-]
-
-const stack = ['React', 'TypeScript', 'Node.js', 'Python', 'PostgreSQL', 'Docker', 'AWS', 'CI/CD']
+] as const
 
 export default function Footer() {
+  const { go } = useSiteNav()
   const [time, setTime] = useState('')
 
   useEffect(() => {
@@ -28,7 +29,7 @@ export default function Footer() {
           timeZone: 'Africa/Kigali',
           hour: '2-digit',
           minute: '2-digit',
-        })
+        }),
       )
     tick()
     const id = setInterval(tick, 30_000)
@@ -36,61 +37,41 @@ export default function Footer() {
   }, [])
 
   return (
-    <footer className="relative overflow-hidden border-t border-border">
-      <div className="container-x py-16 md:py-20">
-        <div className="grid gap-14 lg:grid-cols-12">
-          <div className="lg:col-span-6">
-            <a href="#home" aria-label="Back to top" className="display block text-[clamp(4.5rem,14vw,9rem)] leading-[0.8]">
-              UT<span className="font-serif italic">.</span>
-            </a>
-            <p className="mt-8 max-w-xs text-sm leading-relaxed text-fg-soft">
-              Full-stack developer and DevOps engineer building calm, fast software
-              from Kigali, Rwanda.
-            </p>
-          </div>
+    <footer className="relative overflow-hidden">
+      <div className="footer-glow pointer-events-none absolute inset-0" aria-hidden="true" />
+      <div className="container-edge relative pb-8 pt-10">
+        <p className="wordmark">UWABERA</p>
 
-          <div className="grid grid-cols-2 gap-10 lg:col-span-6 lg:pl-10">
-            <div>
-              <p className="eyebrow">Menu</p>
-              <ul className="mt-5 space-y-3">
-                {nav.map(([label, href]) => (
-                  <li key={label}>
-                    <a href={href} className="text-sm text-fg-soft transition-colors hover:text-fg">{label}</a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div>
-              <p className="eyebrow">Elsewhere</p>
-              <ul className="mt-5 space-y-3">
-                {socials.map(([label, href]) => (
-                  <li key={label}>
-                    <a
-                      href={href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="group inline-flex items-center gap-1 text-sm text-fg-soft transition-colors hover:text-fg"
-                    >
-                      {label}
-                      <ArrowUpRight size={12} className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </div>
-
-        <div className="mt-16 flex flex-wrap gap-2 border-t border-border pt-8">
-          {stack.map((t) => (
-            <span key={t} className="tag">{t}</span>
-          ))}
-        </div>
-
-        <div className="mt-8 flex flex-col gap-3 border-t border-border pt-6 font-mono text-[10px] uppercase tracking-[0.14em] text-fg-muted md:flex-row md:items-center md:justify-between">
-          <span>© 2026 Telesphore Uwabera</span>
-          <span>Kigali{time ? ` · ${time}` : ''} CAT</span>
-          <a href="#home" className="transition-colors hover:text-fg">Back to top ↑</a>
+        <div className="mt-10 grid gap-8 border-t border-[#303238] pt-6 text-sm text-fg-muted md:grid-cols-3 md:items-center">
+          <p>© {new Date().getFullYear()} Telesphore Uwabera</p>
+          <ul className="flex flex-wrap gap-x-5 gap-y-2 md:justify-center">
+            {socials.map(([label, href]) => (
+              <li key={label}>
+                <a href={href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 transition-colors hover:text-cyan">
+                  <RollText text={label} /> <ArrowUpRight size={12} />
+                </a>
+              </li>
+            ))}
+          </ul>
+          <p className="md:text-right">
+            Kigali{time ? ` · ${time}` : ''} CAT
+            <span className="mx-3 text-border-strong">/</span>
+            <span className="inline-flex gap-3">
+              {nav.map(([label, href]) => (
+                <a
+                  key={label}
+                  href={href}
+                  onClick={(e) => {
+                    e.preventDefault()
+                    go(href)
+                  }}
+                  className="transition-colors hover:text-cyan"
+                >
+                  {label}
+                </a>
+              ))}
+            </span>
+          </p>
         </div>
       </div>
     </footer>

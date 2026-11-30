@@ -1,5 +1,9 @@
 import { useEffect, useState } from 'react'
-import { Menu, X, Sun, Moon, ArrowUpRight } from 'lucide-react'
+import { motion, AnimatePresence } from 'framer-motion'
+import { ArrowUpRight, Moon, Sun, X } from 'lucide-react'
+import RollText from './RollText'
+import { useSiteNav } from './PageTransition'
+import { EASE_OUT } from '../lib/motion'
 
 const links = [
   { href: '#work', label: 'Work' },
@@ -8,7 +12,16 @@ const links = [
   { href: '#contact', label: 'Contact' },
 ]
 
+const socials = [
+  ['GitHub', 'https://github.com/Telesphore-Uwabera'],
+  ['LinkedIn', 'https://www.linkedin.com/in/telesphoreuwabera/'],
+  ['X', 'https://x.com/Tecyyyyyy'],
+  ['Instagram', 'https://www.instagram.com/uwaberatelesphore/'],
+  ['Facebook', 'https://www.facebook.com/TelesphoreUWABERA/'],
+]
+
 export default function Navbar() {
+  const { go } = useSiteNav()
   const [open, setOpen] = useState(false)
   const [active, setActive] = useState('')
   const [theme, setTheme] = useState<'light' | 'dark'>(() => {
@@ -20,11 +33,11 @@ export default function Navbar() {
     const ids = links.map((l) => l.href.replace('#', ''))
     const obs = new IntersectionObserver(
       (entries) => {
-        entries.forEach((e) => {
-          if (e.isIntersecting) setActive(e.target.id)
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) setActive(entry.target.id)
         })
       },
-      { rootMargin: '-40% 0px -55% 0px' }
+      { rootMargin: '-40% 0px -55% 0px' },
     )
     ids.forEach((id) => {
       const el = document.getElementById(id)
@@ -33,32 +46,67 @@ export default function Navbar() {
     return () => obs.disconnect()
   }, [])
 
+  useEffect(() => {
+    document.body.style.overflow = open ? 'hidden' : ''
+    if (open) window.__lenis?.stop()
+    else window.__lenis?.start()
+    return () => {
+      document.body.style.overflow = ''
+      window.__lenis?.start()
+    }
+  }, [open])
+
   const toggleTheme = () => {
     const next = theme === 'dark' ? 'light' : 'dark'
     setTheme(next)
     document.documentElement.setAttribute('data-theme', next)
-    try { localStorage.setItem('theme', next) } catch {}
+    try {
+      localStorage.setItem('theme', next)
+    } catch {
+      /* ignore private mode */
+    }
+  }
+
+  const follow = (href: string) => {
+    setOpen(false)
+    go(href)
   }
 
   return (
-    <header className="sticky top-0 z-50 bg-transparent">
-      <div className="container-x relative flex h-[88px] items-center justify-between md:h-[100px]">
-        <a href="#home" className="font-display text-lg font-bold tracking-tight" aria-label="Telesphore Uwabera, home">
-          UT<span className="font-serif italic">.</span>
+    <header className="fixed inset-x-0 top-0 z-50">
+      <div className="relative z-50 mx-[clamp(24px,3.333vw,80px)] mt-3 flex h-[60px] items-center justify-between border border-border-strong bg-bg/70 px-3 backdrop-blur-[10px] md:mx-0 md:mt-0 md:h-[100px] md:border-0 md:bg-transparent md:px-[clamp(24px,3.333vw,80px)] md:backdrop-blur-none">
+        <a
+          href="#home"
+          aria-label="Telesphore Uwabera, home"
+          onClick={(e) => {
+            e.preventDefault()
+            follow('#home')
+          }}
+          className="inline-flex items-center"
+        >
+          <img
+            src="/images/UTLogo-transparent.webp"
+            alt=""
+            className="brand-mark h-9 w-9 object-contain md:h-12 md:w-11"
+          />
         </a>
 
-        <nav className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-1 border border-border bg-bg/50 px-1.5 py-1.5 backdrop-blur-md md:flex">
+        <nav className="absolute left-1/2 hidden h-[50px] -translate-x-1/2 items-center gap-1 border border-white/30 bg-white/[0.02] px-2 backdrop-blur-[10px] md:flex">
           {links.map((l) => {
             const isActive = active === l.href.replace('#', '')
             return (
               <a
                 key={l.href}
                 href={l.href}
-                className={`px-3.5 py-2 font-mono text-[10px] uppercase tracking-[0.16em] transition-colors duration-300 ${
-                  isActive ? 'text-fg' : 'text-fg-soft hover:text-fg'
+                onClick={(e) => {
+                  e.preventDefault()
+                  follow(l.href)
+                }}
+                className={`px-3.5 text-[13px] font-medium uppercase tracking-[0.14em] transition-colors duration-300 ${
+                  isActive ? 'text-cyan' : 'text-fg hover:text-cyan'
                 }`}
               >
-                {l.label}
+                <RollText text={l.label} />
               </a>
             )
           })}
@@ -66,44 +114,98 @@ export default function Navbar() {
 
         <div className="flex items-center gap-2">
           <button
+            type="button"
             onClick={toggleTheme}
             aria-label="Toggle theme"
-            className="inline-flex h-10 w-10 items-center justify-center border border-border text-fg-soft transition-colors hover:border-fg hover:text-fg"
+            className="hidden h-10 w-10 items-center justify-center text-fg-soft transition-colors hover:text-cyan md:inline-flex"
           >
-            {theme === 'dark' ? <Sun size={15} /> : <Moon size={15} />}
+            {theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}
           </button>
-          <a href="#contact" className="btn btn-primary hidden md:inline-flex">
-            Start a project <ArrowUpRight size={13} />
+          <a
+            href="#contact"
+            onClick={(e) => {
+              e.preventDefault()
+              follow('#contact')
+            }}
+            className="btn btn-blue hidden md:inline-flex"
+          >
+            <RollText text="Start a project" /> <ArrowUpRight size={16} />
           </a>
           <button
-            className="inline-flex h-10 w-10 items-center justify-center border border-border md:hidden"
+            type="button"
+            className="inline-flex h-11 w-11 items-center justify-center md:hidden"
             onClick={() => setOpen((v) => !v)}
-            aria-label="Menu"
+            aria-label={open ? 'Close menu' : 'Open menu'}
+            aria-expanded={open}
           >
-            {open ? <X size={18} /> : <Menu size={18} />}
+            {open ? <X size={22} /> : <MenuGlyph />}
           </button>
         </div>
       </div>
 
-      {open && (
-        <div className="border-y border-border bg-bg md:hidden">
-          <div className="container-x flex flex-col py-4">
-            {links.map((l) => (
-              <a
-                key={l.href}
-                href={l.href}
-                onClick={() => setOpen(false)}
-                className="border-b border-border py-3 font-mono text-xs uppercase tracking-[0.16em] text-fg-soft hover:text-fg"
-              >
-                {l.label}
-              </a>
+      <AnimatePresence>
+        {open && (
+          <motion.div className="fixed inset-0 z-40 md:hidden" initial={{ opacity: 1 }} exit={{ opacity: 0 }}>
+            {Array.from({ length: 6 }, (_, i) => (
+              <motion.div
+                key={i}
+                className="menu-band"
+                style={{ top: `${i * 16.666}%` }}
+                initial={{ scaleX: 0 }}
+                animate={{ scaleX: 1 }}
+                exit={{ scaleX: 0 }}
+                transition={{ duration: 0.5, delay: i * 0.035, ease: EASE_OUT }}
+              />
             ))}
-            <a href="#contact" onClick={() => setOpen(false)} className="btn btn-primary mt-4 w-fit">
-              Start a project <ArrowUpRight size={13} />
-            </a>
-          </div>
-        </div>
-      )}
+            <div className="relative z-10 flex h-full flex-col px-[clamp(24px,3.333vw,80px)] pb-10 pt-24">
+              <nav className="flex flex-col">
+                {links.map((l, i) => (
+                  <motion.a
+                    key={l.href}
+                    href={l.href}
+                    onClick={(e) => {
+                      e.preventDefault()
+                      follow(l.href)
+                    }}
+                    initial={{ opacity: 0, y: 12 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.18 + i * 0.05, duration: 0.4, ease: EASE_OUT }}
+                    className="border-b border-white/10 py-4 text-[clamp(2rem,8vw,2.6rem)] font-medium uppercase tracking-tight"
+                  >
+                    {l.label}
+                  </motion.a>
+                ))}
+              </nav>
+              <div className="mt-auto flex flex-wrap gap-3">
+                {socials.map(([label, href]) => (
+                  <a
+                    key={label}
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex h-12 min-w-12 items-center justify-center border border-white/30 px-3 text-sm"
+                  >
+                    {label}
+                  </a>
+                ))}
+                <button type="button" onClick={toggleTheme} className="inline-flex h-12 items-center border border-white/30 px-3 text-sm">
+                  {theme === 'dark' ? 'Light' : 'Dark'}
+                </button>
+              </div>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </header>
+  )
+}
+
+function MenuGlyph() {
+  return (
+    <span className="grid grid-cols-2 gap-[3px]" aria-hidden="true">
+      {Array.from({ length: 4 }, (_, i) => (
+        <span key={i} className="block h-[7px] w-[7px] bg-fg" />
+      ))}
+    </span>
   )
 }
